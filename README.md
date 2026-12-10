@@ -7,7 +7,7 @@
 <h1 align="center">Motion Brew</h1>
 
 <p align="center">
-  Free animated React components for Tailwind CSS. 100 hand-tuned micro-interactions, each one file.
+  Free animated React components for Tailwind CSS. 101 hand-tuned micro-interactions, each one file.
 </p>
 
 <p align="center">
@@ -31,14 +31,14 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/motion-brew"><img src="https://img.shields.io/npm/v/motion-brew?color=242423&label=npm" alt="npm version" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-242423" alt="MIT licence" /></a>
-  <img src="https://img.shields.io/badge/components-100-242423" alt="100 components" />
+  <img src="https://img.shields.io/badge/components-101-242423" alt="101 components" />
 </p>
 
 ---
 
 # Motion Brew
 
-100 free animated React components for Tailwind CSS v4, built with Motion and GSAP. Each one is a single `.tsx` file you own and can change.
+101 free animated React components for Tailwind CSS v4, built with Motion and GSAP. Each one is a single `.tsx` file you own and can change.
 
 Play with every component live at **[motion-brew.com](https://motion-brew.com)**.
 
@@ -113,6 +113,7 @@ React 18 or 19 and Tailwind CSS v4. Some components also use GSAP or Three.js; t
 | [Score card](https://motion-brew.com/components/score-card) | A white chart card with a big score and a few pill bars. | Motion |
 | [Team member card](https://motion-brew.com/components/team-member-card) | A white card for a person on the team. | Motion |
 | [Team morph](https://motion-brew.com/components/team-morph) | A presence pill that morphs into a team card. | Motion |
+| [Testimonial stack](https://motion-brew.com/components/testimonial-stack) | A stack of white testimonial cards that you swipe through like a deck. | Motion + GSAP |
 | [Tilt card](https://motion-brew.com/components/tilt-card) | A card that tilts in 3D toward the cursor on a spring, lifts slightly, and catches a glare highlight that slides opposite the tilt. | Motion |
 | [Wallet card](https://motion-brew.com/components/wallet-card) | A balance card with a currency switch and quick actions. | Motion |
 
