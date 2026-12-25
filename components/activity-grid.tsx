@@ -904,7 +904,7 @@ export const ActivityGrid = React.forwardRef<HTMLDivElement, ActivityGridProps>(
       {/* Header: the title, the period, and the total with its change. */}
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{title}</h3>
+          <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400">{title}</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="text-[32px] font-semibold leading-none tracking-[-0.03em]">
               <Count value={total} run={shown} still={still} delay={0.2} />

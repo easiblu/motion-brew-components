@@ -708,15 +708,15 @@ function Slider({
 }) {
   const left = useTransform(value, (v) => `${v * 100}%`);
   return (
-    <div className="relative mt-2 h-1.5 rounded-full bg-[#242423]/[0.07]">
+    <div className="relative mt-2 h-1.5 rounded-full bg-[#242423]/[0.07] dark:bg-white/[0.09]">
       <motion.div
-        className="absolute inset-y-0 left-0 overflow-hidden rounded-full bg-[#242423]"
+        className="absolute inset-y-0 left-0 overflow-hidden rounded-full bg-[#242423] dark:bg-zinc-100"
         style={{ width: left }}
       >
         {!still && (
           <motion.span
             aria-hidden
-            className="absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+            className="absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/45 to-transparent dark:via-zinc-900/45"
             animate={{ x: ["-120%", "420%"] }}
             transition={{ duration: 1.1, ease: "easeInOut", repeat: Infinity }}
           />
@@ -725,7 +725,7 @@ function Slider({
       {/* The knob riding the tip of the fill. */}
       <motion.span
         aria-hidden
-        className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-[#242423]/10"
+        className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] ring-1 ring-[#242423]/10 dark:bg-zinc-900 dark:ring-white/13"
         style={{ left }}
       />
     </div>
@@ -820,6 +820,17 @@ function Row({
     const box = el.getBoundingClientRect();
     const left0 = box.left - base.left;
     const top0 = box.top - base.top;
+    // The pieces wear the card's own colours (white, or dark in dark mode): its surface is the first
+    // solid background up from the row, its ink the row's text colour.
+    let surface = "#fff";
+    for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+      const bg = getComputedStyle(n).backgroundColor;
+      if (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) {
+        surface = bg;
+        break;
+      }
+    }
+    const ink = getComputedStyle(el).color;
     const piece = (clip: string, origin: string) => {
       const c = el.cloneNode(true) as HTMLElement;
       c.setAttribute("aria-hidden", "true");
@@ -832,8 +843,8 @@ function Row({
         margin: "0",
         clipPath: clip,
         transformOrigin: origin,
-        background: "#fff",
-        boxShadow: "0 0 0 1px rgba(36,36,35,0.09), 0 1px 2px rgba(0,0,0,0.04)",
+        background: surface,
+        boxShadow: `0 0 0 1px color-mix(in srgb, ${ink} 9%, transparent), 0 1px 2px rgba(0,0,0,0.04)`,
         willChange: "transform, opacity",
       });
       layer.appendChild(c);
@@ -864,7 +875,7 @@ function Row({
     path.setAttribute("points", points.map((p) => p.join(",")).join(" "));
     Object.assign(path.style, {
       fill: "none",
-      stroke: "rgba(36,36,35,0.5)",
+      stroke: `color-mix(in srgb, ${ink} 50%, transparent)`,
       strokeWidth: "1.25",
       strokeLinejoin: "round",
     });
@@ -1075,7 +1086,7 @@ function Row({
               ? { duration: 0.45, ease: GLIDE }
               : { ...POP, delay: item.delay + 0.05 }
           }
-          className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-[#242423]/[0.06] ring-1 ring-[#242423]/[0.06]"
+          className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-[#242423]/[0.06] ring-1 ring-[#242423]/[0.06] dark:bg-white/[0.08] dark:ring-white/[0.08]"
         >
           <motion.img
             src={item.url}
@@ -1086,11 +1097,11 @@ function Row({
         </motion.div>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="truncate text-sm font-medium text-[#242423]">
+            <p className="truncate text-sm font-medium text-[#242423] dark:text-zinc-100">
               {item.file.name}
             </p>
             {item.status === "uploading" && (
-              <motion.span className="shrink-0 text-xs tabular-nums text-zinc-500">
+              <motion.span className="shrink-0 text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                 {percent}
               </motion.span>
             )}
@@ -1120,7 +1131,7 @@ function Row({
                 transition={{ duration: 0.3, ease: GLIDE }}
                 className={cn(
                   "mt-0.5 text-xs",
-                  failed ? "text-[#d23f3f]" : "text-zinc-500",
+                  failed ? "text-[#d23f3f]" : "text-zinc-500 dark:text-zinc-400",
                 )}
               >
                 {failed
@@ -1148,7 +1159,7 @@ function Row({
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={POP}
                 whileTap={still ? undefined : { scale: 0.88 }}
-                className="grid size-8 cursor-pointer place-items-center rounded-full bg-[#242423]/[0.05] text-zinc-400 outline-none transition-colors active:bg-[#242423]/[0.09] active:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="grid size-8 cursor-pointer place-items-center rounded-full bg-[#242423]/[0.05] text-zinc-400 outline-none transition-colors active:bg-[#242423]/[0.09] active:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.07] dark:text-zinc-500 dark:active:bg-white/[0.12] dark:active:text-zinc-100"
               >
                 <DeleteIcon className="size-4" strokeWidth={2.25} />
               </motion.button>
@@ -1208,7 +1219,7 @@ function Row({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={POP}
-                className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-400 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-400 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-500 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
               >
                 <XIcon className="size-3.5" strokeWidth={2.25} />
               </motion.button>
@@ -1316,7 +1327,7 @@ export const FileDrop = React.forwardRef<FileDropHandle, FileDropProps>(
     return (
       <div
         className={cn(
-          "relative isolate w-[400px] max-w-full rounded-3xl bg-white p-5 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative isolate w-[400px] max-w-full rounded-3xl bg-white p-5 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -1368,7 +1379,7 @@ export const FileDrop = React.forwardRef<FileDropHandle, FileDropProps>(
                   : { opacity: 0, y: -6, filter: "blur(3px)" }
               }
               transition={{ duration: 0.25, ease: GLIDE }}
-              className="whitespace-nowrap text-xs tabular-nums text-zinc-500"
+              className="whitespace-nowrap text-xs tabular-nums text-zinc-500 dark:text-zinc-400"
             >
               {items.length
                 ? `${uploaded} of ${items.length} done`
@@ -1551,8 +1562,8 @@ export const FileDrop = React.forwardRef<FileDropHandle, FileDropProps>(
               className={cn(
                 "grid size-12 place-items-center rounded-2xl transition-colors duration-200",
                 over
-                  ? "bg-[#242423] text-white"
-                  : "bg-[#242423]/[0.06] text-[#242423]",
+                  ? "bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  : "bg-[#242423]/[0.06] text-[#242423] dark:bg-white/[0.08] dark:text-zinc-100",
               )}
             >
               <CloudUploadIcon
@@ -1595,7 +1606,7 @@ export const FileDrop = React.forwardRef<FileDropHandle, FileDropProps>(
               </motion.span>
             </AnimatePresence>
           </span>
-          <span className="mt-1 text-xs text-zinc-500">
+          <span className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
             {kinds.join(", ")}, up to {formatSize(maxSize)} each
           </span>
           <input

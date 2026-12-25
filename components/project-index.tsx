@@ -602,7 +602,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
           setHoverRow(null);
         }}
         className={cn(
-          "@container relative mx-auto w-[760px] max-w-full rounded-[28px] bg-white p-2 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "@container relative mx-auto w-[760px] max-w-full rounded-[28px] bg-white p-2 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -624,7 +624,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
           >
             <motion.div
               {...enter(0.05)}
-              className="flex items-center justify-between px-3 pb-2 text-[12px] font-medium text-[#242423]/45"
+              className="flex items-center justify-between px-3 pb-2 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45"
             >
               <span>{eyebrow}</span>
               <span className="tabular-nums">{count} projects</span>
@@ -665,20 +665,20 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                         open(i);
                       }}
                       whileTap={still ? undefined : { scale: 0.985 }}
-                      className="group relative flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                      className="group relative flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39"
                     >
                       {(hoverRow ?? active) === i && (
                         <motion.span
                           layoutId={`${id}-row`}
                           transition={still ? { duration: 0 } : POP}
-                          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.04]"
+                          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.04] dark:bg-white/[0.05]"
                         />
                       )}
                       {numbers && (
                         <span
                           className={cn(
                             "relative w-5 shrink-0 self-start pt-0.5 text-[12px] font-medium tabular-nums transition-colors duration-300",
-                            on ? "text-[#242423]" : "text-[#242423]/35",
+                            on ? "text-[#242423] dark:text-zinc-100" : "text-[#242423]/35 dark:text-zinc-100/35",
                           )}
                         >
                           {pad(i + 1)}
@@ -693,8 +693,8 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                           className={cn(
                             "block truncate text-[16px] font-medium leading-6 transition-colors duration-300",
                             on
-                              ? "text-[#242423]"
-                              : "text-[#242423]/45 group-hover:text-[#242423]/70",
+                              ? "text-[#242423] dark:text-zinc-100"
+                              : "text-[#242423]/45 group-hover:text-[#242423]/70 dark:text-zinc-100/45 dark:group-hover:text-zinc-100/70",
                           )}
                         >
                           {pr.title}
@@ -703,7 +703,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                           <span
                             className={cn(
                               "block truncate text-[12px] leading-4 transition-colors duration-300",
-                              on ? "text-[#242423]/55" : "text-[#242423]/35",
+                              on ? "text-[#242423]/55 dark:text-zinc-100/55" : "text-[#242423]/35 dark:text-zinc-100/35",
                             )}
                           >
                             {pr.meta}
@@ -714,7 +714,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                           <motion.span
                             key={`bar-${active}`}
                             aria-hidden
-                            className="absolute -bottom-1.5 left-0 h-px origin-left bg-[#242423]/30"
+                            className="absolute -bottom-1.5 left-0 h-px origin-left bg-[#242423]/30 dark:bg-white/39"
                             initial={{ scaleX: 0 }}
                             animate={{ scaleX: 1 }}
                             transition={{ duration: interval, ease: "linear" }}
@@ -739,7 +739,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                                 : { opacity: 0, scale: 0.4, rotate: 45 }
                             }
                             transition={POP}
-                            className="relative grid size-6 shrink-0 place-items-center text-[#242423]"
+                            className="relative grid size-6 shrink-0 place-items-center text-[#242423] dark:text-zinc-100"
                           >
                             <ArrowUpRightIcon className="size-4" />
                           </motion.span>
@@ -767,7 +767,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
               lean.current.ty = 0;
             }}
             className={cn(
-              "relative isolate order-1 aspect-[4/3] overflow-hidden rounded-[22px] bg-[#ececea] @min-[640px]:aspect-auto @min-[640px]:min-h-[340px]",
+              "relative isolate order-1 aspect-[4/3] overflow-hidden rounded-[22px] bg-[#ececea] @min-[640px]:aspect-auto @min-[640px]:min-h-[340px] dark:bg-white/[0.06]",
               imageSide === "left"
                 ? "@min-[640px]:order-1"
                 : "@min-[640px]:order-2",
@@ -854,7 +854,7 @@ export const ProjectIndex = React.forwardRef<HTMLDivElement, ProjectIndexProps>(
                   whileHover={still ? undefined : { scale: 1.08 }}
                   whileTap={still ? undefined : { scale: 0.92 }}
                   transition={POP}
-                  className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white text-[#242423] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.45)] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white text-[#242423] shadow-[0_6px_16px_-8px_rgba(0,0,0,0.45)] outline-none focus-visible:ring-2 focus-visible:ring-white/70 dark:bg-zinc-900 dark:text-zinc-100"
                 >
                   <ArrowUpRightIcon className="size-4" />
                 </motion.button>

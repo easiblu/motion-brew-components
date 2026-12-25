@@ -237,7 +237,7 @@ function Card({
           />
           <figcaption
             className={cn(
-              "absolute inset-x-3 bottom-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-zinc-900 backdrop-blur transition-[opacity,transform] duration-300",
+              "absolute inset-x-3 bottom-3 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-zinc-900 backdrop-blur transition-[opacity,transform] duration-300 dark:bg-zinc-900/90 dark:text-zinc-100",
               hovered ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
             )}
           >

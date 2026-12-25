@@ -80,7 +80,9 @@ export const BlurText = React.forwardRef<HTMLElement, BlurTextProps>(function Bl
   const offset = direction === "up" ? "0.35em" : "-0.35em";
 
   return (
-    <Tag ref={ref as React.Ref<never>} aria-label={text} className={cn("text-balance", className)}>
+    <Tag ref={ref as React.Ref<never>} className={cn("text-balance", className)}>
+      {/* aria-label is not allowed on p/span/headings, so the readable copy is a hidden span. */}
+      <span className="sr-only">{text}</span>
       {pieces.map((piece, i) => (
         <React.Fragment key={i}>
           <motion.span

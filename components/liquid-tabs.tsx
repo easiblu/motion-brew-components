@@ -979,7 +979,7 @@ function Bump({
       width={w}
       height={ROW + PANEL_R + 1}
     >
-      <motion.path d={d} fill="#fff" />
+      <motion.path d={d} className="fill-white dark:fill-zinc-900" />
     </svg>
   );
 }
@@ -1020,14 +1020,14 @@ function ProfileDemo() {
           />
           <motion.span
             aria-hidden
-            className="absolute inset-0 grid place-items-center rounded-full bg-[#242423]/45 text-xs font-medium text-white"
+            className="absolute inset-0 grid place-items-center rounded-full bg-[#242423]/45 text-xs font-medium text-white dark:bg-white/59"
             animate={{ opacity: hover ? 1 : 0 }}
             transition={{ duration: 0.2 }}
           >
             Edit
           </motion.span>
           <motion.span
-            className="absolute bottom-0.5 right-0.5 size-4 rounded-full ring-[3px] ring-white"
+            className="absolute bottom-0.5 right-0.5 size-4 rounded-full ring-[3px] ring-white dark:ring-zinc-900"
             animate={{ backgroundColor: dot }}
             transition={{ duration: 0.3 }}
           />
@@ -1036,17 +1036,17 @@ function ProfileDemo() {
           <p className="truncate text-lg font-semibold tracking-tight">
             Jordan Lee
           </p>
-          <p className="mt-0.5 truncate text-sm text-zinc-500">
+          <p className="mt-0.5 truncate text-sm text-zinc-500 dark:text-zinc-400">
             jordan@lumen.app
           </p>
         </div>
       </div>
 
-      <p className="mt-5 px-1 text-xs font-medium text-zinc-400">Status</p>
+      <p className="mt-5 px-1 text-xs font-medium text-zinc-400 dark:text-zinc-500">Status</p>
       <div
         role="radiogroup"
         aria-label="Status"
-        className="mt-2 flex rounded-full bg-[#242423]/[0.05] p-1"
+        className="mt-2 flex rounded-full bg-[#242423]/[0.05] p-1 dark:bg-white/[0.07]"
       >
         {STATUSES.map((s) => {
           const on = s.id === status;
@@ -1059,13 +1059,13 @@ function ProfileDemo() {
               onClick={() => setStatus(s.id)}
               className={cn(
                 "relative flex h-9 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zinc-400 max-[360px]:flex-auto max-[360px]:gap-1.5 max-[360px]:px-2",
-                on ? "text-[#242423]" : "text-zinc-500 hover:text-[#242423]",
+                on ? "text-[#242423] dark:text-zinc-100" : "text-zinc-500 hover:text-[#242423] dark:text-zinc-400 dark:hover:text-zinc-100",
               )}
             >
               {on && (
                 <motion.span
                   layoutId={`${uid}-status`}
-                  className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                  className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-zinc-900"
                   transition={
                     still
                       ? { duration: 0 }
@@ -1134,7 +1134,7 @@ function SecurityDemo() {
               new Set(SESSIONS.filter((x) => !x.current).map((x) => x.id)),
             )
           }
-          className="cursor-pointer rounded-full px-2 py-1 text-xs font-medium text-zinc-500 outline-none transition-colors hover:text-[#242423] disabled:cursor-default disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-zinc-400"
+          className="cursor-pointer rounded-full px-2 py-1 text-xs font-medium text-zinc-500 outline-none transition-colors hover:text-[#242423] disabled:cursor-default disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100"
         >
           Sign out others
         </button>
@@ -1168,7 +1168,7 @@ function SecurityDemo() {
                   {hover === x.id && (
                     <motion.span
                       layoutId={`${uid}-session`}
-                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04]"
+                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04] dark:bg-white/[0.05]"
                       transition={{
                         type: "spring",
                         stiffness: 500,
@@ -1176,14 +1176,14 @@ function SecurityDemo() {
                       }}
                     />
                   )}
-                  <span className="relative grid size-8 shrink-0 place-items-center rounded-lg bg-[#242423]/[0.05] text-zinc-600">
+                  <span className="relative grid size-8 shrink-0 place-items-center rounded-lg bg-[#242423]/[0.05] text-zinc-600 dark:bg-white/[0.07] dark:text-zinc-400">
                     <Icon className="size-4" active={hover === x.id} />
                   </span>
                   <span className="relative min-w-0 flex-1 leading-tight">
                     <span className="block truncate text-sm font-medium">
                       {x.title}
                     </span>
-                    <span className="block truncate text-xs text-zinc-400">
+                    <span className="block truncate text-xs text-zinc-400 dark:text-zinc-500">
                       {x.place}, {x.time}
                     </span>
                   </span>
@@ -1195,7 +1195,7 @@ function SecurityDemo() {
                     <button
                       type="button"
                       onClick={() => setSignedOut((r) => new Set(r).add(x.id))}
-                      className="relative cursor-pointer rounded-full px-2 py-1 text-xs font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#d64545] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                      className="relative cursor-pointer rounded-full px-2 py-1 text-xs font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#d64545] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:bg-white/[0.08]"
                     >
                       Sign out
                     </button>
@@ -1227,12 +1227,12 @@ function UsageDemo() {
   }, [count, still]);
   return (
     <div>
-      <p className="px-1 text-sm text-zinc-500">Credits used this month</p>
+      <p className="px-1 text-sm text-zinc-500 dark:text-zinc-400">Credits used this month</p>
       <div className="mt-1 flex items-baseline gap-2 px-1">
         <motion.span className="text-[32px] font-semibold leading-none tracking-tight tabular-nums">
           {text}
         </motion.span>
-        <span className="text-sm font-medium text-zinc-400">
+        <span className="text-sm font-medium text-zinc-400 dark:text-zinc-500">
           of 2,000 on Pro
         </span>
       </div>
@@ -1253,7 +1253,7 @@ function UsageDemo() {
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 2 }}
-                    className="absolute -top-6 left-1/2 -translate-x-1/2 rounded-md bg-[#242423] px-1.5 py-0.5 text-xs font-medium tabular-nums text-white"
+                    className="absolute -top-6 left-1/2 -translate-x-1/2 rounded-md bg-[#242423] px-1.5 py-0.5 text-xs font-medium tabular-nums text-white dark:bg-zinc-100 dark:text-zinc-900"
                   >
                     {v * 3}
                   </motion.span>
@@ -1279,7 +1279,7 @@ function UsageDemo() {
                 }}
               />
             </div>
-            <span className="text-xs text-zinc-400">{DAYS[i]}</span>
+            <span className="text-xs text-zinc-400 dark:text-zinc-500">{DAYS[i]}</span>
           </div>
         ))}
       </div>
@@ -1304,7 +1304,7 @@ function Switch({
         <p id={id} className="text-sm font-medium">
           {label}
         </p>
-        <p className="mt-0.5 text-xs text-zinc-500">{detail}</p>
+        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{detail}</p>
       </div>
       <button
         type="button"
@@ -1314,11 +1314,11 @@ function Switch({
         onClick={() => setOn((v) => !v)}
         className={cn(
           "relative h-6 w-10 shrink-0 cursor-pointer rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
-          on ? "bg-[#269a5a]" : "bg-[#242423]/15",
+          on ? "bg-[#269a5a]" : "bg-[#242423]/15 dark:bg-white/20",
         )}
       >
         <motion.span
-          className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)]"
+          className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)] dark:bg-zinc-900"
           animate={{ x: on ? 16 : 0 }}
           whileTap={{ scaleX: 1.2 }}
           transition={{ type: "spring", stiffness: 600, damping: 30 }}
@@ -1330,7 +1330,7 @@ function Switch({
 
 function NotificationsDemo() {
   return (
-    <div className="divide-y divide-[#242423]/[0.06]">
+    <div className="divide-y divide-[#242423]/[0.06] dark:divide-white/[0.08]">
       <Switch
         label="Mentions and replies"
         detail="When someone tags you or answers you"
@@ -1505,7 +1505,7 @@ export const LiquidTabs = React.forwardRef<HTMLDivElement, LiquidTabsProps>(
         animate={seen || still ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.55, ease: GLIDE }}
         className={cn(
-          "w-[380px] max-w-full rounded-[32px] bg-[#f1f1ef] p-2 text-[#242423]",
+          "w-[380px] max-w-full rounded-[32px] bg-[#f1f1ef] p-2 text-[#242423] dark:bg-white/[0.06] dark:text-zinc-100",
           className,
         )}
       >
@@ -1541,14 +1541,14 @@ export const LiquidTabs = React.forwardRef<HTMLDivElement, LiquidTabsProps>(
                   className={cn(
                     "group/tab relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400",
                     on
-                      ? "text-[#242423]"
-                      : "text-zinc-500 hover:text-[#242423]",
+                      ? "text-[#242423] dark:text-zinc-100"
+                      : "text-zinc-500 hover:text-[#242423] dark:text-zinc-400 dark:hover:text-zinc-100",
                   )}
                 >
                   {/* Idle tabs sit on a soft see-through white disc that firms up on hover. */}
                   <motion.span
                     aria-hidden
-                    className="absolute inset-0 rounded-full bg-white/55 transition-colors duration-200 group-hover/tab:bg-white/85"
+                    className="absolute inset-0 rounded-full bg-white/55 transition-colors duration-200 group-hover/tab:bg-white/85 dark:bg-zinc-900/55 dark:group-hover/tab:bg-zinc-900/85"
                     animate={{ opacity: on ? 0 : 1, scale: on ? 0.6 : 1 }}
                     transition={{ duration: 0.3, ease: GLIDE }}
                   />
@@ -1574,7 +1574,7 @@ export const LiquidTabs = React.forwardRef<HTMLDivElement, LiquidTabsProps>(
             id={`${id}-panel`}
             role="tabpanel"
             aria-labelledby={current ? `${id}-tab-${current.id}` : undefined}
-            className="relative overflow-hidden rounded-b-[24px] bg-white"
+            className="relative overflow-hidden rounded-b-[24px] bg-white dark:bg-zinc-900"
             style={{ marginTop: PANEL_R }}
             initial={false}
             animate={{ height }}

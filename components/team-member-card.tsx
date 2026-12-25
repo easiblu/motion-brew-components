@@ -1892,7 +1892,7 @@ export const TeamMemberCard = React.forwardRef<
               "relative flex h-9 shrink-0 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full pl-3 pr-3.5 text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
               connected
                 ? "bg-[#242423]/[0.06] text-[#242423] dark:bg-white/[0.08] dark:text-zinc-100"
-                : "bg-[#242423] text-white dark:bg-zinc-100 dark:text-[#242423]",
+                : "bg-[#242423] text-white dark:bg-zinc-700 dark:text-white",
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>

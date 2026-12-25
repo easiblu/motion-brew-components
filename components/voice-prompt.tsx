@@ -863,7 +863,7 @@ export interface VoicePromptProps {
   modes?: VoicePromptMode[];
   /** Four colours of the glow: its deep core, body, lit crest and outer bloom. Default dusk. */
   colors?: string[];
-  /** Card theme. Default `"light"`. */
+  /** Card theme. Left unset, it follows the page's dark mode (Tailwind's `dark:` variant). */
   theme?: "light" | "dark";
   /** Ask for the microphone so the wave follows a real voice. Default `true`. */
   microphone?: boolean;
@@ -950,13 +950,38 @@ const rgb = (hex: string) => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255] as const;
 };
 
+/**
+ * Whether the page is in dark mode, read the way Tailwind decides it: the root carries
+ * `dark:[--vp-dark:1]`, so whatever turns `dark:` on in a project (a class, a data
+ * attribute or the device setting) turns this on too. Re-read when the theme can change.
+ */
+function usePageDark(ref: React.RefObject<HTMLElement | null>) {
+  const [dark, setDark] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setDark(getComputedStyle(el).getPropertyValue("--vp-dark").trim() === "1");
+    read();
+    const watch = new MutationObserver(read);
+    for (const node of [document.documentElement, document.body])
+      watch.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    const device = window.matchMedia("(prefers-color-scheme: dark)");
+    device.addEventListener("change", read);
+    return () => {
+      watch.disconnect();
+      device.removeEventListener("change", read);
+    };
+  }, [ref]);
+  return dark;
+}
+
 export const VoicePrompt = React.forwardRef<HTMLDivElement, VoicePromptProps>(
   function VoicePrompt(
     {
       placeholder = "Ask me anything",
       modes = DEFAULT_MODES,
       colors = DEFAULT_COLORS,
-      theme = "light",
+      theme,
       microphone = true,
       script = DEFAULT_SCRIPT,
       onSubmit,
@@ -966,9 +991,10 @@ export const VoicePrompt = React.forwardRef<HTMLDivElement, VoicePromptProps>(
     ref,
   ) {
     const still = !!useReducedMotion();
-    const dark = theme === "dark";
     const uid = React.useId();
     const root = React.useRef<HTMLDivElement>(null);
+    const pageDark = usePageDark(root);
+    const dark = theme ? theme === "dark" : pageDark;
     const canvas = React.useRef<HTMLCanvasElement>(null);
     const ring = React.useRef<HTMLSpanElement>(null);
     const words = React.useRef<HTMLParagraphElement>(null);
@@ -1331,7 +1357,7 @@ export const VoicePrompt = React.forwardRef<HTMLDivElement, VoicePromptProps>(
     return (
       <div
         ref={root}
-        className={cn("relative w-[440px] max-w-full", className)}
+        className={cn("relative w-[440px] max-w-full [--vp-dark:0] dark:[--vp-dark:1]", className)}
         onKeyDown={(e) => {
           if (e.key === "Escape" && listening) {
             e.stopPropagation();
@@ -1343,8 +1369,8 @@ export const VoicePrompt = React.forwardRef<HTMLDivElement, VoicePromptProps>(
           className={cn(
             "relative rounded-[28px] p-3",
             dark
-              ? "bg-[#242423] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_12px_32px_-16px_rgba(0,0,0,0.6)]"
-              : "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+              ? "bg-zinc-900 ring-1 ring-white/[0.06]"
+              : "bg-white",
             ink,
           )}
         >
@@ -1570,7 +1596,7 @@ export const VoicePrompt = React.forwardRef<HTMLDivElement, VoicePromptProps>(
                     className={cn(
                       "absolute bottom-full right-0 z-20 mb-2 w-60 rounded-2xl p-1 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_40px_-12px_rgba(0,0,0,0.28)] ring-1",
                       dark
-                        ? "bg-[#2e2e2d] ring-white/10"
+                        ? "bg-zinc-800 ring-white/10"
                         : "bg-white ring-black/5",
                     )}
                   >

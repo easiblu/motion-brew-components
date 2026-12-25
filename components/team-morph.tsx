@@ -777,7 +777,7 @@ export const TeamMorph = React.forwardRef<HTMLDivElement, TeamMorphProps>(
                       <p className="text-[14px] font-semibold text-zinc-900 dark:text-zinc-100">
                         {team}
                       </p>
-                      <p className="text-[12px] text-zinc-400">
+                      <p className="text-[12px] text-zinc-400 dark:text-zinc-500">
                         {people.length}
                       </p>
                     </motion.div>
@@ -800,7 +800,7 @@ export const TeamMorph = React.forwardRef<HTMLDivElement, TeamMorphProps>(
                         }}
                         whileHover={{ rotate: 90 }}
                         whileTap={{ scale: 0.9 }}
-                        className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-500 transition-colors hover:bg-[#242423]/6 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/8 dark:hover:text-zinc-100"
+                        className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-500 transition-colors hover:bg-[#242423]/6 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/8 dark:hover:text-zinc-100 dark:text-zinc-400"
                       >
                         <XIcon className="size-4" strokeWidth={2} />
                       </motion.button>
@@ -835,7 +835,7 @@ export const TeamMorph = React.forwardRef<HTMLDivElement, TeamMorphProps>(
                               duration: 0.3,
                             },
                           }}
-                          className="px-3 pb-1 text-[12px] font-medium text-zinc-400"
+                          className="px-3 pb-1 text-[12px] font-medium text-zinc-400 dark:text-zinc-500"
                         >
                           {group.label} · {group.rows.length}
                         </motion.p>
@@ -919,7 +919,7 @@ export const TeamMorph = React.forwardRef<HTMLDivElement, TeamMorphProps>(
                                         duration: 0.25,
                                       },
                                     }}
-                                    className="text-[12px] tabular-nums text-zinc-400"
+                                    className="text-[12px] tabular-nums text-zinc-400 dark:text-zinc-500"
                                   >
                                     {m.awayFor}m
                                   </motion.span>
@@ -947,7 +947,7 @@ export const TeamMorph = React.forwardRef<HTMLDivElement, TeamMorphProps>(
                       }}
                       exit={LEAVE}
                       whileTap={{ scale: 0.97 }}
-                      className="mx-1 mt-3 flex w-[calc(100%-0.5rem)] cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#242423]/5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-[#242423]/8 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/6 dark:text-zinc-200 dark:hover:bg-white/10"
+                      className="mx-1 mt-3 flex w-[calc(100%-0.5rem)] cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#242423]/5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-[#242423]/8 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/6 dark:text-zinc-200 dark:hover:bg-white/10 dark:hover:text-zinc-100"
                     >
                       <UserPlusIcon className="size-4" strokeWidth={2} />
                       Invite

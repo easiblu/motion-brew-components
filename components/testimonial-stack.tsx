@@ -115,7 +115,7 @@ function SampleLogo({ src, name, wordmark }: { src: string; name: string; wordma
   ) : (
     <span className="flex items-center gap-2">
       <img src={src} alt="" draggable={false} className="size-6 object-contain" />
-      <span className="text-base font-semibold tracking-[-0.02em] text-[#242423]">{name}</span>
+      <span className="text-base font-semibold tracking-[-0.02em] text-[#242423] dark:text-zinc-100">{name}</span>
     </span>
   );
 }
@@ -174,7 +174,7 @@ function Star({ on }: { on: boolean }) {
     <svg
       data-star
       viewBox="0 0 20 20"
-      className={cn("size-4", on ? "text-[#f5a524]" : "text-[#242423]/15")}
+      className={cn("size-4", on ? "text-[#f5a524]" : "text-[#242423]/15 dark:text-zinc-100/15")}
       aria-hidden
     >
       <path
@@ -192,7 +192,7 @@ function Star({ on }: { on: boolean }) {
  * being readable yet.
  */
 function Ghost({ stars }: { stars: boolean }) {
-  const bar = "rounded-full bg-[#242423]/[0.06]";
+  const bar = "rounded-full bg-[#242423]/[0.06] dark:bg-white/[0.08]";
   return (
     <div data-ghost aria-hidden className="pointer-events-none absolute inset-0 flex flex-col p-8">
       <div className="flex h-7 items-center justify-between">
@@ -238,7 +238,7 @@ function Card({ t, stars }: { t: TestimonialStackItem; stars: boolean }) {
           </span>
         )}
       </div>
-      <p className="mt-6 text-[24px] font-medium leading-[34px] tracking-[-0.015em] text-[#242423] @max-[25rem]:text-[20px] @max-[25rem]:leading-[28px]">
+      <p className="mt-6 text-[24px] font-medium leading-[34px] tracking-[-0.015em] text-[#242423] @max-[25rem]:text-[20px] @max-[25rem]:leading-[28px] dark:text-zinc-100">
         {words.map((w, i) => (
           <React.Fragment key={i}>
             <span data-word className="inline-block">
@@ -256,8 +256,8 @@ function Card({ t, stars }: { t: TestimonialStackItem; stars: boolean }) {
           className="size-12 shrink-0 rounded-full object-cover"
         />
         <div className="min-w-0">
-          <p data-meta className="truncate text-base font-semibold leading-6 text-[#242423]">{t.name}</p>
-          <p data-meta className="truncate text-sm leading-5 text-zinc-500">{t.role}</p>
+          <p data-meta className="truncate text-base font-semibold leading-6 text-[#242423] dark:text-zinc-100">{t.name}</p>
+          <p data-meta className="truncate text-sm leading-5 text-zinc-500 dark:text-zinc-400">{t.role}</p>
         </div>
       </div>
     </div>
@@ -604,7 +604,7 @@ export const TestimonialStack = React.forwardRef<HTMLDivElement, TestimonialStac
                 key={i}
                 ref={(el) => void (els.current[i] = el)}
                 aria-hidden={i !== front}
-                className="@container absolute left-0 top-0 overflow-hidden rounded-[24px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_18px_40px_-18px_rgba(0,0,0,0.28)] ring-1 ring-[#242423]/[0.06] will-change-transform"
+                className="@container absolute left-0 top-0 overflow-hidden rounded-[24px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.05),0_18px_40px_-18px_rgba(0,0,0,0.28)] ring-1 ring-[#242423]/[0.06] will-change-transform dark:bg-zinc-900 dark:ring-white/[0.08]"
                 style={{ width, height }}
               >
                 <Card t={t} stars={stars} />

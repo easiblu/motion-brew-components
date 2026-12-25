@@ -69,7 +69,8 @@ const DEFAULT_COLUMNS: Column[] = [
 ];
 
 // Violet first, then ink, so the larger "good" column reads strongest.
-const PALETTE = ["#8b7cf6", "#242423", "#3b9eea", "#269a5a"];
+// The ink column comes through a variable on the card: ink, or a raised grey in dark mode.
+const PALETTE = ["#8b7cf6", "var(--cc-ink)", "#3b9eea", "#269a5a"];
 
 const GLIDE = [0.22, 1, 0.36, 1] as const;
 const COUNT = [0.5, 1, 0.89, 1] as const;
@@ -128,7 +129,7 @@ export const ColumnCard = React.forwardRef<HTMLDivElement, ColumnCardProps>(
       <div
         ref={root}
         className={cn(
-          "relative flex w-[340px] max-w-full flex-col overflow-hidden rounded-3xl bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
+          "relative flex w-[340px] max-w-full flex-col overflow-hidden rounded-3xl [--cc-ink:#242423] dark:[--cc-ink:#52525b] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >

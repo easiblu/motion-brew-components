@@ -412,7 +412,7 @@ export const MorphSearch = React.forwardRef<HTMLDivElement, MorphSearchProps>(fu
           <motion.span
             animate={{ rotate: tilt, scale: focused ? 1.05 : 1 }}
             transition={{ type: "spring", stiffness: 500, damping: 18 }}
-            className={cn("flex shrink-0", focused ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500")}
+            className={cn("flex shrink-0", focused ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400")}
           >
             <SearchIcon className="size-[18px]" strokeWidth={2.25} />
           </motion.span>
@@ -484,7 +484,7 @@ export const MorphSearch = React.forwardRef<HTMLDivElement, MorphSearchProps>(fu
                 whileHover={{ rotate: 90 }}
                 whileTap={{ scale: 0.85 }}
                 transition={{ duration: 0.25, ease: GLIDE }}
-                className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 transition-colors hover:bg-[#242423]/6 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100"
+                className="grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-zinc-500 transition-colors hover:bg-[#242423]/6 hover:text-zinc-900 outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/10 dark:hover:text-zinc-100 dark:text-zinc-400"
               >
                 <XIcon className="size-4" strokeWidth={2.25} />
               </motion.button>

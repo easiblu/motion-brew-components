@@ -1996,7 +1996,7 @@ const ROW: Variants = {
 function FileCard() {
   return (
     <div className="flex w-[280px] items-center gap-3 rounded-2xl bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900">
-      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#242423]/[0.06] text-xs font-semibold text-zinc-500 dark:bg-white/[0.08]">
+      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#242423]/[0.06] text-xs font-semibold text-zinc-500 dark:bg-white/[0.08] dark:text-zinc-400">
         PDF
       </span>
       <div className="min-w-0 flex-1">
@@ -2160,11 +2160,11 @@ function Panel({
               </AnimatePresence>
             </span>
             {it.items ? (
-              <span className="relative grid size-4 place-items-center text-zinc-400">
+              <span className="relative grid size-4 place-items-center text-zinc-400 dark:text-zinc-500">
                 <ChevronRightIcon className="size-4" active={on} />
               </span>
             ) : it.shortcut ? (
-              <kbd className="relative font-sans text-xs text-zinc-400">
+              <kbd className="relative font-sans text-xs text-zinc-400 dark:text-zinc-500">
                 {it.shortcut}
               </kbd>
             ) : null}

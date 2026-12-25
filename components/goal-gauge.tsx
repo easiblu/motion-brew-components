@@ -192,7 +192,7 @@ const MAX_BLUR = 0.5;
 
 function Digit({ digit, still }: { digit: number; still: boolean }) {
   return (
-    <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden">
+    <span aria-hidden className="relative inline-block h-[1em] w-[0.62em] overflow-hidden">
       <motion.span
         className="absolute inset-x-0 top-0 flex flex-col"
         initial={{ y: "0%" }}
@@ -213,7 +213,8 @@ function Digit({ digit, still }: { digit: number; still: boolean }) {
 function Rolling({ text, still }: { text: string; still: boolean }) {
   const chars = Array.from(text);
   return (
-    <span aria-label={text} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{text}</span>
       {chars.map((ch, i) => {
         // Key from the right so a column keeps its identity as the number grows.
         const key = chars.length - i;
@@ -338,7 +339,8 @@ function Odometer({
   }
 
   return (
-    <span aria-label={label} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{label}</span>
       <span aria-hidden className="inline-flex">
         {before}
         {cells}

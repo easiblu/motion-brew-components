@@ -66,7 +66,11 @@ export interface DownloadButtonProps {
 type Phase = "idle" | "loading" | "done";
 
 const GLIDE = [0.22, 1, 0.36, 1] as const;
-const INK = "#242423";
+// The resting colour comes from a class on the button (--db-ink: ink, a raised grey in dark mode).
+// GSAP cannot tween a CSS variable, so it reads the current value when it animates, and clears its
+// own colour once the button is back at rest, so a later theme switch still applies.
+const inkOf = (el: Element | null) =>
+  (el && getComputedStyle(el).getPropertyValue("--db-ink").trim()) || "#242423";
 const SUCCESS = "#269a5a";
 
 /** A label that rolls up out of a blur whenever it changes. */
@@ -129,7 +133,7 @@ export const DownloadButton = React.forwardRef<
         scale: 1,
         svgOrigin: "9.75 10.75",
       });
-      gsap.set("[data-bg]", { backgroundColor: INK });
+      gsap.set("[data-bg]", { clearProps: "backgroundColor" });
       if (still) return;
       // The fill's waving edge and the liquid's surface roll forever; they only show while filling.
       gsap.to("[data-wave]", {
@@ -166,7 +170,14 @@ export const DownloadButton = React.forwardRef<
       duration: 0.3,
       ease: "power2.inOut",
     });
-    gsap.to("[data-bg]", { backgroundColor: INK, duration: 0.3 });
+    gsap.to("[data-bg]", {
+      backgroundColor: inkOf(root.current),
+      duration: 0.3,
+      // Its own element: the callback runs after the scoped context, where a selector would reach the page.
+      onComplete() {
+        gsap.set(this.targets(), { clearProps: "backgroundColor" });
+      },
+    });
     gsap.to("[data-check]", { strokeDashoffset: 1, duration: 0.2 });
     gsap.to("[data-liquid]", {
       y: 16,
@@ -304,7 +315,7 @@ export const DownloadButton = React.forwardRef<
       aria-busy={phase === "loading"}
       whileTap={still || phase === "loading" ? undefined : { scale: 0.97 }}
       className={cn(
-        "group relative flex h-12 w-[240px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+        "group relative flex h-12 w-[240px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-medium text-white outline-none [--db-ink:#242423] dark:[--db-ink:#3f3f46] focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
         phase === "loading" && "cursor-progress",
         className,
       )}
@@ -312,8 +323,7 @@ export const DownloadButton = React.forwardRef<
       <span
         data-bg
         aria-hidden
-        className="absolute inset-0"
-        style={{ background: INK }}
+        className="absolute inset-0 bg-[var(--db-ink)]"
       />
       {/* The fill and its waving edge. */}
       <span data-fill aria-hidden className="absolute inset-y-0 left-0 w-full">

@@ -44,7 +44,7 @@ function cn(...inputs: ClassValue[]): string {
 export type PixelBlastShape = "square" | "circle" | "diamond";
 
 export interface PixelBlastProps {
-  /** Pixel colour. Default `"#252528"`. */
+  /** Pixel colour. Default near-black, or light grey in dark mode. */
   color?: string;
   /** Grid cell in px; the largest dot fills most of a cell. Default `6`. */
   cellSize?: number;
@@ -126,7 +126,8 @@ function PixelField({
   ripples,
   reveal,
 }: {
-  color: string;
+  /** Unset, the canvas takes the surface's ink (--pb-ink), which follows dark mode. */
+  color?: string;
   cell: number;
   shape: PixelBlastShape;
   speed: number;
@@ -207,7 +208,7 @@ function PixelField({
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = color;
+      ctx.fillStyle = color ?? getComputedStyle(el).color;
       // The entrance: pixels spread out from the centre behind a bright edge.
       const start = reveal.current;
       const pr = still
@@ -346,10 +347,14 @@ function PixelField({
       time = 3;
       draw();
     } else raf = requestAnimationFrame(frame);
+    // A theme change redraws at once, even when the field is holding still.
+    const themes = new MutationObserver(() => draw());
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      themes.disconnect();
     };
   }, [
     color,
@@ -369,7 +374,7 @@ function PixelField({
     <canvas
       ref={canvas}
       aria-hidden
-      className="pointer-events-none absolute inset-0 size-full"
+      className="pointer-events-none absolute inset-0 size-full text-[var(--pb-ink)]"
     />
   );
 }
@@ -377,7 +382,7 @@ function PixelField({
 export const PixelBlast = React.forwardRef<HTMLDivElement, PixelBlastProps>(
   function PixelBlast(
     {
-      color = "#252528",
+      color,
       cellSize = 6,
       shape = "square",
       speed = 1,
@@ -426,7 +431,7 @@ export const PixelBlast = React.forwardRef<HTMLDivElement, PixelBlastProps>(
             : undefined
         }
         className={cn(
-          "relative isolate min-h-[320px] w-full overflow-hidden",
+          "relative isolate min-h-[320px] w-full overflow-hidden [--pb-ink:#252528] dark:[--pb-ink:#d4d4d8]",
           className,
         )}
       >

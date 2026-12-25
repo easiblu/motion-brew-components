@@ -424,7 +424,7 @@ function ReactionButton({
           (mode === "pick" && current) ||
             (mode === "add" && count > 0 && current)
             ? "bg-zinc-200/80 text-zinc-900 dark:bg-white/12 dark:text-zinc-100"
-            : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 dark:bg-white/6 dark:text-zinc-300 dark:hover:bg-white/10",
+            : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 dark:bg-white/6 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-100",
         )}
       >
         <span className="relative grid size-5 place-items-center">
@@ -522,7 +522,7 @@ export const ReactionCard = React.forwardRef<HTMLDivElement, ReactionCardProps>(
             src={avatar}
             alt=""
             draggable={false}
-            className="size-10 rounded-full bg-zinc-200 object-cover"
+            className="size-10 rounded-full bg-zinc-200 object-cover dark:bg-white/10"
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{author}</p>

@@ -90,7 +90,9 @@ const RX = 268;
 const RY = 178;
 const TILE = 56;
 const HUB = 104;
-const INK = "#242423";
+// Ink through a variable on the card, so it turns light in dark mode. Set with style, not SVG
+// attributes, which do not all read CSS variables.
+const INK = "var(--ih-ink)";
 const GLIDE = [0.22, 1, 0.36, 1] as const;
 // The entrance, in seconds: the hub lands, then wires grow out one by one,
 // clockwise, and each tile pops in as its wire reaches it.
@@ -150,13 +152,13 @@ function AppIcon({ icon }: { icon: HubApp["icon"] }) {
 function OrbitMark({ still }: { still: boolean }) {
   return (
     <svg viewBox="0 0 40 40" className="size-10" aria-hidden>
-      <circle cx="20" cy="20" r="5" fill={INK} />
+      <circle cx="20" cy="20" r="5" style={{ fill: INK }} />
       <circle
         cx="20"
         cy="20"
         r="13"
         fill="none"
-        stroke={INK}
+        style={{ stroke: INK }}
         strokeOpacity="0.25"
         strokeWidth="1.5"
       />
@@ -165,7 +167,7 @@ function OrbitMark({ still }: { still: boolean }) {
         animate={still ? undefined : { rotate: 360 }}
         transition={{ duration: 6, ease: "linear", repeat: Infinity }}
       >
-        <circle cx="33" cy="20" r="3" fill={INK} />
+        <circle cx="33" cy="20" r="3" style={{ fill: INK }} />
       </motion.g>
     </svg>
   );
@@ -325,7 +327,7 @@ export const IntegrationHub = React.forwardRef<
       role="group"
       aria-label={`${label}, connected to ${apps.map((a) => a.label).join(", ")}`}
       className={cn(
-        "relative w-[640px] max-w-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900",
+        "relative w-[640px] max-w-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--ih-ink:#242423] dark:bg-zinc-900 dark:[--ih-ink:#e4e4e7]",
         className,
       )}
       style={{ height: H * scale }}
@@ -339,7 +341,7 @@ export const IntegrationHub = React.forwardRef<
           aria-hidden
           className="absolute inset-0"
           style={{
-            background: `radial-gradient(closest-side at ${CX}px ${CY}px, rgba(36,36,35,0.07), transparent 70%)`,
+            background: `radial-gradient(closest-side at ${CX}px ${CY}px, color-mix(in srgb, ${INK} 7%, transparent), transparent 70%)`,
           }}
           initial={still ? false : { opacity: 0, scale: 0.5 }}
           animate={shown ? { opacity: 1, scale: 1 } : undefined}
@@ -377,7 +379,7 @@ export const IntegrationHub = React.forwardRef<
                 ref={(el) => void (paths.current[i] = el)}
                 d={l.d}
                 fill="none"
-                stroke={INK}
+                style={{ stroke: INK }}
                 strokeWidth={lit ? 1.5 : 1}
                 className="pointer-events-none"
                 strokeLinecap="round"
@@ -414,7 +416,7 @@ export const IntegrationHub = React.forwardRef<
                 onPointerLeave={() => setHover((h) => (h === i ? null : h))}
               />
             ))}
-          <g ref={dots} fill={INK} className="pointer-events-none">
+          <g ref={dots} style={{ fill: INK }} className="pointer-events-none">
             {lines.flatMap((_, i) =>
               Array.from({ length: Math.max(1, trail) }, (_, k) => (
                 <circle key={`${i}-${k}`} r={0} opacity={0} />
@@ -461,7 +463,7 @@ export const IntegrationHub = React.forwardRef<
             className="absolute inset-0 rounded-[30px] bg-[#242423]/10 opacity-0 dark:bg-white/10"
           />
           <div className="relative grid size-full place-items-center rounded-[30px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06),0_16px_40px_-16px_rgba(0,0,0,0.28)] ring-1 ring-black/5 dark:bg-zinc-800 dark:ring-white/10">
-            <div className="grid size-[76px] place-items-center rounded-[22px] bg-[#242423]/[0.05] ring-1 ring-[#242423]/[0.06] dark:bg-white/[0.06]">
+            <div className="grid size-[76px] place-items-center rounded-[22px] bg-[#242423]/[0.05] ring-1 ring-[#242423]/[0.06] dark:bg-white/[0.06] dark:ring-white/[0.08]">
               {hub ?? <OrbitMark still={still} />}
             </div>
           </div>

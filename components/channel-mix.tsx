@@ -1142,18 +1142,18 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
         animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: 0.6, ease: GLIDE }}
         className={cn(
-          "@container w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "@container w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
         {/* Header band: icon, title and copy. Leave it out with header={false}. */}
         {header && (
           <div
-            className="bg-[#f1f1ef] px-6 pb-14 pt-6 @max-[18rem]:px-4"
+            className="bg-[#f1f1ef] px-6 pb-14 pt-6 @max-[18rem]:px-4 dark:bg-white/[0.06]"
             onPointerEnter={() => setHeadHover(true)}
             onPointerLeave={() => setHeadHover(false)}
           >
-            <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#4f46e5] shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+            <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#4f46e5] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900">
               <ChartPieIcon
                 className="size-5"
                 active={headHover || (shown && !settled)}
@@ -1162,7 +1162,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
             <h3 className="mt-6 text-xl font-semibold tracking-tight">
               {title}
             </h3>
-            <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-500">
+            <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
               {description}
             </p>
           </div>
@@ -1173,14 +1173,14 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
           animate={shown ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.55, ease: GLIDE, delay: still ? 0 : 0.12 }}
           className={cn(
-            "relative bg-white px-6 pb-6 pt-6 @max-[18rem]:px-4",
+            "relative bg-white px-6 pb-6 pt-6 @max-[18rem]:px-4 dark:bg-zinc-900",
             header && "-mt-8 rounded-t-[28px]",
           )}
         >
           {/* Headline */}
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="relative flex h-5 items-center gap-1.5 text-sm text-zinc-500">
+              <div className="relative flex h-5 items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={focus?.name ?? "all"}
@@ -1208,7 +1208,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     onPointerLeave={() => setTip(false)}
                     onFocus={() => setTip(true)}
                     onBlur={() => setTip(false)}
-                    className="grid size-5 cursor-help place-items-center rounded-full text-zinc-400 outline-none transition-colors hover:text-zinc-700 focus-visible:ring-2 focus-visible:ring-zinc-400"
+                    className="grid size-5 cursor-help place-items-center rounded-full text-zinc-400 outline-none transition-colors hover:text-zinc-700 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-500 dark:hover:text-zinc-300"
                   >
                     <Info className="size-3.5" />
                   </button>
@@ -1221,7 +1221,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                         exit={{ opacity: 0, y: -2, filter: "blur(4px)" }}
                         transition={{ duration: still ? 0 : 0.18, ease: GLIDE }}
-                        className="pointer-events-none absolute left-1/2 top-7 z-10 w-56 -translate-x-1/2 rounded-xl bg-[#242423] px-3 py-2 text-xs leading-relaxed text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)]"
+                        className="pointer-events-none absolute left-1/2 top-7 z-10 w-56 -translate-x-1/2 rounded-xl bg-[#242423] px-3 py-2 text-xs leading-relaxed text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] dark:bg-zinc-100 dark:text-zinc-900"
                       >
                         {info}
                       </motion.span>
@@ -1246,7 +1246,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     good={headChange >= 0}
                     nudge={active !== null}
                   />
-                  <span className="text-sm text-zinc-400">vs last week</span>
+                  <span className="text-sm text-zinc-400 dark:text-zinc-500">vs last week</span>
                 </span>
               </div>
             </div>
@@ -1256,7 +1256,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                 onClick={onDetails}
                 whileTap={still ? undefined : { scale: 0.95 }}
                 aria-label="Details"
-                className="group/btn flex h-9 shrink-0 cursor-pointer items-center gap-1 overflow-hidden rounded-full bg-[#242423]/[0.05] pl-3.5 pr-2.5 text-sm @max-[18rem]:px-2.5 font-medium outline-none transition-colors hover:bg-[#242423]/[0.09] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="group/btn flex h-9 shrink-0 cursor-pointer items-center gap-1 overflow-hidden rounded-full bg-[#242423]/[0.05] pl-3.5 pr-2.5 text-sm @max-[18rem]:px-2.5 font-medium outline-none transition-colors hover:bg-[#242423]/[0.09] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
               >
                 {/* A narrow card keeps the arrow and drops the word, so the label beside it has room. */}
                 <span className="@max-[18rem]:hidden">Details</span>
@@ -1347,7 +1347,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     ease: GLIDE,
                     delay: settled || still ? 0 : 0.6 + i * 0.06,
                   }}
-                  className="flex h-8 cursor-default items-center gap-2 rounded-full bg-[#242423]/[0.04] pl-2.5 pr-3 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+                  className="flex h-8 cursor-default items-center gap-2 rounded-full bg-[#242423]/[0.04] pl-2.5 pr-3 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.05]"
                 >
                   <motion.span
                     className="size-2 rounded-full"
@@ -1356,7 +1356,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     transition={{ type: "spring", stiffness: 500, damping: 20 }}
                   />
                   {c.name}
-                  <span className="tabular-nums text-zinc-400">
+                  <span className="tabular-nums text-zinc-400 dark:text-zinc-500">
                     {Math.round((c.sessions / total) * 100)}%
                   </span>
                 </motion.button>
@@ -1364,7 +1364,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
             })}
           </div>
 
-          <div aria-hidden className="-mx-6 my-5 h-px bg-[#242423]/[0.07] @max-[18rem]:-mx-4" />
+          <div aria-hidden className="-mx-6 my-5 h-px bg-[#242423]/[0.07] @max-[18rem]:-mx-4 dark:bg-white/[0.09]" />
 
           {/* Metrics */}
           <div
@@ -1374,7 +1374,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
           >
             <div
               role="row"
-              className="grid grid-cols-[1fr_auto_80px] gap-3 px-2 pb-2 text-xs text-zinc-400 @max-[18rem]:grid-cols-[1fr_auto_auto] @max-[18rem]:gap-2 @max-[18rem]:px-0"
+              className="grid grid-cols-[1fr_auto_80px] gap-3 px-2 pb-2 text-xs text-zinc-400 @max-[18rem]:grid-cols-[1fr_auto_auto] @max-[18rem]:gap-2 @max-[18rem]:px-0 dark:text-zinc-500"
             >
               <span role="columnheader">Metric</span>
               <span role="columnheader" className="text-right">
@@ -1403,12 +1403,12 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     ease: GLIDE,
                     delay: still ? 0 : 0.7 + i * 0.07,
                   }}
-                  className="relative grid h-11 grid-cols-[1fr_auto_80px] items-center gap-3 rounded-xl px-2 @max-[18rem]:grid-cols-[1fr_auto_auto] @max-[18rem]:gap-2 @max-[18rem]:px-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-300"
+                  className="relative grid h-11 grid-cols-[1fr_auto_80px] items-center gap-3 rounded-xl px-2 @max-[18rem]:grid-cols-[1fr_auto_auto] @max-[18rem]:gap-2 @max-[18rem]:px-0 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-zinc-300 dark:focus-visible:ring-white/15"
                 >
                   {on && (
                     <motion.span
                       layoutId={`${id}-row`}
-                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04]"
+                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04] dark:bg-white/[0.05]"
                       transition={still ? { duration: 0 } : PILL}
                     />
                   )}
@@ -1419,7 +1419,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                     <span
                       className={cn(
                         "grid size-5 place-items-center transition-colors",
-                        on ? "text-[#242423]" : "text-zinc-400",
+                        on ? "text-[#242423] dark:text-zinc-100" : "text-zinc-400 dark:text-zinc-500",
                       )}
                     >
                       <Icon className="size-[18px]" active={on} />
@@ -1428,7 +1428,7 @@ export const ChannelMix = React.forwardRef<HTMLDivElement, ChannelMixProps>(
                   </span>
                   <span
                     role="cell"
-                    className="relative flex items-center justify-end text-sm tabular-nums text-zinc-600"
+                    className="relative flex items-center justify-end text-sm tabular-nums text-zinc-600 dark:text-zinc-400"
                   >
                     <span className="sr-only">{m.value}</span>
                     <RollText

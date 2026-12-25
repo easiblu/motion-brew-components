@@ -1065,14 +1065,14 @@ export const EventCard = React.forwardRef<HTMLDivElement, EventCardProps>(
           >
             <p className="flex items-center gap-2.5">
               <CalendarDaysIcon
-                className="size-[18px] text-zinc-400"
+                className="size-[18px] text-zinc-400 dark:text-zinc-500"
                 strokeWidth={1.75}
                 aria-hidden
               />
               {date}
             </p>
             <p className="flex items-center gap-2.5">
-              <span className="text-zinc-400">
+              <span className="text-zinc-400 dark:text-zinc-500">
                 <SweepClock time={start} play={show} still={still} />
               </span>
               {time}
@@ -1173,7 +1173,7 @@ export const EventCard = React.forwardRef<HTMLDivElement, EventCardProps>(
                               className={cn(
                                 "grid size-9 place-items-center overflow-hidden rounded-full text-xs font-semibold ring-2 ring-white dark:ring-zinc-900",
                                 g.avatar
-                                  ? "bg-zinc-200"
+                                  ? "bg-zinc-200 dark:bg-white/10"
                                   : "bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300",
                               )}
                             >
@@ -1214,7 +1214,7 @@ export const EventCard = React.forwardRef<HTMLDivElement, EventCardProps>(
                       aria-label="Invite a guest"
                       onClick={invite}
                       whileTap={still ? undefined : { scale: 0.9 }}
-                      className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-dashed border-zinc-300 text-zinc-500 outline-none transition-colors hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/20 dark:text-zinc-400 dark:hover:bg-white/8"
+                      className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-dashed border-zinc-300 text-zinc-500 outline-none transition-colors hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-white/20 dark:text-zinc-400 dark:hover:bg-white/8 dark:hover:text-zinc-100"
                     >
                       <PlusIcon
                         className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90"
@@ -1283,7 +1283,7 @@ export const EventCard = React.forwardRef<HTMLDivElement, EventCardProps>(
                         : { type: "spring", stiffness: 500, damping: 36 }
                     }
                     style={{ borderRadius: 999 }}
-                    className="group flex h-12 min-w-0 flex-1 @max-[18rem]:basis-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900 dark:focus-visible:ring-offset-zinc-900"
+                    className="group flex h-12 min-w-0 flex-1 @max-[18rem]:basis-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white dark:focus-visible:ring-offset-zinc-900"
                   >
                     {cta}
                     <span

@@ -474,9 +474,11 @@ function Bar({
           )}
         </AnimatePresence>
         <motion.span
-          className="relative flex h-full items-center justify-between gap-3 whitespace-nowrap px-4 text-sm"
-          animate={{ color: active ? "#ffffff" : "#242423" }}
-          transition={{ duration: 0.3, ease: GLIDE }}
+          // White on a lit bar; ink otherwise, except in dark mode, where it stays white and the bar's dim fades it.
+          className={cn(
+            "relative flex h-full items-center justify-between gap-3 whitespace-nowrap px-4 text-sm transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            active ? "text-white" : "text-[#242423] dark:text-white",
+          )}
         >
           <span className="font-medium">{bar.label}</span>
           <span className="tabular-nums opacity-60">

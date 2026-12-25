@@ -1324,7 +1324,7 @@ function Avatar({
           initial={still ? false : { scale: 0.4 }}
           animate={{ scale: 1, backgroundColor: color }}
           transition={POP}
-          className="relative size-full rounded-full ring-2 ring-white"
+          className="relative size-full rounded-full ring-2 ring-white dark:ring-zinc-900"
         />
       </span>
     </motion.span>
@@ -1432,7 +1432,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
         <motion.span
           layoutId={`${id}-glide`}
           transition={still ? { duration: 0 } : PILL}
-          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05]"
+          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05] dark:bg-white/[0.07]"
         />
       );
 
@@ -1472,7 +1472,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
               transition={still ? { duration: 0 } : MORPH}
               style={{ borderRadius: open ? 28 : 999 }}
               className={cn(
-                "overflow-hidden bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+                "overflow-hidden bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
                 open ? "w-full" : "w-auto",
               )}
             >
@@ -1499,7 +1499,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     whileHover={still ? undefined : { scale: 1.02 }}
                     whileTap={still ? undefined : { scale: 0.96 }}
                     transition={{ duration: 0.25 }}
-                    className="group flex h-12 cursor-pointer items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3.5 outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                    className="group flex h-12 cursor-pointer items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-3.5 outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39"
                   >
                     <Avatar
                       src={avatar}
@@ -1515,7 +1515,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     >
                       {name}
                     </motion.span>
-                    <span className="grid text-[#242423]/45 transition-transform duration-300 group-hover:translate-y-px">
+                    <span className="grid text-[#242423]/45 transition-transform duration-300 group-hover:translate-y-px dark:text-zinc-100/45">
                       <ChevronDownIcon className="size-4" strokeWidth={2.25} />
                     </span>
                   </motion.button>
@@ -1538,7 +1538,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     className="w-[320px] max-w-full p-2"
                   >
                     {/* Header band */}
-                    <div className="rounded-[22px] bg-[#f1f1ef] p-3">
+                    <div className="rounded-[22px] bg-[#f1f1ef] p-3 dark:bg-white/[0.06]">
                       <div className="flex items-center gap-3">
                         <Avatar
                           src={avatar}
@@ -1557,7 +1557,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                           </motion.p>
                           <motion.p
                             variants={ITEM}
-                            className="flex items-center gap-1.5 text-[12px] leading-4 text-[#242423]/55"
+                            className="flex items-center gap-1.5 text-[12px] leading-4 text-[#242423]/55 dark:text-zinc-100/55"
                           >
                             <span className="truncate">{handle}</span>
                             <span aria-hidden>·</span>
@@ -1570,7 +1570,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                           aria-label="Collapse menu"
                           onClick={close}
                           whileTap={still ? undefined : { scale: 0.88 }}
-                          className="group grid size-8 shrink-0 cursor-pointer place-items-center self-start rounded-full text-[#242423]/50 outline-none transition-colors hover:bg-white hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                          className="group grid size-8 shrink-0 cursor-pointer place-items-center self-start rounded-full text-[#242423]/50 outline-none transition-colors hover:bg-white hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:text-zinc-100/50 dark:hover:bg-zinc-900 dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
                         >
                           <span className="grid rotate-180">
                             <ChevronDownIcon
@@ -1586,7 +1586,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                         variants={ITEM}
                         role="radiogroup"
                         aria-label="Status"
-                        className="mt-3 grid grid-cols-4 rounded-full bg-[#242423]/[0.05] p-0.5"
+                        className="mt-3 grid grid-cols-4 rounded-full bg-[#242423]/[0.05] p-0.5 dark:bg-white/[0.07]"
                       >
                         {ORDER.map((s) => {
                           const on = status === s;
@@ -1603,17 +1603,17 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                               }}
                               whileTap={still ? undefined : { scale: 0.92 }}
                               className={cn(
-                                "relative flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[12px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+                                "relative flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full text-[12px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
                                 on
-                                  ? "text-[#242423]"
-                                  : "text-[#242423]/55 hover:text-[#242423]",
+                                  ? "text-[#242423] dark:text-zinc-100"
+                                  : "text-[#242423]/55 hover:text-[#242423] dark:text-zinc-100/55 dark:hover:text-zinc-100",
                               )}
                             >
                               {on && (
                                 <motion.span
                                   layoutId={`${id}-status`}
                                   transition={still ? { duration: 0 } : PILL}
-                                  className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                                  className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-zinc-900"
                                 />
                               )}
                               <motion.span
@@ -1644,12 +1644,12 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                           whileHover={still ? undefined : { y: -3 }}
                           whileTap={still ? undefined : { scale: 0.94 }}
                           transition={POP}
-                          className="group relative flex h-[76px] cursor-pointer flex-col justify-between rounded-[18px] bg-[#242423]/[0.04] p-3 text-left outline-none transition-colors duration-200 hover:bg-[#242423]/[0.07] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                          className="group relative flex h-[76px] cursor-pointer flex-col justify-between rounded-[18px] bg-[#242423]/[0.04] p-3 text-left outline-none transition-colors duration-200 hover:bg-[#242423]/[0.07] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:bg-white/[0.05] dark:hover:bg-white/[0.09] dark:focus-visible:ring-white/39"
                         >
                           <span className="flex items-start justify-between">
-                            <Icon className="size-[18px] text-[#242423]/70 transition-colors group-hover:text-[#242423]" />
+                            <Icon className="size-[18px] text-[#242423]/70 transition-colors group-hover:text-[#242423] dark:text-zinc-100/70 dark:group-hover:text-zinc-100" />
                             {kbd && (
-                              <span className="grid h-5 min-w-5 place-items-center rounded-md bg-white px-1 text-[12px] font-medium text-[#242423]/50 shadow-[0_1px_0_rgba(36,36,35,0.08)]">
+                              <span className="grid h-5 min-w-5 place-items-center rounded-md bg-white px-1 text-[12px] font-medium text-[#242423]/50 shadow-[0_1px_0_rgba(36,36,35,0.08)] dark:bg-zinc-900 dark:text-zinc-100/50">
                                 {kbd}
                               </span>
                             )}
@@ -1664,7 +1664,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     {/* Workspaces */}
                     <motion.p
                       variants={ITEM}
-                      className="px-3 pb-1 pt-3 text-[12px] font-medium text-[#242423]/45"
+                      className="px-3 pb-1 pt-3 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45"
                     >
                       Workspaces
                     </motion.p>
@@ -1686,7 +1686,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                             onWorkspaceChange?.(w.id);
                           }}
                           whileTap={still ? undefined : { scale: 0.98 }}
-                          className="group relative flex h-12 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                          className="group relative flex h-12 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39"
                         >
                           {glide(key)}
                           <motion.span
@@ -1704,7 +1704,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                             <span className="block truncate text-[14px] font-medium leading-5">
                               {w.name}
                             </span>
-                            <span className="block truncate text-[12px] leading-4 text-[#242423]/50">
+                            <span className="block truncate text-[12px] leading-4 text-[#242423]/50 dark:text-zinc-100/50">
                               {w.plan}
                             </span>
                           </span>
@@ -1713,7 +1713,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                               <motion.span
                                 layoutId={`${id}-ws-check`}
                                 transition={still ? { duration: 0 } : POP}
-                                className="grid size-6 place-items-center rounded-full bg-[#242423] text-white"
+                                className="grid size-6 place-items-center rounded-full bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900"
                               >
                                 <CheckIcon
                                   className="size-3.5"
@@ -1735,10 +1735,10 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                       onFocus={() => setHover("new")}
                       onClick={onNewWorkspace}
                       whileTap={still ? undefined : { scale: 0.98 }}
-                      className="group relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-left text-[14px] font-medium text-[#242423]/70 outline-none hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                      className="group relative flex h-11 w-full cursor-pointer items-center gap-3 rounded-2xl px-2 text-left text-[14px] font-medium text-[#242423]/70 outline-none hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:text-zinc-100/70 dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
                     >
                       {glide("new")}
-                      <span className="relative grid size-8 place-items-center rounded-[10px] border border-dashed border-[#242423]/25 transition-colors group-hover:border-[#242423]/50">
+                      <span className="relative grid size-8 place-items-center rounded-[10px] border border-dashed border-[#242423]/25 transition-colors group-hover:border-[#242423]/50 dark:border-white/33 dark:group-hover:border-white/65">
                         <PlusIcon className="size-4" strokeWidth={2.25} />
                       </span>
                       <span className="relative">New workspace</span>
@@ -1748,15 +1748,15 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     {storage && (
                       <motion.div
                         variants={ITEM}
-                        className="mx-1 mt-2 rounded-[18px] bg-[#242423]/[0.04] p-3"
+                        className="mx-1 mt-2 rounded-[18px] bg-[#242423]/[0.04] p-3 dark:bg-white/[0.05]"
                       >
                         <div className="flex items-baseline justify-between text-[12px]">
                           <span className="font-medium">Storage</span>
-                          <span className="tabular-nums text-[#242423]/55">
+                          <span className="tabular-nums text-[#242423]/55 dark:text-zinc-100/55">
                             {storage[0]} of {storage[1]} GB
                           </span>
                         </div>
-                        <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-[#242423]/[0.08]">
+                        <div className="relative mt-2 h-1.5 overflow-hidden rounded-full bg-[#242423]/[0.08] dark:bg-white/[0.10]">
                           <motion.div
                             initial={still ? false : { width: 0 }}
                             animate={{ width: `${used * 100}%` }}
@@ -1770,12 +1770,12 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                                     delay: 0.35,
                                   }
                             }
-                            className="relative h-full overflow-hidden rounded-full bg-[#242423]"
+                            className="relative h-full overflow-hidden rounded-full bg-[#242423] dark:bg-zinc-100"
                           >
                             {!still && (
                               <motion.span
                                 aria-hidden
-                                className="absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                                className="absolute inset-y-0 w-8 bg-gradient-to-r from-transparent via-white/60 to-transparent dark:via-zinc-900/60"
                                 initial={{ x: "-150%" }}
                                 animate={{ x: "600%" }}
                                 transition={{
@@ -1793,7 +1793,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                           type="button"
                           data-item=""
                           onClick={onUpgrade}
-                          className="group mt-2.5 flex cursor-pointer items-center gap-1.5 rounded-full text-[12px] font-medium text-[#242423]/70 outline-none transition-colors hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                          className="group mt-2.5 flex cursor-pointer items-center gap-1.5 rounded-full text-[12px] font-medium text-[#242423]/70 outline-none transition-colors hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:text-zinc-100/70 dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
                         >
                           <SparklesIcon className="size-3.5" />
                           Upgrade for 100 GB
@@ -1808,7 +1808,7 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                     <motion.div
                       variants={ITEM}
                       aria-hidden
-                      className="mx-1 my-2 h-px bg-[#242423]/[0.07]"
+                      className="mx-1 my-2 h-px bg-[#242423]/[0.07] dark:bg-white/[0.09]"
                     />
                     <motion.button
                       variants={ITEM}
@@ -1820,8 +1820,8 @@ export const AccountMenu = React.forwardRef<HTMLDivElement, AccountMenuProps>(
                       onClick={signOut}
                       whileTap={still ? undefined : { scale: 0.98 }}
                       className={cn(
-                        "group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl px-3 text-left text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30",
-                        leaving ? "text-[#d64545]" : "text-[#242423]",
+                        "group relative flex h-11 w-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl px-3 text-left text-[14px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
+                        leaving ? "text-[#d64545]" : "text-[#242423] dark:text-zinc-100",
                       )}
                     >
                       {!leaving && glide("out")}

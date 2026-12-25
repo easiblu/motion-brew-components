@@ -1516,7 +1516,8 @@ function Odometer({
   }
 
   return (
-    <span aria-label={label} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{label}</span>
       <span aria-hidden className="inline-flex">
         {before}
         {cells}

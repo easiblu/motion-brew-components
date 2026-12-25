@@ -1013,7 +1013,7 @@ export const ProfileCard = React.forwardRef<HTMLDivElement, ProfileCardProps>(fu
           whileHover={still ? undefined : { scale: 1.05, rotate: -3 }}
           className="relative -mt-10 size-20 rounded-full bg-white p-1 dark:bg-zinc-900"
         >
-          <img src={avatar} alt="" className="size-full rounded-full bg-zinc-100 object-cover dark:bg-zinc-800" draggable={false} />
+          <img src={avatar} alt="" width={72} height={72} className="size-full rounded-full bg-zinc-100 object-cover dark:bg-zinc-800" draggable={false} />
           <span className="absolute bottom-1 right-1 grid size-4 place-items-center rounded-full bg-white dark:bg-zinc-900">
             <span className="relative grid size-2.5 place-items-center">
               {!still && (
@@ -1111,8 +1111,8 @@ export const ProfileCard = React.forwardRef<HTMLDivElement, ProfileCardProps>(fu
             className={cn(
               "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
               following
-                ? "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1] dark:bg-white/[0.08] dark:text-zinc-100"
-                : "bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900",
+                ? "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1] dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]"
+                : "bg-[#242423] text-white dark:bg-zinc-700 dark:text-white",
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>

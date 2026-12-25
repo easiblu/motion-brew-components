@@ -519,7 +519,7 @@ function ActionRow({
         viewBox="0 0 24 24"
         className={cn(
           "relative size-[18px] shrink-0 fill-none stroke-current transition-colors",
-          active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-400",
+          active ? "text-zinc-900 dark:text-zinc-100" : "text-zinc-400 dark:text-zinc-500",
         )}
         strokeWidth={1.75}
         strokeLinecap="round"

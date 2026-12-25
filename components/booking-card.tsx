@@ -610,7 +610,7 @@ function MonthMenu({
           transition={still ? { duration: 0 } : PILL}
           className="grid"
         >
-          <ChevronDownIcon className="size-4 text-zinc-500" strokeWidth={2.25} />
+          <ChevronDownIcon className="size-4 text-zinc-500 dark:text-zinc-400" strokeWidth={2.25} />
         </motion.span>
       </motion.button>
 
@@ -1052,9 +1052,12 @@ function Confirmation({
             onAdd?.();
           }}
           whileTap={still || added ? undefined : { scale: 0.98 }}
-          animate={{ backgroundColor: added ? SUCCESS : "#242423" }}
-          transition={{ duration: still ? 0 : 0.3, ease: GLIDE }}
-          className="flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900"
+          // Ink until it is added, then the success green; a raised grey in dark mode.
+          className={cn(
+            "flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-white outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+            added ? "bg-[#269a5a]" : "bg-[#242423] dark:bg-zinc-700",
+            still && "transition-none",
+          )}
         >
           <span className="relative grid size-4 place-items-center">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -1483,19 +1486,17 @@ export const BookingCard = React.forwardRef<HTMLDivElement, BookingCardProps>(
             whileTap={
               ready && !still && phase === "idle" ? { scale: 0.98 } : undefined
             }
-            animate={{
-              backgroundColor:
-                phase === "done"
-                  ? SUCCESS
-                  : ready || locked
-                    ? "#242423"
-                    : "#f4f4f5",
-              color: ready || locked ? "#ffffff" : "#a1a1aa",
-            }}
-            transition={{ duration: still ? 0 : 0.3, ease: GLIDE }}
             className={cn(
-              "group mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+              "group mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+              still && "transition-none",
               ready || phase === "done" ? "cursor-pointer" : "cursor-default",
+              // Done is green; ready is ink (a raised grey in dark mode); before a slot is picked
+              // it waits, pale in light mode and a faint fill in dark mode.
+              phase === "done"
+                ? "bg-[#269a5a] text-white"
+                : ready || locked
+                  ? "bg-[#242423] text-white dark:bg-zinc-700"
+                  : "bg-[#f4f4f5] text-[#a1a1aa] dark:bg-white/[0.06] dark:text-zinc-500",
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>

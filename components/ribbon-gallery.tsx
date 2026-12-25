@@ -511,7 +511,7 @@ export const RibbonGallery = React.forwardRef<
                   visibility: "hidden",
                 }}
               >
-                <span className="grid size-7 place-items-center rounded-full bg-white text-zinc-900 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.18]">
+                <span className="grid size-7 place-items-center rounded-full bg-white text-zinc-900 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.18] dark:bg-zinc-900 dark:text-zinc-100">
                   <ArrowRight className="size-3.5" strokeWidth={2.5} />
                 </span>
               </span>

@@ -125,7 +125,7 @@ function DotDigit({ ch, still }: { ch: string; still: boolean }) {
           return (
             <motion.span
               key={`${r}-${c}`}
-              className="size-[6px] rounded-full bg-white"
+              className="size-[6px] rounded-full bg-white dark:bg-zinc-900"
               initial={false}
               animate={{ opacity: on ? 1 : 0.1, scale: on ? 1 : 0.55 }}
               // A sweep from the top left, so a change reads as a morph.
@@ -169,7 +169,7 @@ function Tick({
       style={{ transform: `rotate(${i * STEP}deg)` }}
     >
       <motion.span
-        className="absolute left-[-0.75px] w-[1.5px] origin-top rounded-full bg-white"
+        className="absolute left-[-0.75px] w-[1.5px] origin-top rounded-full bg-white dark:bg-zinc-900"
         style={{ top: -RADIUS, height: major ? 16 : 9, scaleY, opacity }}
       />
       {/* Every tenth step is numbered inside the rim. */}
@@ -205,7 +205,7 @@ function StepButton({
       whileHover={still ? undefined : { scale: 1.06 }}
       whileTap={still ? undefined : { scale: 0.9 }}
       transition={{ type: "spring", stiffness: 500, damping: 26 }}
-      className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white/20 text-white outline-none ring-1 ring-white/25 transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white/70"
+      className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-white/20 text-white outline-none ring-1 ring-white/25 transition-colors hover:bg-white/30 focus-visible:ring-2 focus-visible:ring-white/70 dark:bg-zinc-900/20 dark:hover:bg-zinc-900/30"
     >
       {children}
     </motion.button>
@@ -442,8 +442,8 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
               {label}
             </p>
             {/* A glass chip with the reference the caption compares against. */}
-            <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/20 px-3 text-xs font-medium text-white ring-1 ring-white/25 backdrop-blur-md">
-              <span className="size-1.5 rounded-full bg-white" />
+            <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-white/20 px-3 text-xs font-medium text-white ring-1 ring-white/25 backdrop-blur-md dark:bg-zinc-900/20">
+              <span className="size-1.5 rounded-full bg-white dark:bg-zinc-900" />
               Your years {reference}
             </span>
           </div>
@@ -464,7 +464,7 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
           </motion.p>
 
           {/* The dial, in a frosted panel with a round step button each side. */}
-          <div className="relative -mx-2 mb-4 mt-auto flex h-[88px] items-center gap-1 rounded-[22px] bg-white/15 px-2 ring-1 ring-white/25 backdrop-blur-md">
+          <div className="relative -mx-2 mb-4 mt-auto flex h-[88px] items-center gap-1 rounded-[22px] bg-white/15 px-2 ring-1 ring-white/25 backdrop-blur-md dark:bg-zinc-900/15">
             <StepButton
               label="Step down"
               onPress={() => snapTo(settled.current - 1)}
@@ -526,8 +526,8 @@ export const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
                 className="absolute left-1/2 top-2 flex -translate-x-1/2 flex-col items-center"
                 style={{ x: knock }}
               >
-                <span className="size-1.5 rounded-full bg-white" />
-                <span className="mt-0.5 h-6 w-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.7)]" />
+                <span className="size-1.5 rounded-full bg-white dark:bg-zinc-900" />
+                <span className="mt-0.5 h-6 w-[3px] rounded-full bg-white shadow-[0_0_10px_rgba(255,255,255,0.7)] dark:bg-zinc-900" />
               </motion.span>
             </div>
             <StepButton

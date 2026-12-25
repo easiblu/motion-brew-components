@@ -198,10 +198,10 @@ type Phase = "idle" | "loading" | "done";
 
 const HANDLE = 48;
 const PAD = 4;
-const INK = "#242423";
 const SUCCESS = "#269a5a";
 /** The same soft tint as the search pill, so the track reads on any light surface. */
-const TRACK = "rgba(36, 36, 35, 0.06)";
+// Track, fill and shimmer colours come from variables on the pill (see its class), so they follow dark mode.
+const TRACK = "var(--sc-track)";
 const GLIDE = [0.22, 1, 0.36, 1] as const;
 const HOME = { type: "spring", stiffness: 520, damping: 26 } as const;
 
@@ -338,7 +338,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         animate={done && !still ? { scaleX: [1, 1.025, 1] } : { scaleX: 1 }}
         transition={{ duration: 0.45, ease: GLIDE }}
         className={cn(
-          "relative h-14 w-[320px] max-w-full select-none overflow-hidden rounded-full outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+          "relative h-14 w-[320px] max-w-full select-none overflow-hidden rounded-full outline-none [--sc-fill-armed:rgba(36,36,35,0.12)] [--sc-fill:rgba(36,36,35,0.07)] [--sc-shine-hi:#18181b] [--sc-track:rgba(36,36,35,0.06)] dark:[--sc-fill-armed:rgba(255,255,255,0.18)] dark:[--sc-fill:rgba(255,255,255,0.1)] dark:[--sc-shine-hi:#f4f4f5] dark:[--sc-track:rgba(255,255,255,0.08)] focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
           done ? "cursor-pointer" : "cursor-default",
           className,
         )}
@@ -346,14 +346,11 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
         {/* The fill stretches behind the handle as it travels. */}
         <motion.span
           aria-hidden
-          className="absolute inset-y-0 left-0 rounded-full"
+          className={cn(
+            "absolute inset-y-0 left-0 rounded-full transition-colors duration-250",
+            armed ? "bg-[var(--sc-fill-armed)]" : "bg-[var(--sc-fill)]",
+          )}
           style={{ width: fill }}
-          animate={{
-            backgroundColor: armed
-              ? "rgba(36, 36, 35, 0.12)"
-              : "rgba(36, 36, 35, 0.07)",
-          }}
-          transition={{ duration: 0.25 }}
         />
 
         {/* Success floods back across the track from the handle, right to left. */}
@@ -391,7 +388,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
               )}
               style={{
                 backgroundImage:
-                  "linear-gradient(90deg, #71717a 0%, #71717a 40%, #18181b 50%, #71717a 60%, #71717a 100%)",
+                  "linear-gradient(90deg, #71717a 0%, #71717a 40%, var(--sc-shine-hi) 50%, #71717a 60%, #71717a 100%)",
                 backgroundSize: "250% 100%",
               }}
             >
@@ -455,7 +452,7 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
               <motion.span
                 key={d}
                 aria-hidden
-                className="pointer-events-none absolute right-1 top-1 size-12 rounded-full border-2 border-white"
+                className="pointer-events-none absolute right-1 top-1 size-12 rounded-full border-2 border-white dark:border-zinc-900"
                 initial={{ scale: 1, opacity: 0.8 }}
                 animate={{ scale: 2.2, opacity: 0 }}
                 exit={{ opacity: 0 }}
@@ -483,17 +480,17 @@ export const SlideCommit = React.forwardRef<HTMLDivElement, SlideCommitProps>(
                 : armed && phase === "idle" && !still
                   ? 1.06
                   : 1,
-            backgroundColor: done ? "#ffffff" : INK,
           }}
           whileTap={phase === "idle" && !still ? { scale: 0.96 } : undefined}
           transition={{
             scale: done
               ? { duration: 0.5, ease: GLIDE, times: [0, 0.35, 1] }
               : { type: "spring", stiffness: 500, damping: 22 },
-            backgroundColor: { duration: 0.3, ease: GLIDE },
           }}
           className={cn(
-            "absolute left-1 top-1 grid size-12 place-items-center rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.35)] outline-none",
+            "absolute left-1 top-1 grid size-12 place-items-center rounded-full shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.35)] outline-none transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            // Ink (a raised grey in dark mode, like the main buttons), white once committed.
+            done ? "bg-white" : "bg-[#242423] dark:bg-zinc-700",
             phase === "idle"
               ? "cursor-grab active:cursor-grabbing"
               : "cursor-default",

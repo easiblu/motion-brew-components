@@ -281,16 +281,16 @@ export const ReceiptButton = React.forwardRef<HTMLDivElement, ReceiptButtonProps
             printed && "cursor-pointer",
           )}
         >
-          <div data-paper className="bg-[#fdfcf8] px-5 pb-6 pt-6 font-mono text-[12px] text-zinc-800">
+          <div data-paper className="bg-[#fdfcf8] px-5 pb-6 pt-6 font-mono text-[12px] text-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
             <div data-row className="text-center">
-              <p className="text-lg font-bold tracking-[0.25em] text-zinc-900">{merchant}</p>
-              <p className="mt-0.5 uppercase tracking-[0.2em] text-zinc-500">{tagline}</p>
+              <p className="text-lg font-bold tracking-[0.25em] text-zinc-900 dark:text-zinc-100">{merchant}</p>
+              <p className="mt-0.5 uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">{tagline}</p>
             </div>
-            <div data-row className="mt-4 flex justify-between text-zinc-500">
+            <div data-row className="mt-4 flex justify-between text-zinc-500 dark:text-zinc-400">
               <span>Order #{orderId}</span>
               <span>{stamp}</span>
             </div>
-            <div className="my-3 border-t border-dashed border-zinc-300" />
+            <div className="my-3 border-t border-dashed border-zinc-300 dark:border-white/15" />
             {items.map((item) => (
               <div data-row key={item.name} className="flex justify-between py-0.5">
                 <span>
@@ -299,15 +299,15 @@ export const ReceiptButton = React.forwardRef<HTMLDivElement, ReceiptButtonProps
                 <span>{money(item.qty * item.price)}</span>
               </div>
             ))}
-            <div className="my-3 border-t border-dashed border-zinc-300" />
-            <div data-row className="flex items-baseline justify-between text-sm font-bold text-zinc-900">
+            <div className="my-3 border-t border-dashed border-zinc-300 dark:border-white/15" />
+            <div data-row className="flex items-baseline justify-between text-sm font-bold text-zinc-900 dark:text-zinc-100">
               <span>TOTAL</span>
               <span>
                 {currency}
                 {money(total)}
               </span>
             </div>
-            <div data-row className="mt-1 flex justify-between text-[10px] uppercase tracking-wider text-zinc-500">
+            <div data-row className="mt-1 flex justify-between text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
               <span>Card · tap</span>
               <span>Approved</span>
             </div>
@@ -318,7 +318,7 @@ export const ReceiptButton = React.forwardRef<HTMLDivElement, ReceiptButtonProps
                 ))}
               </svg>
             </div>
-            <p data-row className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+            <p data-row className="mt-2 text-center text-[10px] uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400">
               {footer}
             </p>
           </div>
@@ -361,7 +361,8 @@ export const ReceiptButton = React.forwardRef<HTMLDivElement, ReceiptButtonProps
           <svg data-part viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2.75}>
             <path data-check d="M20 6 9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="24" />
           </svg>
-          <span className="flex" aria-label={paidLabel}>
+          <span className="flex">
+            <span className="sr-only">{paidLabel}</span>
             {Array.from(paidLabel).map((ch, i) => (
               <span key={i} data-part aria-hidden className="inline-block whitespace-pre">
                 {ch}

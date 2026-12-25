@@ -844,7 +844,7 @@ export const ContactCard = React.forwardRef<HTMLDivElement, ContactCardProps>(
     const disc =
       "grid size-9 shrink-0 place-items-center rounded-full bg-white text-zinc-700 shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:text-zinc-200";
     const action =
-      "grid size-8 shrink-0 place-items-center rounded-full text-zinc-500 transition-colors group-hover/row:bg-white group-hover/row:text-zinc-900 dark:group-hover/row:bg-zinc-800 dark:group-hover/row:text-zinc-100";
+      "grid size-8 shrink-0 place-items-center rounded-full text-zinc-500 transition-colors group-hover/row:bg-white group-hover/row:text-zinc-900 dark:group-hover/row:bg-zinc-800 dark:group-hover/row:text-zinc-100 dark:text-zinc-400";
 
     const Book = bookHref ? "a" : "button";
 
@@ -916,7 +916,7 @@ export const ContactCard = React.forwardRef<HTMLDivElement, ContactCardProps>(
                       src={avatar}
                       alt=""
                       draggable={false}
-                      className="size-12 rounded-full bg-zinc-200 object-cover"
+                      className="size-12 rounded-full bg-zinc-200 object-cover dark:bg-white/10"
                     />
                     {dot("size-3.5")}
                   </span>
@@ -1044,7 +1044,7 @@ export const ContactCard = React.forwardRef<HTMLDivElement, ContactCardProps>(
                     {...(bookHref
                       ? { href: bookHref }
                       : { type: "button" as const, onClick: onBook })}
-                    className="group/row flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-sm font-medium text-white outline-none transition-transform focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:scale-[0.98] dark:bg-white dark:text-zinc-900 dark:focus-visible:ring-offset-zinc-900"
+                    className="group/row flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-sm font-medium text-white outline-none transition-transform focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 active:scale-[0.98] dark:bg-zinc-700 dark:text-white dark:focus-visible:ring-offset-zinc-900"
                   >
                     <CalendarDaysIcon
                       className="size-4"

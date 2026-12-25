@@ -40,7 +40,7 @@ function cn(...inputs: ClassValue[]): string {
  */
 
 export interface ContourLinesProps {
-  /** Line colour. Default `"#242423"`. */
+  /** Line colour. Default ink, or light grey in dark mode (where the lines also draw a little stronger). */
   color?: string;
   /** How many contour levels to trace; more means tighter lines. Default `14`. */
   lines?: number;
@@ -95,7 +95,8 @@ function ContourField({
   waves,
   reveal,
 }: {
-  color: string;
+  /** Unset, the canvas takes the ink of the surface (--cl-ink), which follows dark mode. */
+  color?: string;
   lines: number;
   scale: number;
   speed: number;
@@ -264,11 +265,16 @@ function ContourField({
         ctx.clip();
       }
       ctx.lineCap = "round";
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = 0.16;
+      // The ink and line strength (--cl-alpha: stronger in dark mode, where thin light lines on
+      // dark read fainter than dark lines on white).
+      const style = getComputedStyle(el);
+      const ink = color ?? style.color;
+      const k = parseFloat(style.getPropertyValue("--cl-alpha")) || 1;
+      ctx.strokeStyle = ink;
+      ctx.globalAlpha = Math.min(1, 0.16 * k);
       ctx.lineWidth = 1;
       ctx.stroke(path);
-      ctx.globalAlpha = 0.28;
+      ctx.globalAlpha = Math.min(1, 0.28 * k);
       ctx.lineWidth = 1.4;
       ctx.stroke(major);
       // Lines near the pointer light up.
@@ -281,10 +287,10 @@ function ContourField({
           glow.y,
           150,
         );
-        g.addColorStop(0, color);
+        g.addColorStop(0, ink);
         g.addColorStop(1, "transparent");
         ctx.strokeStyle = g;
-        ctx.globalAlpha = 0.6 * glow.a;
+        ctx.globalAlpha = Math.min(1, 0.6 * glow.a * k);
         ctx.lineWidth = 1.2;
         ctx.stroke(path);
         ctx.stroke(major);
@@ -334,10 +340,14 @@ function ContourField({
       time = 4;
       draw();
     } else raf = requestAnimationFrame(frame);
+    // A theme change redraws at once, even when the field is holding still.
+    const themes = new MutationObserver(() => draw());
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      themes.disconnect();
     };
   }, [color, lines, scale, speed, lift, still, pointer, waves, reveal]);
 
@@ -345,7 +355,7 @@ function ContourField({
     <canvas
       ref={canvas}
       aria-hidden
-      className="pointer-events-none absolute inset-0 size-full"
+      className="pointer-events-none absolute inset-0 size-full text-[var(--cl-ink)]"
     />
   );
 }
@@ -353,7 +363,7 @@ function ContourField({
 export const ContourLines = React.forwardRef<HTMLDivElement, ContourLinesProps>(
   function ContourLines(
     {
-      color = "#242423",
+      color,
       lines = 14,
       scale = 1,
       speed = 1,
@@ -400,7 +410,7 @@ export const ContourLines = React.forwardRef<HTMLDivElement, ContourLinesProps>(
             : undefined
         }
         className={cn(
-          "relative isolate min-h-[320px] w-full overflow-hidden",
+          "relative isolate min-h-[320px] w-full overflow-hidden [--cl-alpha:1] [--cl-ink:#242423] dark:[--cl-alpha:1.8] dark:[--cl-ink:#e4e4e7]",
           className,
         )}
       >

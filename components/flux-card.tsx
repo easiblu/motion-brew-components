@@ -842,7 +842,7 @@ const VERTEX = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FRAGMENT = `precision highp float;
 uniform vec2 r;uniform float t;uniform float now;uniform float cell;uniform float dith;
 uniform vec3 mf;uniform float rad;uniform vec3 rp;uniform float dpr;
-uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform vec3 ca;
+uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform vec3 ca;uniform vec3 bg;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),u.x),u.y);}
@@ -872,10 +872,10 @@ vec2 a2=vec2(.95*asp,.02)+vec2(sin(t*.31),cos(t*.23))*.07;
 float f2=1.-smoothstep(.0,.62,length(w-a2)+(fbm(w*2.6-t*.06)-.5)*.3);
 float bay=(b8(id)-.5)*dith;
 float lv=floor(clamp(f*4.+bay+wave*.8+rim*.6,0.,4.));
-vec3 col=lv<.5?vec3(1.):lv<1.5?c3:lv<2.5?c2:lv<3.5?c1:c0;
+vec3 col=lv<.5?bg:lv<1.5?c3:lv<2.5?c2:lv<3.5?c1:c0;
 float al=floor(clamp(f2*3.+bay,0.,3.))/3.;
 // Two inks, never blended: a square is either the ramp or the accent.
-if(al>0.&&al*4.>=lv)col=mix(vec3(1.),ca,.3+al*.7);
+if(al>0.&&al*4.>=lv)col=mix(bg,ca,.3+al*.7);
 // Square size: a small gap, shrinking to nothing in the field, swelling on the rim and the wave.
 float s=.84*(1.-smoothstep(.1,.85,field))+rim*.12+wave*.2;
 s=clamp(s,0.,.98);
@@ -883,7 +883,29 @@ vec2 bx=abs(lp)-vec2(s*cs*.5-cs*.12);
 float sd=length(max(bx,0.))+min(max(bx.x,bx.y),0.)-cs*.12;
 float inside=1.-smoothstep(-.6,.6,sd);
 if(lv<.5&&al<.01)inside=0.;
-gl_FragColor=vec4(mix(vec3(1.),col,inside),1.);}`;
+gl_FragColor=vec4(mix(bg,col,inside),1.);}`;
+
+/** Any CSS colour (rgb, oklch from Tailwind v4, a name) as 0 to 1 channels, read off a 1px canvas. */
+let probe: CanvasRenderingContext2D | null = null;
+const cssRgb = (css: string): [number, number, number] => {
+  probe ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  if (!probe) return [1, 1, 1];
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#fff";
+  probe.fillStyle = css;
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  return [r! / 255, g! / 255, b! / 255];
+};
+
+/** The first solid background up from an element: the card's surface, white or dark. */
+const surfaceOf = (el: Element) => {
+  for (let n: Element | null = el; n; n = n.parentElement) {
+    const bg = getComputedStyle(n).backgroundColor;
+    if (bg && bg !== "transparent" && !/rgba\(.*,\s*0\)$/.test(bg)) return bg;
+  }
+  return "#fff";
+};
 
 const rgb = (hex: string): [number, number, number] => {
   const h = hex.replace("#", "");
@@ -1030,7 +1052,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
       let draw = () => {};
       if (!gl) {
         const c = params.current.colors;
-        el.style.background = `radial-gradient(60% 50% at 95% 100%, ${params.current.accent}, transparent 70%), radial-gradient(120% 80% at 15% 105%, ${c[0]}, ${c[1]} 30%, ${c[2]} 50%, #fff 75%)`;
+        el.style.background = `radial-gradient(60% 50% at 95% 100%, ${params.current.accent}, transparent 70%), radial-gradient(120% 80% at 15% 105%, ${c[0]}, ${c[1]} 30%, ${c[2]} 50%, ${surfaceOf(el.parentElement ?? el)} 75%)`;
       } else {
         const compile = (type: number, src: string) => {
           const s = gl.createShader(type)!;
@@ -1068,7 +1090,12 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
           c2: u("c2"),
           c3: u("c3"),
           ca: u("ca"),
+          bg: u("bg"),
         };
+        // The pixels fade into the card's own surface (white, or dark in dark mode), converted
+        // only when it changes.
+        let surfaceCss = "";
+        let surface: [number, number, number] = [1, 1, 1];
         draw = () => {
           const dpr = Math.min(2, window.devicePixelRatio || 1);
           const w = Math.max(1, Math.round(el.clientWidth * dpr));
@@ -1097,6 +1124,12 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
           gl.uniform3fv(U.c2, rgb(p.colors[2]));
           gl.uniform3fv(U.c3, rgb(p.colors[3]));
           gl.uniform3fv(U.ca, rgb(p.accent));
+          const css = surfaceOf(el.parentElement ?? el);
+          if (css !== surfaceCss) {
+            surfaceCss = css;
+            surface = cssRgb(css);
+          }
+          gl.uniform3fv(U.bg, surface);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         };
       }
@@ -1130,7 +1163,16 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
         clock.current.t = 3;
         draw();
         place();
-        return;
+        // A still frame is drawn again when the theme changes, so it never keeps the old surface.
+        const redraw = () => draw();
+        const themes = new MutationObserver(redraw);
+        themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+        const device = window.matchMedia("(prefers-color-scheme: dark)");
+        device.addEventListener("change", redraw);
+        return () => {
+          themes.disconnect();
+          device.removeEventListener("change", redraw);
+        };
       }
       let raf = 0;
       clock.current.last = performance.now();
@@ -1286,7 +1328,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
           });
         }}
         className={cn(
-          "relative isolate h-[480px] w-[400px] max-w-full select-none overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative isolate h-[480px] w-[400px] max-w-full select-none overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -1305,7 +1347,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
           </motion.h3>
           <motion.p
             {...enter(0.12)}
-            className="mt-2 max-w-[300px] text-pretty text-[14px] leading-relaxed text-zinc-600"
+            className="mt-2 max-w-[300px] text-pretty text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400"
           >
             {description}
           </motion.p>
@@ -1330,8 +1372,8 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                   }}
                   className="absolute left-0 top-0 will-change-transform"
                 >
-                  <div className="flex h-8 items-center gap-2 whitespace-nowrap rounded-full bg-white/75 pl-1 pr-3 text-[12px] font-medium shadow-[0_6px_20px_-8px_rgba(36,36,35,0.35)] ring-1 ring-white/80 backdrop-blur-md">
-                    <span className="grid size-6 place-items-center rounded-full bg-[#242423]/[0.06]">
+                  <div className="flex h-8 items-center gap-2 whitespace-nowrap rounded-full bg-white/75 pl-1 pr-3 text-[12px] font-medium shadow-[0_6px_20px_-8px_rgba(36,36,35,0.35)] ring-1 ring-white/80 backdrop-blur-md dark:bg-zinc-900/75 dark:ring-white/[0.08]">
+                    <span className="grid size-6 place-items-center rounded-full bg-[#242423]/[0.06] dark:bg-white/[0.08]">
                       <Icon className="size-3.5" active={struck === i} />
                     </span>
                     {ping.label}
@@ -1352,7 +1394,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                   animate={{ scale: 1.45, opacity: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.9, ease: GLIDE }}
-                  className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-white"
+                  className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-white dark:ring-zinc-900"
                 />
               )}
             </AnimatePresence>
@@ -1371,7 +1413,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                 damping: 22,
                 delay: still ? 0 : 0.25,
               }}
-              className="relative grid size-[164px] place-items-center rounded-full bg-white/55 shadow-[0_16px_48px_-18px_rgba(36,36,35,0.45)] ring-1 ring-white/80 backdrop-blur-xl"
+              className="relative grid size-[164px] place-items-center rounded-full bg-white/55 shadow-[0_16px_48px_-18px_rgba(36,36,35,0.45)] ring-1 ring-white/80 backdrop-blur-xl dark:bg-zinc-900/55 dark:ring-white/[0.08]"
             >
               <motion.div animate={bump} className="absolute inset-0">
                 <svg
@@ -1385,6 +1427,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                     r={R}
                     fill="none"
                     stroke="rgba(36,36,35,0.08)"
+                    className="dark:stroke-white/10"
                     strokeWidth="6"
                   />
                   <motion.circle
@@ -1393,6 +1436,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                     r={R}
                     fill="none"
                     stroke="#242423"
+                    className="dark:stroke-zinc-100"
                     strokeWidth="6"
                     strokeLinecap="round"
                     initial={still ? false : { pathLength: 0 }}
@@ -1405,7 +1449,7 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                 </svg>
               </motion.div>
               <div className="relative flex flex-col items-center">
-                <span className="text-[12px] font-medium text-[#242423]/55">
+                <span className="text-[12px] font-medium text-[#242423]/55 dark:text-zinc-100/55">
                   {label}
                 </span>
                 <span
@@ -1415,8 +1459,8 @@ export const FluxCard = React.forwardRef<HTMLDivElement, FluxCardProps>(
                 >
                   {fmt(left)}
                 </span>
-                <span className="flex items-center gap-1 text-[12px] text-[#242423]/55">
-                  <span className="relative inline-grid overflow-hidden font-semibold text-[#242423] tabular-nums">
+                <span className="flex items-center gap-1 text-[12px] text-[#242423]/55 dark:text-zinc-100/55">
+                  <span className="relative inline-grid overflow-hidden font-semibold text-[#242423] tabular-nums dark:text-zinc-100">
                     <AnimatePresence mode="popLayout" initial={false}>
                       <motion.span
                         key={held}

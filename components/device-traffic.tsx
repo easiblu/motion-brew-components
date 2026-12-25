@@ -1044,19 +1044,19 @@ export const DeviceTraffic = React.forwardRef<
       animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       transition={{ duration: 0.6, ease: GLIDE }}
       className={cn(
-        "@container w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+        "@container w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
         className,
       )}
     >
       {/* Header band: icon, title and copy. Leave it out with header={false}. */}
       {header && (
         <div
-          className="bg-[#f1f1ef] px-6 pb-14 pt-6 @max-[18rem]:px-4"
+          className="bg-[#f1f1ef] px-6 pb-14 pt-6 @max-[18rem]:px-4 dark:bg-white/[0.06]"
           onPointerEnter={() => setHeadHover(true)}
           onPointerLeave={() => setHeadHover(false)}
         >
           <span
-            className="grid size-11 place-items-center rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+            className="grid size-11 place-items-center rounded-2xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900"
             style={{ color: colors[0] ?? PALETTE[0] }}
           >
             <RadioIcon
@@ -1065,7 +1065,7 @@ export const DeviceTraffic = React.forwardRef<
             />
           </span>
           <h3 className="mt-6 text-xl font-semibold tracking-tight">{title}</h3>
-          <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-500">
+          <p className="mt-1.5 text-pretty text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
             {description}
           </p>
         </div>
@@ -1076,14 +1076,14 @@ export const DeviceTraffic = React.forwardRef<
         animate={shown ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.55, ease: GLIDE, delay: still ? 0 : 0.12 }}
         className={cn(
-          "relative bg-white px-6 pb-6 pt-6 @max-[18rem]:px-4",
+          "relative bg-white px-6 pb-6 pt-6 @max-[18rem]:px-4 dark:bg-zinc-900",
           header && "-mt-8 rounded-t-[28px]",
         )}
       >
         {/* Headline */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-sm text-zinc-500">
+            <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
               {label}
               {live && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#269a5a]/10 px-2 py-0.5 text-xs font-medium text-[#269a5a]">
@@ -1140,7 +1140,7 @@ export const DeviceTraffic = React.forwardRef<
               onClick={onReport}
               whileTap={still ? undefined : { scale: 0.95 }}
               aria-label="Report"
-              className="group/btn flex h-9 shrink-0 cursor-pointer items-center gap-1 overflow-hidden rounded-full bg-[#242423]/[0.05] pl-3.5 pr-2.5 text-sm @max-[18rem]:px-2.5 font-medium outline-none transition-colors hover:bg-[#242423]/[0.09] focus-visible:ring-2 focus-visible:ring-zinc-400"
+              className="group/btn flex h-9 shrink-0 cursor-pointer items-center gap-1 overflow-hidden rounded-full bg-[#242423]/[0.05] pl-3.5 pr-2.5 text-sm @max-[18rem]:px-2.5 font-medium outline-none transition-colors hover:bg-[#242423]/[0.09] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.07] dark:hover:bg-white/[0.12]"
             >
               {/* A narrow card keeps the arrow and drops the word, so the label beside it has room. */}
               <span className="@max-[18rem]:hidden">Report</span>
@@ -1158,7 +1158,7 @@ export const DeviceTraffic = React.forwardRef<
           )}
         </div>
 
-        <div aria-hidden className="-mx-6 my-5 h-px bg-[#242423]/[0.07] @max-[18rem]:-mx-4" />
+        <div aria-hidden className="-mx-6 my-5 h-px bg-[#242423]/[0.07] @max-[18rem]:-mx-4 dark:bg-white/[0.09]" />
 
         {/* One column per device */}
         <div className="grid grid-cols-3" onPointerLeave={() => setHover(null)}>
@@ -1184,18 +1184,18 @@ export const DeviceTraffic = React.forwardRef<
                 onBlur={() => setHover(null)}
                 animate={{ opacity: dim ? 0.45 : 1 }}
                 transition={{ duration: 0.25, ease: GLIDE }}
-                className="relative flex min-w-0 flex-col px-3 @max-[18rem]:px-1.5 outline-none focus-visible:bg-[#242423]/[0.02]"
+                className="relative flex min-w-0 flex-col px-3 @max-[18rem]:px-1.5 outline-none focus-visible:bg-[#242423]/[0.02] dark:focus-visible:bg-white/[0.03]"
               >
                 {i > 0 && (
                   <span
                     aria-hidden
-                    className="absolute -bottom-6 -top-5 left-0 w-px bg-[#242423]/[0.07]"
+                    className="absolute -bottom-6 -top-5 left-0 w-px bg-[#242423]/[0.07] dark:bg-white/[0.09]"
                   />
                 )}
                 <span
                   className={cn(
                     "flex items-center gap-2 text-sm transition-colors",
-                    on ? "text-[#242423]" : "text-zinc-500",
+                    on ? "text-[#242423] dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400",
                   )}
                 >
                   <span
@@ -1213,12 +1213,12 @@ export const DeviceTraffic = React.forwardRef<
                 {/* The gauge: a tall track that fills to the device's share. */}
                 <span
                   aria-hidden
-                  className="relative mt-4 block h-28 overflow-hidden rounded-xl bg-[#242423]/[0.04]"
+                  className="relative mt-4 block h-28 overflow-hidden rounded-xl bg-[#242423]/[0.04] dark:bg-white/[0.05]"
                 >
                   {[25, 50, 75].map((g) => (
                     <span
                       key={g}
-                      className="absolute inset-x-2 h-px bg-[#242423]/[0.05]"
+                      className="absolute inset-x-2 h-px bg-[#242423]/[0.05] dark:bg-white/[0.07]"
                       style={{ bottom: `${g}%` }}
                     />
                   ))}
@@ -1260,7 +1260,7 @@ export const DeviceTraffic = React.forwardRef<
                       className="flex items-center whitespace-nowrap"
                     >
                       {on ? (
-                        <span className="text-sm font-medium tabular-nums text-zinc-600">
+                        <span className="text-sm font-medium tabular-nums text-zinc-600 dark:text-zinc-400">
                           {visitors}
                         </span>
                       ) : (

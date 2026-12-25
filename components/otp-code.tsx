@@ -1470,10 +1470,10 @@ function Box({
       className={cn(
         "relative grid h-14 min-w-0 max-w-[52px] flex-1 place-items-center rounded-2xl text-2xl font-semibold tabular-nums transition-[background-color,box-shadow] duration-300",
         active
-          ? "bg-white shadow-[0_0_0_4px_rgba(36,36,35,0.08),0_0_0_1.5px_rgba(36,36,35,0.35)]"
+          ? "bg-white shadow-[0_0_0_4px_rgba(36,36,35,0.08),0_0_0_1.5px_rgba(36,36,35,0.35)] dark:bg-zinc-900"
           : filled
-            ? "bg-white shadow-[0_0_0_1.5px_rgba(36,36,35,0.3)]"
-            : "bg-[#242423]/[0.045]",
+            ? "bg-white shadow-[0_0_0_1.5px_rgba(36,36,35,0.3)] dark:bg-zinc-900"
+            : "bg-[#242423]/[0.045] dark:bg-white/[0.06]",
       )}
       style={
         status === "success" || status === "error"
@@ -1536,7 +1536,7 @@ function Box({
       {active && !still && (
         <motion.span
           aria-hidden
-          className="absolute h-6 w-[2px] rounded-full bg-[#242423]"
+          className="absolute h-6 w-[2px] rounded-full bg-[#242423] dark:bg-zinc-100"
           animate={{ opacity: [1, 1, 0, 0] }}
           transition={{
             duration: 1,
@@ -1632,11 +1632,11 @@ function Toggle({
       onClick={onChange}
       className={cn(
         "relative h-6 w-10 shrink-0 cursor-pointer rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
-        on ? "bg-[#269a5a]" : "bg-[#242423]/15",
+        on ? "bg-[#269a5a]" : "bg-[#242423]/15 dark:bg-white/20",
       )}
     >
       <motion.span
-        className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)]"
+        className="absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.2)] dark:bg-zinc-900"
         animate={{ x: on ? 16 : 0 }}
         whileTap={{ scaleX: 1.2 }}
         transition={{ type: "spring", stiffness: 600, damping: 30 }}
@@ -1687,7 +1687,7 @@ function Confirmation({
     hover === key && (
       <motion.span
         layoutId={`${id}-row`}
-        className="absolute inset-0 rounded-[20px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+        className="absolute inset-0 rounded-[20px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900"
         transition={
           still
             ? { duration: 0 }
@@ -1730,7 +1730,7 @@ function Confirmation({
         </motion.h3>
         <motion.p
           variants={still ? undefined : RISE}
-          className="mt-1.5 text-sm text-zinc-500"
+          className="mt-1.5 text-sm text-zinc-500 dark:text-zinc-400"
         >
           {channel === "email" ? "Your email" : "Your number"} is confirmed.
           You're all set.
@@ -1740,18 +1740,18 @@ function Confirmation({
         <motion.div
           variants={still ? undefined : RISE}
           onPointerLeave={() => setHover(null)}
-          className="mt-6 w-full rounded-3xl bg-[#242423]/[0.045] p-1.5 text-left"
+          className="mt-6 w-full rounded-3xl bg-[#242423]/[0.045] p-1.5 text-left dark:bg-white/[0.06]"
         >
           <div className={row} onPointerEnter={() => setHover("dest")}>
             {pill("dest")}
-            <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+            <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900 dark:text-zinc-100">
               <Channel className="size-[18px]" active={hover === "dest"} />
             </span>
             <span className="relative min-w-0 flex-1 leading-tight">
               <span className="block truncate text-sm font-medium">
                 {where}
               </span>
-              <span className="mt-0.5 block whitespace-nowrap text-xs text-zinc-500">
+              <span className="mt-0.5 block whitespace-nowrap text-xs text-zinc-500 dark:text-zinc-400">
                 Verified at {time}
               </span>
             </span>
@@ -1771,17 +1771,17 @@ function Confirmation({
               <span className="@max-[18rem]:sr-only">Verified</span>
             </motion.span>
           </div>
-          <div className="mx-3 h-px bg-[#242423]/[0.07]" aria-hidden />
+          <div className="mx-3 h-px bg-[#242423]/[0.07] dark:bg-white/[0.09]" aria-hidden />
           <div className={row} onPointerEnter={() => setHover("trust")}>
             {pill("trust")}
-            <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+            <span className="relative grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900 dark:text-zinc-100">
               <HistoryIcon className="size-[18px]" active={hover === "trust"} />
             </span>
             <span className="relative min-w-0 flex-1 leading-tight">
               <span id={`${id}-trust`} className="block text-sm font-medium">
                 Remember this device
               </span>
-              <span className="mt-0.5 block text-xs text-zinc-500">
+              <span className="mt-0.5 block text-xs text-zinc-500 dark:text-zinc-400">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={remember ? "on" : "off"}
@@ -1822,7 +1822,7 @@ function Confirmation({
             window.setTimeout(() => setGoing(false), 900);
           }}
           whileTap={still ? undefined : { scale: 0.98 }}
-          className="mt-5 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2"
+          className="mt-5 flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
         >
           {continueLabel}
           <motion.span
@@ -2028,7 +2028,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
         }
         transition={{ duration: 0.6, ease: GLIDE }}
         className={cn(
-          "@container relative w-[380px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "@container relative w-[380px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -2075,7 +2075,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                     damping: 18,
                     delay: still ? 0 : 0.1,
                   }}
-                  className="grid size-14 place-items-center rounded-2xl bg-[#242423]/[0.05] text-[#242423]"
+                  className="grid size-14 place-items-center rounded-2xl bg-[#242423]/[0.05] text-[#242423] dark:bg-white/[0.07] dark:text-zinc-100"
                 >
                   <HeadIcon
                     className="size-6"
@@ -2091,11 +2091,11 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                 <motion.p
                   {...enter(0.25)}
                   id={`${id}-sub`}
-                  className="mt-1.5 text-sm leading-relaxed text-zinc-500"
+                  className="mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400"
                 >
                   <Roll>{sub}</Roll>
                   <br />
-                  <span className="font-medium text-[#242423]">{where}</span>
+                  <span className="font-medium text-[#242423] dark:text-zinc-100">{where}</span>
                 </motion.p>
               </div>
 
@@ -2144,7 +2144,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                     />
                   ))}
                   {first < length && (
-                    <span className="mx-1 h-[2px] w-3 shrink-0 rounded-full bg-[#242423]/20" />
+                    <span className="mx-1 h-[2px] w-3 shrink-0 rounded-full bg-[#242423]/20 dark:bg-white/26" />
                   )}
                   {chars.slice(first).map((c, j) => {
                     const i = first + j;
@@ -2177,7 +2177,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      className="flex items-center gap-2 text-zinc-500"
+                      className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400"
                     >
                       <LoaderCircleIcon className="size-4" active />
                       Checking code
@@ -2214,7 +2214,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
               {/* Resend */}
               <motion.div
                 {...enter(0.35 + length * 0.05)}
-                className="-mx-6 mt-5 flex items-center justify-center border-t border-[#242423]/[0.07] px-6 pt-5 text-sm text-zinc-500"
+                className="-mx-6 mt-5 flex items-center justify-center border-t border-[#242423]/[0.07] px-6 pt-5 text-sm text-zinc-500 dark:border-white/[0.09] dark:text-zinc-400"
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   {sent ? (
@@ -2237,7 +2237,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                       exit={{ opacity: 0, y: -6 }}
                     >
                       Didn't get it? Resend in{" "}
-                      <span className="font-medium tabular-nums text-[#242423]">
+                      <span className="font-medium tabular-nums text-[#242423] dark:text-zinc-100">
                         {mm}:{ss}
                       </span>
                     </motion.span>
@@ -2255,7 +2255,7 @@ export const OtpCode = React.forwardRef<HTMLDivElement, OtpCodeProps>(
                         onClick={resend}
                         disabled={spin}
                         whileTap={still ? undefined : { scale: 0.95 }}
-                        className="flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.05] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-zinc-400"
+                        className="flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.05] disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-100 dark:hover:bg-white/[0.07]"
                       >
                         <RefreshCWIcon
                           className="size-3.5"

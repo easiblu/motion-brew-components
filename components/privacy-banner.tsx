@@ -319,7 +319,7 @@ export const PrivacyBanner = React.forwardRef<
                 setDone(null);
                 setCustom(true);
               }}
-              className="h-9 shrink-0 cursor-pointer rounded-full px-3 text-sm font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="h-9 shrink-0 cursor-pointer rounded-full px-3 text-sm font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-white/[0.07]"
             >
               Change
             </button>
@@ -372,7 +372,7 @@ export const PrivacyBanner = React.forwardRef<
                           <p className="text-sm font-medium">
                             {k.label}
                             {k.required && (
-                              <span className="ml-2 text-xs font-normal text-zinc-500">
+                              <span className="ml-2 text-xs font-normal text-zinc-500 dark:text-zinc-400">
                                 Always on
                               </span>
                             )}
@@ -425,7 +425,7 @@ export const PrivacyBanner = React.forwardRef<
                 type="button"
                 onClick={() => finish("reject")}
                 whileTap={still ? undefined : { scale: 0.96 }}
-                className="flex-1 shrink-0 whitespace-nowrap h-10 cursor-pointer rounded-full bg-[#242423]/[0.06] px-4 @[20rem]:flex-none text-sm font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-100"
+                className="flex-1 shrink-0 whitespace-nowrap h-10 cursor-pointer rounded-full bg-[#242423]/[0.06] px-4 @[20rem]:flex-none text-sm font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]"
               >
                 Reject all
               </motion.button>
@@ -433,7 +433,7 @@ export const PrivacyBanner = React.forwardRef<
                 type="button"
                 onClick={() => finish("accept")}
                 whileTap={still ? undefined : { scale: 0.96 }}
-                className="flex-1 justify-center shrink-0 whitespace-nowrap group/accept flex h-10 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#242423] pl-4 pr-3.5 @[20rem]:flex-none text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-[#242423]"
+                className="flex-1 justify-center shrink-0 whitespace-nowrap group/accept flex h-10 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#242423] pl-4 pr-3.5 @[20rem]:flex-none text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
               >
                 Accept all
                 <span className="relative size-4 overflow-hidden">

@@ -219,7 +219,8 @@ function Reveal({
   className?: string;
 }) {
   return (
-    <span className={className} aria-label={text}>
+    <span className={className}>
+      <span className="sr-only">{text}</span>
       {text.split(" ").map((w, i) => (
         <React.Fragment key={i}>
           <motion.span
@@ -267,7 +268,7 @@ function GhostButton({
     <Tag
       {...(href ? { href } : { type: "button" as const, onClick })}
       className={cn(
-        "group pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#242423]/6 px-4 text-sm font-medium text-[#242423] outline-none transition-[background-color,transform] duration-200 hover:bg-[#242423]/10 focus-visible:ring-2 focus-visible:ring-zinc-400 active:bg-[#242423]/[0.14] dark:bg-white/8 dark:text-zinc-100 dark:hover:bg-white/12",
+        "group pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-[#242423]/6 px-4 text-sm font-medium text-[#242423] outline-none transition-[background-color,transform] duration-200 hover:bg-[#242423]/10 focus-visible:ring-2 focus-visible:ring-zinc-400 active:bg-[#242423]/[0.14] dark:bg-white/8 dark:text-zinc-100 dark:hover:bg-white/12 dark:active:bg-white/[0.18]",
         !still && "active:scale-[0.97]",
       )}
     >
@@ -417,6 +418,37 @@ export const GlobeCard = React.forwardRef<HTMLDivElement, GlobeCardProps>(
       );
       globe.add(dots);
 
+      // Dark mode, read the way Tailwind decides it (the card carries dark:[--gc-dark:1]): a dark
+      // globe and dots, and arcs at full strength and a touch brighter so they glow on it.
+      let dark = false;
+      const arcColor = (hex: string) => {
+        const c = new THREE.Color(hex);
+        return dark ? c.offsetHSL(0, 0.08, 0.1) : c;
+      };
+      const theme = () => {
+        const el = card.current;
+        dark = !!el && getComputedStyle(el).getPropertyValue("--gc-dark").trim() === "1";
+        (sphere.material as THREE.MeshLambertMaterial).color.set(dark ? 0x1c1c20 : 0xf0f0ef);
+        // The land dots stay clearly lighter than the dark sphere, so the continents read.
+        (dots.material as THREE.PointsMaterial).color.set(dark ? 0xe4e4e7 : 0xa9a9a5);
+        (dots.material as THREE.PointsMaterial).size = dark ? 0.023 : 0.02;
+        // On dark the halo is softer and wider, so it melts into the card instead of ringing the globe.
+        halo.material.opacity = dark ? 0.5 : 1;
+        halo.scale.set(dark ? 2.9 : 2.6, dark ? 2.9 : 2.6, 1);
+        globe.traverse((o) => {
+          if (!(o instanceof THREE.Line) || !o.userData.base) return;
+          const m = o.material as THREE.LineBasicMaterial;
+          m.color.copy(arcColor(o.userData.base as string));
+          m.opacity = dark ? 1 : 0.85;
+        });
+      };
+      theme();
+      const themes = new MutationObserver(theme);
+      for (const node of [document.documentElement, document.body])
+        themes.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+      const device = window.matchMedia("(prefers-color-scheme: dark)");
+      device.addEventListener("change", theme);
+
       // Every teammate's city gets a small colored dot that is always there.
       const cityGeo = new THREE.BufferGeometry();
       const cityPos: number[] = [];
@@ -484,11 +516,12 @@ export const GlobeCard = React.forwardRef<HTMLDivElement, GlobeCardProps>(
         const line = new THREE.Line(
           geo,
           new THREE.LineBasicMaterial({
-            color: b.color,
+            color: arcColor(b.color),
             transparent: true,
-            opacity: 0.85,
+            opacity: dark ? 1 : 0.85,
           }),
         );
+        line.userData.base = b.color;
         globe.add(line);
         const comet = new THREE.Sprite(
           new THREE.SpriteMaterial({
@@ -722,6 +755,8 @@ export const GlobeCard = React.forwardRef<HTMLDivElement, GlobeCardProps>(
 
       return () => {
         cancelAnimationFrame(raf);
+        themes.disconnect();
+        device.removeEventListener("change", theme);
         ro.disconnect();
         io.disconnect();
         host.removeEventListener("pointerenter", onEnter);
@@ -750,14 +785,14 @@ export const GlobeCard = React.forwardRef<HTMLDivElement, GlobeCardProps>(
       <div
         ref={card}
         className={cn(
-          "relative h-[400px] w-[440px] max-w-full overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
+          "relative h-[400px] w-[440px] max-w-full overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--gc-dark:0] dark:bg-zinc-900 dark:text-zinc-100 dark:[--gc-dark:1]",
           className,
         )}
       >
         {/* A soft colored glow under the globe. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 opacity-[0.09]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 opacity-[0.09] dark:opacity-[0.12]"
           style={{
             background:
               "radial-gradient(70% 90% at 50% 100%, #9150e0 0%, #3d66d6 45%, transparent 80%)",

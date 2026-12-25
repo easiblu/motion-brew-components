@@ -38,7 +38,7 @@ export interface HighlightTextProps {
   text?: string;
   /** Phrases to highlight, in reading order. Each must appear in `text`. */
   highlights?: string[];
-  /** Marker color. Default a soft yellow. */
+  /** Marker color. Default a soft yellow, or a vivid yellow with dark text in dark mode. */
   color?: string;
   /** Seconds each sweep takes. Default `0.6`. */
   duration?: number;
@@ -49,7 +49,7 @@ export const HighlightText = React.forwardRef<HTMLParagraphElement, HighlightTex
   {
     text = "Good motion is quiet. It guides the eye, explains what changed and gets out of the way.",
     highlights = ["guides the eye", "explains what changed"],
-    color = "rgba(250, 204, 21, 0.45)",
+    color,
     duration = 0.6,
     className,
   },
@@ -73,7 +73,10 @@ export const HighlightText = React.forwardRef<HTMLParagraphElement, HighlightTex
   if (rest) parts.push({ text: rest, mark: null });
 
   return (
-    <p ref={ref} className={cn("text-balance", className)}>
+    <p
+      ref={ref}
+      className={cn("text-balance [--ht-mark:rgba(250,204,21,0.45)] dark:[--ht-mark:#facc15]", className)}
+    >
       {parts.map((part, i) =>
         part.mark === null ? (
           <React.Fragment key={i}>{part.text}</React.Fragment>
@@ -82,12 +85,26 @@ export const HighlightText = React.forwardRef<HTMLParagraphElement, HighlightTex
             <motion.span
               aria-hidden
               className="absolute -inset-x-[0.12em] bottom-[0.08em] top-[0.18em] -z-10 origin-left rounded-[0.15em]"
-              style={{ background: color, skewX: -8 }}
+              style={{ background: color ?? "var(--ht-mark)", skewX: -8 }}
               initial={still ? false : { scaleX: 0 }}
               animate={inView ? { scaleX: 1 } : undefined}
               transition={{ duration, ease: [0.65, 0, 0.35, 1], delay: 0.2 + part.mark * (duration + 0.15) }}
             />
-            <span className="relative">{part.text}</span>
+            {/* On the default marker the words turn dark in dark mode, to read on the vivid yellow:
+                light until the sweep is halfway across them, then fading dark as it finishes. */}
+            <span
+              className={cn("relative", !color && (inView || still) && "dark:text-zinc-900")}
+              style={
+                !color && !still
+                  ? {
+                      transition: `color ${duration / 2}s ease`,
+                      transitionDelay: `${0.2 + part.mark * (duration + 0.15) + duration / 2}s`,
+                    }
+                  : undefined
+              }
+            >
+              {part.text}
+            </span>
           </mark>
         ),
       )}

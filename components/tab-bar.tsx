@@ -1552,7 +1552,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
             y: { ...SPRING, delay: still ? 0 : 0.15 + i * 0.05 },
           }}
           className={cn(
-            "group relative flex cursor-pointer select-none items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+            "group relative flex cursor-pointer select-none items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
             pill
               ? "h-12 rounded-full"
               : iconOnly
@@ -1566,7 +1566,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
             <motion.span
               layoutId={`${uid}-pill`}
               transition={still ? { duration: 0 } : SPRING}
-              className="absolute inset-0 rounded-full bg-[#242423]/[0.07]"
+              className="absolute inset-0 rounded-full bg-[#242423]/[0.07] dark:bg-white/[0.09]"
             />
           )}
           {/* A soft hover wash for the others. */}
@@ -1574,7 +1574,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
             <span
               aria-hidden
               className={cn(
-                "absolute rounded-full bg-[#242423]/[0.05] opacity-0 transition-opacity duration-200 group-hover:opacity-100",
+                "absolute rounded-full bg-[#242423]/[0.05] opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:bg-white/[0.07]",
                 pill
                   ? "inset-0"
                   : iconOnly
@@ -1590,7 +1590,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
               <motion.span
                 layoutId={`${uid}-disc`}
                 transition={still ? { duration: 0 } : SPRING}
-                className="absolute size-10 rounded-full bg-[#242423]/[0.07]"
+                className="absolute size-10 rounded-full bg-[#242423]/[0.07] dark:bg-white/[0.09]"
               />
             )}
             {/* A ripple from every tap. */}
@@ -1605,7 +1605,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
                   transition={{ duration: 0.6, ease: GLIDE }}
                   className={cn(
                     "absolute size-8 rounded-full",
-                    "bg-[#242423]/15",
+                    "bg-[#242423]/15 dark:bg-white/20",
                   )}
                 />
               )}
@@ -1614,7 +1614,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
               className={cn(
                 "relative grid transition-colors duration-300",
                 on
-                  ? "text-[#242423]"
+                  ? "text-[#242423] dark:text-zinc-100"
                   : "text-[#a3a3a0] group-hover:text-[#5c5c59]",
               )}
               animate={{ y: variant === "labels" && on && !still ? -1 : 0 }}
@@ -1646,7 +1646,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
                   animate={{ scale: 1, opacity: 1 }}
                   exit={still ? { opacity: 0 } : { scale: 0, opacity: 0 }}
                   transition={POP}
-                  className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#d64545] px-1 text-[12px] font-semibold leading-none text-white ring-2 ring-white"
+                  className="absolute -right-2 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-[#d64545] px-1 text-[12px] font-semibold leading-none text-white ring-2 ring-white dark:ring-zinc-900"
                 >
                   {t.badge}
                 </motion.span>
@@ -1672,7 +1672,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
                     ease: GLIDE,
                     delay: still ? 0 : 0.06,
                   }}
-                  className="relative whitespace-nowrap text-[14px] font-medium text-[#242423]"
+                  className="relative whitespace-nowrap text-[14px] font-medium text-[#242423] dark:text-zinc-100"
                 >
                   {t.label}
                 </motion.span>
@@ -1683,8 +1683,8 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
               className={cn(
                 "relative text-[12px] leading-4 transition-colors duration-300",
                 on
-                  ? "font-semibold text-[#242423]"
-                  : "font-medium text-[#242423]/45",
+                  ? "font-semibold text-[#242423] dark:text-zinc-100"
+                  : "font-medium text-[#242423]/45 dark:text-zinc-100/45",
               )}
             >
               {t.label}
@@ -1696,7 +1696,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
             <motion.span
               layoutId={`${uid}-dot`}
               transition={still ? { duration: 0 } : SPRING}
-              className="absolute -bottom-1 size-1 rounded-full bg-[#242423]"
+              className="absolute -bottom-1 size-1 rounded-full bg-[#242423] dark:bg-zinc-100"
             />
           )}
         </motion.button>
@@ -1714,7 +1714,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
         animate={shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
         transition={{ duration: 0.6, ease: GLIDE }}
         className={cn(
-          "relative w-[380px] max-w-full rounded-full bg-white p-2 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative w-[380px] max-w-full rounded-full bg-white p-2 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -1745,7 +1745,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
                     damping: 18,
                     opacity: { duration: 0.3, delay: still ? 0 : 0.3 },
                   }}
-                  className="relative -mt-10 grid size-14 cursor-pointer place-items-center rounded-full bg-[#242423] text-white shadow-[0_10px_22px_-10px_rgba(36,36,35,0.6)] outline-none ring-4 ring-white transition-colors hover:bg-[#3a3a38] focus-visible:ring-[#242423]/30"
+                  className="relative -mt-10 grid size-14 cursor-pointer place-items-center rounded-full bg-[#242423] text-white shadow-[0_10px_22px_-10px_rgba(36,36,35,0.6)] outline-none ring-4 ring-white transition-colors hover:bg-[#3a3a38] focus-visible:ring-[#242423]/30 dark:bg-zinc-700 dark:text-white dark:ring-zinc-900 dark:focus-visible:ring-white/39 dark:hover:bg-zinc-600"
                 >
                   <AnimatePresence>
                     {!still && spins > 0 && (
@@ -1756,7 +1756,7 @@ export const TabBar = React.forwardRef<HTMLElement, TabBarProps>(
                         animate={{ scale: 1.8, opacity: 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.7, ease: GLIDE }}
-                        className="absolute inset-0 rounded-full bg-[#242423]/20"
+                        className="absolute inset-0 rounded-full bg-[#242423]/20 dark:bg-white/26"
                       />
                     )}
                   </AnimatePresence>

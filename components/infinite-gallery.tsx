@@ -760,11 +760,11 @@ export const InfiniteGallery = React.forwardRef<
               </span>
               {showTitles && (
                 <span className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-3 items-center justify-between gap-2 opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-y-0 group-hover/card:opacity-100 group-focus-visible/card:translate-y-0 group-focus-visible/card:opacity-100">
-                  <span className="truncate rounded-full bg-white px-3.5 py-2 text-[12px] font-medium leading-none text-zinc-900">
+                  <span className="truncate rounded-full bg-white px-3.5 py-2 text-[12px] font-medium leading-none text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
                     {item.title}
                   </span>
                   {item.href && (
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-zinc-900">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
                       <ArrowUpRightIcon className="size-4" strokeWidth={2.25} />
                     </span>
                   )}

@@ -935,7 +935,8 @@ const KINDS: Record<
   success: { color: "#269a5a", label: "Success", Icon: CircleCheckIcon },
   warning: { color: "#c27a06", label: "Warning", Icon: BadgeAlertIcon },
   error: { color: "#d23f3f", label: "Delete", Icon: DeleteIcon },
-  info: { color: "#242423", label: "Info", Icon: BellIcon },
+  // Ink, through a variable on the stack so it turns light in dark mode.
+  info: { color: "var(--toast-ink, #242423)", label: "Info", Icon: BellIcon },
 };
 
 const SAMPLES: Record<ToastKind, ToastItem[]> = {
@@ -1169,8 +1170,8 @@ function Toast({
         }}
         style={{ x, rotate, opacity: fade }}
         className={cn(
-          "group relative h-full cursor-grab touch-pan-y overflow-hidden rounded-[22px] bg-white outline-none active:cursor-grabbing",
-          "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] ring-1 ring-[#242423]/[0.05]",
+          "group relative h-full cursor-grab touch-pan-y overflow-hidden rounded-[22px] bg-white outline-none active:cursor-grabbing dark:bg-zinc-900",
+          "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] ring-1 ring-[#242423]/[0.05] dark:ring-white/[0.07]",
           "focus-visible:ring-2 focus-visible:ring-zinc-400",
         )}
       >
@@ -1182,7 +1183,7 @@ function Toast({
         >
           <span
             className="grid size-9 shrink-0 place-items-center rounded-full"
-            style={{ backgroundColor: `${kind.color}14`, color: kind.color }}
+            style={{ backgroundColor: `color-mix(in srgb, ${kind.color} 8%, transparent)`, color: kind.color }}
           >
             <kind.Icon
               className="size-[18px]"
@@ -1191,11 +1192,11 @@ function Toast({
             />
           </span>
           <div className="min-w-0 flex-1 pt-0.5">
-            <p className="text-sm font-semibold leading-5 tracking-tight text-[#242423]">
+            <p className="text-sm font-semibold leading-5 tracking-tight text-[#242423] dark:text-zinc-100">
               {toast.title}
             </p>
             {toast.description && (
-              <p className="mt-0.5 text-sm leading-5 text-zinc-500">
+              <p className="mt-0.5 text-sm leading-5 text-zinc-500 dark:text-zinc-400">
                 {toast.description}
               </p>
             )}
@@ -1207,7 +1208,7 @@ function Toast({
                   toast.action!.onClick?.();
                   onDismiss(toast.id);
                 }}
-                className="mt-2.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-3 text-sm font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="mt-2.5 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-3 text-sm font-medium text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]"
               >
                 <UndoIcon className="size-3.5" strokeWidth={2.25} />
                 {toast.action.label}
@@ -1222,7 +1223,7 @@ function Toast({
           aria-label="Dismiss"
           onPointerDown={(e) => e.stopPropagation()}
           onClick={() => onDismiss(toast.id)}
-          className="absolute right-2.5 top-2.5 grid size-7 scale-75 cursor-pointer place-items-center rounded-full text-zinc-400 opacity-0 outline-none transition-[opacity,transform,background-color,color] duration-200 hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:scale-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-zinc-400 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100"
+          className="absolute right-2.5 top-2.5 grid size-7 scale-75 cursor-pointer place-items-center rounded-full text-zinc-400 opacity-0 outline-none transition-[opacity,transform,background-color,color] duration-200 hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:scale-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-zinc-400 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 dark:text-zinc-500 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
         >
           <XIcon className="size-3.5" strokeWidth={2.25} />
         </button>
@@ -1375,7 +1376,7 @@ export const ToastStack = React.forwardRef<ToastStackHandle, ToastStackProps>(
     return (
       <div
         className={cn(
-          "flex w-[380px] max-w-full flex-col items-center gap-6",
+          "flex w-[380px] max-w-full flex-col items-center gap-6 [--toast-ink:#242423] dark:[--toast-ink:#f4f4f5]",
           className,
         )}
       >
@@ -1447,7 +1448,7 @@ export const ToastStack = React.forwardRef<ToastStackHandle, ToastStackProps>(
                   delay: still ? 0 : 0.2,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="absolute inset-0 flex items-center justify-center gap-2 rounded-[22px] border border-dashed border-[#242423]/[0.12] text-sm text-zinc-500"
+                className="absolute inset-0 flex items-center justify-center gap-2 rounded-[22px] border border-dashed border-[#242423]/[0.12] text-sm text-zinc-500 dark:border-white/[0.16] dark:text-zinc-400"
               >
                 <CircleCheckIcon
                   className="size-4 text-[#269a5a]"
@@ -1469,7 +1470,7 @@ export const ToastStack = React.forwardRef<ToastStackHandle, ToastStackProps>(
                 whileTap={still ? undefined : { scale: 0.94 }}
                 transition={POP}
                 onClick={() => sample(k)}
-                className="flex h-9 cursor-pointer items-center gap-2 rounded-full bg-white pl-3 pr-3.5 text-sm font-medium text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.05),0_6px_16px_-10px_rgba(0,0,0,0.25)] ring-1 ring-[#242423]/[0.06] outline-none transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400"
+                className="flex h-9 cursor-pointer items-center gap-2 rounded-full bg-white pl-3 pr-3.5 text-sm font-medium text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.05),0_6px_16px_-10px_rgba(0,0,0,0.25)] ring-1 ring-[#242423]/[0.06] outline-none transition-colors hover:bg-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-white/[0.08] dark:hover:bg-white/[0.04]"
               >
                 <span
                   className="size-2 rounded-full"
@@ -1495,7 +1496,7 @@ export const ToastStack = React.forwardRef<ToastStackHandle, ToastStackProps>(
                       : { opacity: 0, scale: 0.8, filter: "blur(4px)" }
                   }
                   transition={POP}
-                  className="h-9 cursor-pointer rounded-full px-3 text-sm font-medium text-zinc-500 outline-none transition-colors hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400"
+                  className="h-9 cursor-pointer rounded-full px-3 text-sm font-medium text-zinc-500 outline-none transition-colors hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-100"
                 >
                   Clear all
                 </motion.button>

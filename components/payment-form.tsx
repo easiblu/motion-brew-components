@@ -729,7 +729,7 @@ function ContinueButton({
       type="button"
       onClick={onClick}
       whileTap={still ? undefined : { scale: 0.97 }}
-      className="group flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900 dark:focus-visible:ring-offset-zinc-900"
+      className="group flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white dark:focus-visible:ring-offset-zinc-900"
     >
       {label}
       <span aria-hidden className="relative size-4 shrink-0 overflow-hidden">

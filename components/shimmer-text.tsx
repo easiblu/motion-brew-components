@@ -58,7 +58,7 @@ export const ShimmerText = React.forwardRef<HTMLElement, ShimmerTextProps>(funct
       ref={ref as React.Ref<never>}
       className={cn(
         "inline-block bg-clip-text text-transparent [--shimmer-base:#a1a1aa] [--shimmer-shine:#18181b] dark:[--shimmer-base:#71717a] dark:[--shimmer-shine:#fafafa]",
-        still && "text-zinc-500",
+        still && "text-zinc-500 dark:text-zinc-400",
         className,
       )}
       style={

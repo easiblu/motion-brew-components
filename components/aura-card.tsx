@@ -1737,7 +1737,7 @@ const VERTEX = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 // travelling wave from each press push the warp; grain is fresh every frame.
 const FRAGMENT = `precision highp float;
 uniform vec2 r;uniform float t;uniform float now;uniform float warp;uniform float grain;uniform float ripple;
-uniform vec2 m;uniform vec3 rp;uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform vec3 ca;
+uniform vec2 m;uniform vec3 rp;uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;uniform vec3 ca;uniform vec3 bg;
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),u.x),u.y);}
@@ -1755,17 +1755,30 @@ float d=length(w-anchor);
 float rings=sin(d*26.-t*2.4)*ripple*.045*exp(-d*1.1);
 float f=1.-smoothstep(.0,.82,d+rings+(fbm(w*2.+t*.05)-.5)*.22);
 vec3 col=mix(c3,c2,smoothstep(.15,.45,f));col=mix(col,c1,smoothstep(.4,.7,f));col=mix(col,c0,smoothstep(.65,.95,f));
-col=mix(vec3(1.),col,smoothstep(.06,.5,f));
+col=mix(bg,col,smoothstep(.06,.5,f));
 vec2 a2=vec2(.92*asp,.1)+vec2(sin(t*.31),cos(t*.23))*.07+(vec2(m.x*asp,m.y)-home)*.1;
 float f2=1.-smoothstep(.0,.7,length(w-a2)+(fbm(w*2.4-t*.06)-.5)*.3);
-vec3 acc=mix(mix(ca,vec3(1.),.55),ca,smoothstep(.35,.9,f2));
+vec3 acc=mix(mix(ca,bg,.55),ca,smoothstep(.35,.9,f2));
 col=mix(col,acc,smoothstep(.05,.6,f2)*(1.-.45*smoothstep(.6,.95,f)));
 col+=(wave*.25+max(rings,0.)*1.2)*f;
 float g=hash(gl_FragCoord.xy+fract(now*7.31)*vec2(97.,57.))-.5;
-// Grain only where there is colour: the white of the card stays clean.
+// Grain only where there is colour: the card's own surface stays clean.
 float cover=max(smoothstep(.06,.5,f),smoothstep(.05,.6,f2));
 col+=g*grain*.22*cover;
 gl_FragColor=vec4(col,1.);}`;
+
+/** Any CSS colour (rgb, oklch from Tailwind v4, a name) as 0 to 1 channels, read off a 1px canvas. */
+let probe: CanvasRenderingContext2D | null = null;
+const cssRgb = (css: string): [number, number, number] => {
+  probe ??= Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+  if (!probe) return [1, 1, 1];
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#fff";
+  probe.fillStyle = css;
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
+  return [r! / 255, g! / 255, b! / 255];
+};
 
 const rgb = (hex: string): [number, number, number] => {
   const h = hex.replace("#", "");
@@ -1808,7 +1821,7 @@ function Keycap({
       }}
       className="relative block size-14"
     >
-      <span className="absolute inset-0 translate-y-1 rounded-2xl bg-[#242423]/[0.12]" />
+      <span className="absolute inset-0 translate-y-1 rounded-2xl bg-[#242423]/[0.12] dark:bg-black/45" />
       <motion.span
         animate={{ y: down ? 4 : 0 }}
         transition={
@@ -1816,7 +1829,7 @@ function Keycap({
             ? { duration: 0.08 }
             : { type: "spring", stiffness: 600, damping: 18 }
         }
-        className="relative grid size-14 place-items-center rounded-2xl bg-white/85 text-xl font-medium text-[#242423] shadow-[inset_0_-2px_0_rgba(36,36,35,0.06)] ring-1 ring-white/80 backdrop-blur-md"
+        className="relative grid size-14 place-items-center rounded-2xl bg-white/85 text-xl font-medium text-[#242423] shadow-[inset_0_-2px_0_rgba(36,36,35,0.06)] ring-1 ring-white/80 backdrop-blur-md dark:bg-zinc-800/80 dark:text-zinc-100 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),inset_0_-2px_0_rgba(0,0,0,0.35)] dark:ring-white/[0.08]"
       >
         {label}
       </motion.span>
@@ -1831,7 +1844,7 @@ function Match({ label, query }: { label: string; query: string }) {
   return (
     <>
       {label.slice(0, at)}
-      <span className="font-semibold text-[#242423]">
+      <span className="font-semibold text-[#242423] dark:text-zinc-100">
         {label.slice(at, at + query.length)}
       </span>
       {label.slice(at + query.length)}
@@ -1847,12 +1860,13 @@ const Kbd = ({
   lit?: boolean;
 }) => (
   <motion.span
-    animate={{
-      scale: lit ? 0.88 : 1,
-      backgroundColor: lit ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.7)",
-    }}
+    animate={{ scale: lit ? 0.88 : 1 }}
     transition={{ type: "spring", stiffness: 600, damping: 22 }}
-    className="grid h-5 min-w-5 place-items-center rounded-md px-1 text-xs font-medium text-zinc-600 shadow-[0_1px_0_rgba(36,36,35,0.08)]"
+    // The colour lights up through classes (not the animation), so dark mode gets its own quiet chip.
+    className={cn(
+      "grid h-5 min-w-5 place-items-center rounded-md px-1 text-xs font-medium text-zinc-600 shadow-[0_1px_0_rgba(36,36,35,0.08)] transition-colors duration-150 dark:text-zinc-400 dark:shadow-none",
+      lit ? "bg-white dark:bg-zinc-600 dark:text-zinc-100" : "bg-white/70 dark:bg-white/[0.08]",
+    )}
   >
     {children}
   </motion.span>
@@ -1934,7 +1948,8 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
       });
       if (!gl) {
         const c = params.current.colors;
-        el.style.background = `radial-gradient(70% 55% at 95% 95%, ${params.current.accent}, transparent 70%), radial-gradient(120% 90% at 10% 100%, ${c[0]}, ${c[1]} 30%, ${c[2]} 50%, #fff 75%)`;
+        const base = getComputedStyle(el.parentElement ?? el).backgroundColor;
+        el.style.background = `radial-gradient(70% 55% at 95% 95%, ${params.current.accent}, transparent 70%), radial-gradient(120% 90% at 10% 100%, ${c[0]}, ${c[1]} 30%, ${c[2]} 50%, ${base} 75%)`;
         return;
       }
       const compile = (type: number, src: string) => {
@@ -1972,7 +1987,12 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
         c2: u("c2"),
         c3: u("c3"),
         ca: u("ca"),
+        bg: u("bg"),
       };
+      // The colour fades into the card's own surface: white, or dark in dark mode. Read from the
+      // card each frame (cheap) and converted only when it changes.
+      let surfaceCss = "";
+      let surface: [number, number, number] = [1, 1, 1];
 
       const draw = () => {
         const dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -1999,17 +2019,33 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
         gl.uniform3fv(U.c2, rgb(p.colors[2]));
         gl.uniform3fv(U.c3, rgb(p.colors[3]));
         gl.uniform3fv(U.ca, rgb(p.accent));
+        const css = getComputedStyle(el.parentElement ?? el).backgroundColor;
+        if (css !== surfaceCss) {
+          surfaceCss = css;
+          surface = cssRgb(css);
+        }
+        gl.uniform3fv(U.bg, surface);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
 
+      // A still frame is drawn again when the theme changes, so it never keeps the old surface.
+      const redraw = () => draw();
+      const themes = new MutationObserver(redraw);
+      themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+      const device = window.matchMedia("(prefers-color-scheme: dark)");
+      device.addEventListener("change", redraw);
+      const unwatch = () => {
+        themes.disconnect();
+        device.removeEventListener("change", redraw);
+      };
       if (still) {
         clock.current.t = 3;
         draw();
-        return;
+        return unwatch;
       }
       if (!visible) {
         draw();
-        return;
+        return unwatch;
       }
       let raf = 0;
       clock.current.last = performance.now();
@@ -2028,7 +2064,10 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
         draw();
       };
       raf = requestAnimationFrame(frame);
-      return () => cancelAnimationFrame(raf);
+      return () => {
+        cancelAnimationFrame(raf);
+        unwatch();
+      };
     }, [still, visible]);
 
     // The palette loop: keycaps, typing, results, arrow down to the pick, run, clear.
@@ -2117,7 +2156,7 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
           pulse(e.clientX - r.left, e.clientY - r.top);
         }}
         className={cn(
-          "relative isolate h-[480px] w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative isolate h-[480px] w-[400px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -2129,7 +2168,7 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
 
         <div className="px-7 pt-7">
           <h3 className="text-xl font-semibold tracking-tight">{title}</h3>
-          <p className="mt-2 max-w-[300px] text-pretty text-sm leading-relaxed text-zinc-600">
+          <p className="mt-2 max-w-[300px] text-pretty text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             {description}
           </p>
         </div>
@@ -2174,7 +2213,7 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
             delay: still || seen ? 0 : 0.2,
             scale: { type: "spring", stiffness: 500, damping: 20 },
           }}
-          className="absolute inset-x-5 bottom-5 rounded-3xl bg-white/60 p-2 shadow-[0_12px_40px_-16px_rgba(20,30,90,0.35)] ring-1 ring-white/70 backdrop-blur-xl"
+          className="absolute inset-x-5 bottom-5 rounded-3xl bg-white/60 p-2 shadow-[0_12px_40px_-16px_rgba(20,30,90,0.35)] ring-1 ring-white/70 backdrop-blur-xl dark:bg-zinc-900/60 dark:ring-white/[0.08]"
         >
           <span className="sr-only" aria-live="polite">
             {current ? `Command palette: ${current.query}` : ""}
@@ -2182,13 +2221,13 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
           {/* Search row */}
           <div
             aria-hidden
-            className="flex h-12 items-center gap-2.5 rounded-2xl bg-white/85 px-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
+            className="flex h-12 items-center gap-2.5 rounded-2xl bg-white/85 px-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.05)] dark:bg-zinc-900/85"
           >
             <SearchIcon
-              className="size-4 text-zinc-400"
+              className="size-4 text-zinc-400 dark:text-zinc-500"
               active={typed.length > 0 && typed.length < 3}
             />
-            <span className="flex min-w-0 flex-1 items-center text-sm text-[#242423]">
+            <span className="flex min-w-0 flex-1 items-center text-sm text-[#242423] dark:text-zinc-100">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={typed ? `q-${scene}` : "empty"}
@@ -2196,14 +2235,14 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0, filter: "blur(4px)" }}
                   transition={{ duration: 0.2 }}
-                  className={cn("truncate", !typed && "text-zinc-400")}
+                  className={cn("truncate", !typed && "text-zinc-400 dark:text-zinc-500")}
                 >
                   {typed || "Type a command or search"}
                 </motion.span>
               </AnimatePresence>
               {!still && typed && !ran && (
                 <motion.span
-                  className="ml-px inline-block h-4 w-px bg-[#242423]"
+                  className="ml-px inline-block h-4 w-px bg-[#242423] dark:bg-zinc-100"
                   animate={{ opacity: [1, 1, 0, 0] }}
                   transition={{
                     duration: 1,
@@ -2270,23 +2309,26 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
                         {on && (
                           <motion.span
                             layoutId={`${id}-row`}
-                            className="absolute inset-0 rounded-xl bg-white/90 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
+                            className="absolute inset-0 rounded-xl bg-white/90 shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900/90"
                             transition={still ? { duration: 0 } : PILL}
                           />
                         )}
                         <span
                           className={cn(
                             "relative grid size-7 place-items-center rounded-lg transition-colors",
-                            on ? "bg-white" : "bg-white/60 text-zinc-500",
+                            // The chosen row's icon wears the palette's first colour; in dark mode it is white.
+                            on
+                              ? "bg-white text-[var(--pick)] dark:bg-zinc-900 dark:text-white"
+                              : "bg-white/60 text-zinc-500 dark:bg-zinc-900/60 dark:text-zinc-400",
                           )}
-                          style={on ? { color: colors[0] } : undefined}
+                          style={on ? ({ "--pick": colors[0] } as React.CSSProperties) : undefined}
                         >
                           <Icon className="size-4" active={on && ran} />
                         </span>
                         <span
                           className={cn(
                             "relative min-w-0 flex-1 truncate",
-                            on ? "text-[#242423]" : "text-zinc-600",
+                            on ? "text-[#242423] dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-400",
                           )}
                         >
                           <Match label={res.label} query={typed} />
@@ -2316,7 +2358,7 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
                               </motion.span>
                             </AnimatePresence>
                           ) : res.hint ? (
-                            <span className="text-xs tracking-wide text-zinc-400">
+                            <span className="text-xs tracking-wide text-zinc-400 dark:text-zinc-500">
                               {res.hint}
                             </span>
                           ) : null}
@@ -2332,7 +2374,7 @@ export const AuraCard = React.forwardRef<HTMLDivElement, AuraCardProps>(
           {/* Footer */}
           <div
             aria-hidden
-            className="mt-1 flex items-center justify-between px-2 pb-1 pt-1 text-xs text-zinc-500"
+            className="mt-1 flex items-center justify-between px-2 pb-1 pt-1 text-xs text-zinc-500 dark:text-zinc-400"
           >
             <span className="flex items-center gap-1.5">
               <Kbd>↑</Kbd>

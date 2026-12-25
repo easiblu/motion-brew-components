@@ -1205,12 +1205,12 @@ function Row({ event, open, onOpen, onToggle, onDelete, still }: RowProps) {
           <p
             className={cn(
               "text-[14px] font-medium tabular-nums transition-colors",
-              done ? "text-zinc-400" : "text-zinc-900 dark:text-zinc-100",
+              done ? "text-zinc-400 dark:text-zinc-500" : "text-zinc-900 dark:text-zinc-100",
             )}
           >
             {event.time}
           </p>
-          <p className="text-[12px] text-zinc-400">{event.length ?? ""}</p>
+          <p className="text-[12px] text-zinc-400 dark:text-zinc-500">{event.length ?? ""}</p>
         </div>
         {/* In a narrow card the status pill drops under the title instead of squeezing it. */}
         <div className="min-w-0 flex-1 @max-[18rem]:basis-[calc(100%-3.5rem)]">
@@ -1225,7 +1225,7 @@ function Row({ event, open, onOpen, onToggle, onDelete, still }: RowProps) {
             <span
               className={cn(
                 "relative truncate text-[14px] font-medium transition-colors duration-300",
-                done ? "text-zinc-400" : "text-zinc-900 dark:text-zinc-100",
+                done ? "text-zinc-400 dark:text-zinc-500" : "text-zinc-900 dark:text-zinc-100",
               )}
             >
               {event.title}
@@ -1347,7 +1347,7 @@ function EmptyDay({
         type="button"
         onClick={onAdd}
         whileTap={still ? undefined : { scale: 0.95 }}
-        className="group mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423] px-3.5 text-[12px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900"
+        className="group mt-4 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423] px-3.5 text-[12px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
       >
         <PlusIcon
           className="size-3.5 transition-transform duration-300 group-hover:rotate-90"
@@ -1461,7 +1461,7 @@ export const CalendarAgenda = React.forwardRef<
           aria-label="Add event"
           onClick={onAdd}
           whileTap={still ? undefined : { scale: 0.9 }}
-          className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#242423]/6 text-[#242423] outline-none transition-colors hover:bg-[#242423]/10 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/8 dark:text-zinc-100"
+          className="group grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#242423]/6 text-[#242423] outline-none transition-colors hover:bg-[#242423]/10 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/8 dark:text-zinc-100 dark:hover:bg-white/13"
         >
           <PlusIcon
             className="size-4 transition-transform duration-300 group-hover:rotate-90"

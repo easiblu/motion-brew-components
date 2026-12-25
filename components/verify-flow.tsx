@@ -621,7 +621,7 @@ function ShimmerButton({
       animate={pressed && !still ? { scale: [1, 0.94, 1] } : { scale: 1 }}
       whileTap={still ? undefined : { scale: 0.94 }}
       transition={{ duration: 0.3, ease: GLIDE }}
-      className="relative h-8 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[#242423] px-3.5 text-[12px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900"
+      className="relative h-8 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[#242423] px-3.5 text-[12px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
     >
       <span
         aria-hidden
@@ -665,7 +665,7 @@ function ContinueButton({
       initial="rest"
       whileHover="hover"
       whileTap={still ? undefined : { scale: 0.97 }}
-      className="group flex h-12 w-full cursor-pointer items-center justify-between rounded-full bg-[#242423] pl-5 pr-2 text-[14px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900"
+      className="group flex h-12 w-full cursor-pointer items-center justify-between rounded-full bg-[#242423] pl-5 pr-2 text-[14px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
     >
       <span className="flex items-center gap-2">
         {label}
@@ -1151,7 +1151,7 @@ export const VerifyFlow = React.forwardRef<HTMLDivElement, VerifyFlowProps>(
                           className={cn(
                             "relative text-[14px] transition-colors duration-500",
                             state === "queued"
-                              ? "text-zinc-400"
+                              ? "text-zinc-400 dark:text-zinc-500"
                               : "text-zinc-900 dark:text-zinc-100",
                           )}
                         >
@@ -1161,7 +1161,7 @@ export const VerifyFlow = React.forwardRef<HTMLDivElement, VerifyFlowProps>(
                           className={cn(
                             "relative inline-flex items-center gap-1.5 text-[12px]",
                             state === "queued"
-                              ? "text-zinc-400"
+                              ? "text-zinc-400 dark:text-zinc-500"
                               : "text-zinc-500 dark:text-zinc-400",
                           )}
                         >

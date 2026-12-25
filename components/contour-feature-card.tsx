@@ -177,7 +177,7 @@ SearchIcon.displayName = "SearchIcon";
  */
 
 export interface ContourFeatureCardProps {
-  /** Line colour. Default `"#242423"`. */
+  /** Line colour. Default ink, or light grey in dark mode (where the lines also draw a little stronger). */
   color?: string;
   /** How many contour levels to trace; more means tighter lines. Default `14`. */
   lines?: number;
@@ -232,7 +232,8 @@ function ContourField({
   waves,
   reveal,
 }: {
-  color: string;
+  /** Unset, the canvas takes the card's ink (--cf-ink), which follows dark mode. */
+  color?: string;
   lines: number;
   scale: number;
   speed: number;
@@ -401,11 +402,16 @@ function ContourField({
         ctx.clip();
       }
       ctx.lineCap = "round";
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = 0.16;
+      // The card's ink and line strength (--cf-alpha: stronger in dark mode, where thin light
+      // lines on dark read fainter than dark lines on white).
+      const style = getComputedStyle(el);
+      const ink = color ?? style.color;
+      const k = parseFloat(style.getPropertyValue("--cf-alpha")) || 1;
+      ctx.strokeStyle = ink;
+      ctx.globalAlpha = Math.min(1, 0.16 * k);
       ctx.lineWidth = 1;
       ctx.stroke(path);
-      ctx.globalAlpha = 0.28;
+      ctx.globalAlpha = Math.min(1, 0.28 * k);
       ctx.lineWidth = 1.4;
       ctx.stroke(major);
       // Lines near the pointer light up.
@@ -418,10 +424,10 @@ function ContourField({
           glow.y,
           150,
         );
-        g.addColorStop(0, color);
+        g.addColorStop(0, ink);
         g.addColorStop(1, "transparent");
         ctx.strokeStyle = g;
-        ctx.globalAlpha = 0.6 * glow.a;
+        ctx.globalAlpha = Math.min(1, 0.6 * glow.a * k);
         ctx.lineWidth = 1.2;
         ctx.stroke(path);
         ctx.stroke(major);
@@ -471,10 +477,14 @@ function ContourField({
       time = 4;
       draw();
     } else raf = requestAnimationFrame(frame);
+    // A theme change redraws at once, even when the field is holding still.
+    const themes = new MutationObserver(() => draw());
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      themes.disconnect();
     };
   }, [color, lines, scale, speed, lift, still, pointer, waves, reveal]);
 
@@ -482,7 +492,7 @@ function ContourField({
     <canvas
       ref={canvas}
       aria-hidden
-      className="pointer-events-none absolute inset-0 size-full"
+      className="pointer-events-none absolute inset-0 size-full text-[var(--cf-ink)]"
     />
   );
 }
@@ -521,15 +531,15 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
     "M0 52 C 20 48, 30 30, 50 34 S 80 50, 100 38 S 130 12, 150 18 S 185 30, 200 14 S 235 4, 260 8";
   const nav = [Home, BarChart3, Inbox, Users, Settings];
   return (
-    <div className="flex h-full text-[#242423]">
+    <div className="flex h-full text-[#242423] dark:text-zinc-100">
       {/* Sidebar */}
-      <div className="flex w-12 shrink-0 flex-col items-center gap-2 border-r border-black/5 py-3">
+      <div className="flex w-12 shrink-0 flex-col items-center gap-2 border-r border-black/5 py-3 dark:border-white/7">
         {nav.map((Icon, i) => (
           <motion.span
             key={i}
             className={cn(
               "grid size-8 place-items-center rounded-full",
-              i === 1 ? "bg-[#242423] text-white" : "text-zinc-400",
+              i === 1 ? "bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900" : "text-zinc-400 dark:text-zinc-500",
             )}
             initial={still ? false : { opacity: 0, scale: 0.6 }}
             animate={shown ? { opacity: 1, scale: 1 } : undefined}
@@ -548,7 +558,7 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
       <div className="min-w-0 flex-1 p-4">
         <motion.div className="flex items-center justify-between" {...rise(0)}>
           <p className="text-sm font-semibold tracking-tight">Overview</p>
-          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-2.5 text-xs text-zinc-500">
+          <span className="inline-flex h-7 items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-2.5 text-xs text-zinc-500 dark:bg-white/[0.08] dark:text-zinc-400">
             <SearchIcon aria-hidden className="size-3" />
             Search
           </span>
@@ -568,10 +578,10 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
           ].map((k, i) => (
             <motion.div
               key={k.label}
-              className="rounded-2xl bg-[#242423]/[0.04] p-3"
+              className="rounded-2xl bg-[#242423]/[0.04] p-3 dark:bg-white/[0.05]"
               {...rise(1 + i)}
             >
-              <p className="text-xs text-zinc-500">{k.label}</p>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">{k.label}</p>
               <p className="mt-1 text-xl font-medium leading-none tracking-tight">
                 <Count
                   to={k.to}
@@ -585,11 +595,11 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
           ))}
         </div>
         <motion.div
-          className="mt-2 rounded-2xl bg-[#242423]/[0.04] p-3"
+          className="mt-2 rounded-2xl bg-[#242423]/[0.04] p-3 dark:bg-white/[0.05]"
           {...rise(3)}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs text-zinc-500">Last 30 days</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Last 30 days</p>
             <span className="rounded-full bg-[#269a5a]/10 px-2 py-0.5 text-xs font-medium text-[#269a5a]">
               +12%
             </span>
@@ -601,8 +611,8 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
           >
             <defs>
               <linearGradient id="contour-area" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#242423" stopOpacity="0.12" />
-                <stop offset="1" stopColor="#242423" stopOpacity="0" />
+                <stop offset="0" stopColor="#242423" stopOpacity="0.12" className="dark:[stop-color:#e4e4e7] dark:[stop-opacity:0.16]" />
+                <stop offset="1" stopColor="#242423" stopOpacity="0" className="dark:[stop-color:#e4e4e7]" />
               </linearGradient>
             </defs>
             <motion.path
@@ -616,6 +626,7 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
               d={chart}
               fill="none"
               stroke="#242423"
+              className="dark:stroke-zinc-100"
               strokeWidth="2"
               strokeLinecap="round"
               initial={still ? false : { pathLength: 0 }}
@@ -632,6 +643,7 @@ function Dashboard({ shown, still }: { shown: boolean; still: boolean }) {
               r="4"
               fill="#242423"
               stroke="white"
+              className="dark:fill-zinc-100 dark:stroke-zinc-900"
               strokeWidth="2"
               initial={still ? false : { scale: 0 }}
               animate={shown ? { scale: 1 } : undefined}
@@ -654,7 +666,7 @@ export const ContourFeatureCard = React.forwardRef<
   ContourFeatureCardProps
 >(function ContourFeatureCard(
   {
-    color = "#242423",
+    color,
     lines = 14,
     scale = 1,
     speed = 1,
@@ -713,7 +725,7 @@ export const ContourFeatureCard = React.forwardRef<
       animate={shown ? { opacity: 1, y: 0, scale: 1 } : undefined}
       transition={{ duration: 0.7, ease: GLIDE }}
       className={cn(
-        "@container relative h-[440px] w-[560px] max-w-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900",
+        "@container relative h-[440px] w-[560px] max-w-full overflow-hidden rounded-3xl [--cf-alpha:1] [--cf-ink:#242423] dark:[--cf-alpha:1.8] dark:[--cf-ink:#e4e4e7] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900",
         className,
       )}
       style={{ perspective: 1400 }}
@@ -747,13 +759,13 @@ export const ContourFeatureCard = React.forwardRef<
           delay: still ? 0 : 0.25,
         }}
       >
-        <div className="flex size-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_4px_rgba(0,0,0,0.06),0_30px_60px_-28px_rgba(0,0,0,0.45)] ring-1 ring-black/[0.06]">
+        <div className="flex size-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_4px_rgba(0,0,0,0.06),0_30px_60px_-28px_rgba(0,0,0,0.45)] ring-1 ring-black/[0.06] dark:bg-zinc-900 dark:ring-white/[0.08]">
           {/* Title bar */}
-          <div className="flex h-9 shrink-0 items-center gap-1.5 border-b border-black/5 bg-zinc-50 px-3">
+          <div className="flex h-9 shrink-0 items-center gap-1.5 border-b border-black/5 bg-zinc-50 px-3 dark:border-white/7 dark:bg-white/[0.04]">
             {[0, 1, 2].map((k) => (
-              <span key={k} className="size-2.5 rounded-full bg-[#242423]/15" />
+              <span key={k} className="size-2.5 rounded-full bg-[#242423]/15 dark:bg-white/20" />
             ))}
-            <span className="mx-auto inline-flex h-6 w-40 items-center justify-center rounded-full bg-white text-xs text-zinc-400 ring-1 ring-black/5">
+            <span className="mx-auto inline-flex h-6 w-40 items-center justify-center rounded-full bg-white text-xs text-zinc-400 ring-1 ring-black/5 dark:bg-zinc-900 dark:text-zinc-500 dark:ring-white/7">
               app.example.com
             </span>
             <span className="w-[42px]" />

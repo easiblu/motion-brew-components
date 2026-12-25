@@ -190,7 +190,7 @@ export interface QuotaGaugeProps {
   unit?: string;
   /** Ticks on the gauge. Default `44`. */
   ticks?: number;
-  /** Colour of lit ticks. Default ink. */
+  /** Colour of lit ticks. Default ink, or near white in dark mode. */
   color?: string;
   className?: string;
 }
@@ -293,7 +293,8 @@ function Odometer({
       cells.push(<span key={`g${k}`}>{group}</span>);
   }
   return (
-    <span aria-label={label} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{label}</span>
       {/* An invisible digit gives the row a text baseline, so it lines up with words beside it. */}
       <span aria-hidden className="invisible w-0">
         0
@@ -310,6 +311,31 @@ const C = SIZE / 2;
 const R_OUT = 108;
 const R_IN = 94;
 
+/**
+ * Whether the page is in dark mode, read the way Tailwind decides it: the card carries
+ * `dark:[--dark:1]`, so whatever turns `dark:` on in a project (a class, a data attribute or
+ * the device setting) turns this on too. Re-read when the theme can change.
+ */
+function usePageDark(ref: React.RefObject<HTMLElement | null>) {
+  const [dark, setDark] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setDark(getComputedStyle(el).getPropertyValue("--dark").trim() === "1");
+    read();
+    const watch = new MutationObserver(read);
+    for (const node of [document.documentElement, document.body])
+      watch.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    const device = window.matchMedia("(prefers-color-scheme: dark)");
+    device.addEventListener("change", read);
+    return () => {
+      watch.disconnect();
+      device.removeEventListener("change", read);
+    };
+  }, [ref]);
+  return dark;
+}
+
 export const QuotaGauge = React.forwardRef<HTMLDivElement, QuotaGaugeProps>(
   function QuotaGauge(
     {
@@ -317,12 +343,15 @@ export const QuotaGauge = React.forwardRef<HTMLDivElement, QuotaGaugeProps>(
       goal = 2500,
       unit = "credits used",
       ticks = 44,
-      color = "#242423",
+      color: colorProp,
       className,
     },
     ref,
   ) {
     const root = React.useRef<HTMLDivElement>(null);
+    const dark = usePageDark(root);
+    // Ink by default, near white in dark mode; a colour passed in is used as given.
+    const color = colorProp ?? (dark ? "#e4e4e7" : "#242423");
     React.useImperativeHandle(ref, () => root.current!);
     const still = !!useReducedMotion();
     const inView = useInView(root, { once: true, amount: 0.4 });
@@ -357,7 +386,7 @@ export const QuotaGauge = React.forwardRef<HTMLDivElement, QuotaGaugeProps>(
         animate={shown ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.6, ease: GLIDE }}
         className={cn(
-          "w-[320px] max-w-full rounded-3xl bg-white p-6 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
+          "w-[320px] max-w-full rounded-3xl bg-white p-6 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--dark:0] dark:bg-zinc-900 dark:text-zinc-100 dark:[--dark:1]",
           className,
         )}
       >
@@ -386,7 +415,7 @@ export const QuotaGauge = React.forwardRef<HTMLDivElement, QuotaGaugeProps>(
                   strokeLinecap="round"
                   initial={false}
                   animate={{
-                    stroke: on ? color : "rgba(36,36,35,0.1)",
+                    stroke: on ? color : dark ? "rgba(255,255,255,0.12)" : "rgba(36,36,35,0.1)",
                     x2: C + (R_OUT + long) * Math.cos(a),
                     y2: C + (R_OUT + long) * Math.sin(a),
                     opacity: on

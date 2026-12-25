@@ -1123,13 +1123,13 @@ function Feature({
               ? { duration: 0 }
               : { type: "spring", stiffness: 500, damping: 38 }
           }
-          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.045]"
+          className="absolute inset-0 rounded-2xl bg-[#242423]/[0.045] dark:bg-white/[0.06]"
         />
       )}
       <motion.span
         animate={{ scale: hovered && !still ? 1.12 : 1 }}
         transition={{ type: "spring", stiffness: 500, damping: 26 }}
-        className="relative mt-0.5 grid size-4 shrink-0 place-items-center text-zinc-600"
+        className="relative mt-0.5 grid size-4 shrink-0 place-items-center text-zinc-600 dark:text-zinc-400"
       >
         {Icon ? (
           <Icon
@@ -1146,7 +1146,7 @@ function Feature({
           {feature.title}
         </span>
         {feature.detail && (
-          <span className="mt-1 block text-xs leading-4 text-zinc-500">
+          <span className="mt-1 block text-xs leading-4 text-zinc-500 dark:text-zinc-400">
             {feature.detail}
           </span>
         )}
@@ -1213,7 +1213,7 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
               : "0 1px 2px rgba(0,0,0,0.03), 0 12px 32px -20px rgba(0,0,0,0.16)",
           }}
           transition={SPRING}
-          className="relative overflow-hidden rounded-[30px] bg-[#f1f1ef] p-1.5 text-[#242423] outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
+          className="relative overflow-hidden rounded-[30px] bg-[#f1f1ef] p-1.5 text-[#242423] outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.06] dark:text-zinc-100"
         >
           {/* The shell's glow: a pastel gradient drifting slowly, shown on hover. */}
           <motion.span
@@ -1256,7 +1256,7 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
                 transition={{ duration: 0.35, ease: EASE }}
                 className={cn(
                   "flex items-center gap-1.5 truncate text-xs font-medium",
-                  lit ? "text-[#242423]" : "text-zinc-500",
+                  lit ? "text-[#242423] dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400",
                 )}
               >
                 {lit && (
@@ -1281,7 +1281,7 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
               delay: still ? 0 : 0.15,
               ease: EASE,
             }}
-            className="relative rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-14px_rgba(0,0,0,0.16)]"
+            className="relative rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_-14px_rgba(0,0,0,0.16)] dark:bg-zinc-900"
           >
             <div className="flex items-center gap-3">
               {Icon && (
@@ -1289,8 +1289,8 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
                   className={cn(
                     "grid size-10 shrink-0 place-items-center rounded-2xl transition-colors duration-300",
                     lit
-                      ? "bg-[#242423] text-white"
-                      : "bg-[#242423]/[0.06] text-[#242423]",
+                      ? "bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900"
+                      : "bg-[#242423]/[0.06] text-[#242423] dark:bg-white/[0.08] dark:text-zinc-100",
                   )}
                 >
                   <Icon
@@ -1304,20 +1304,20 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
                 {plan.name}
               </p>
             </div>
-            <p className="mt-3 text-sm leading-5 text-zinc-500">{plan.blurb}</p>
+            <p className="mt-3 text-sm leading-5 text-zinc-500 dark:text-zinc-400">{plan.blurb}</p>
 
             {/* Price, with the billing switch beside it. */}
             <div className="mt-6 flex items-end justify-between gap-3">
               <div className="min-w-0">
                 <span className="flex items-baseline gap-1">
                   <span className="flex items-start text-[48px] font-semibold leading-none tracking-tight">
-                    <span className="mt-1 text-2xl text-zinc-400">$</span>
+                    <span className="mt-1 text-2xl text-zinc-400 dark:text-zinc-500">$</span>
                     <Rolling value={price} still={still} />
                   </span>
-                  <span className="text-sm text-zinc-500">/ month</span>
+                  <span className="text-sm text-zinc-500 dark:text-zinc-400">/ month</span>
                 </span>
                 {/* A narrow card gives the billing note two lines instead of cutting it. */}
-                <span className="relative mt-2 inline-grid h-4 overflow-hidden text-xs text-zinc-500 @max-[18rem]:h-8">
+                <span className="relative mt-2 inline-grid h-4 overflow-hidden text-xs text-zinc-500 @max-[18rem]:h-8 dark:text-zinc-400">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
                       key={billing}
@@ -1367,7 +1367,7 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
                       transition={{ duration: 0.25, ease: EASE }}
                       className={cn(
                         "leading-4 font-medium",
-                        yearly ? "text-[#269a5a]" : "text-zinc-500",
+                        yearly ? "text-[#269a5a]" : "text-zinc-500 dark:text-zinc-400",
                       )}
                     >
                       {yearly ? `Saving ${save}%` : "Pay yearly"}
@@ -1377,11 +1377,11 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
                 <span
                   className={cn(
                     "relative flex h-6 w-10 items-center rounded-full p-0.5 transition-colors duration-300",
-                    yearly ? "bg-[#242423]" : "bg-[#242423]/[0.12]",
+                    yearly ? "bg-[#242423] dark:bg-zinc-100" : "bg-[#242423]/[0.12] dark:bg-white/[0.16]",
                   )}
                 >
                   <motion.span
-                    className="size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)]"
+                    className="size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] dark:bg-zinc-900"
                     animate={{ x: yearly ? 16 : 0 }}
                     transition={still ? { duration: 0 } : KNOB}
                   />
@@ -1395,8 +1395,8 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
               className={cn(
                 "group/cta mt-5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium outline-none transition-[background-color,color,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 active:scale-[0.98]",
                 lit
-                  ? "bg-[#242423] text-white shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)]"
-                  : "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1]",
+                  ? "bg-[#242423] text-white shadow-[0_8px_20px_-10px_rgba(0,0,0,0.5)] dark:bg-zinc-700 dark:text-white"
+                  : "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1] dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]",
               )}
             >
               {plan.cta}
@@ -1413,12 +1413,12 @@ export const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
               </span>
             </button>
             {plan.footnote && (
-              <p className="mt-2.5 text-center text-xs text-zinc-500">
+              <p className="mt-2.5 text-center text-xs text-zinc-500 dark:text-zinc-400">
                 {plan.footnote}
               </p>
             )}
 
-            <div className="mb-3 mt-5 h-px bg-[#242423]/[0.06]" />
+            <div className="mb-3 mt-5 h-px bg-[#242423]/[0.06] dark:bg-white/[0.08]" />
             <ul
               className="flex flex-col gap-0.5"
               onPointerLeave={() => setRow(null)}

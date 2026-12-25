@@ -1251,7 +1251,7 @@ function Row({
               exit={still ? undefined : { opacity: 0, x: 8, filter: "blur(4px)" }}
               whileTap={still ? undefined : { scale: 0.94 }}
               transition={{ duration: 0.18, ease: EASE }}
-              className="inline-flex h-8 min-w-[76px] @max-[18rem]:min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#242423] px-3.5 @max-[18rem]:px-3 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-900 dark:focus-visible:ring-offset-zinc-900"
+              className="inline-flex h-8 min-w-[76px] @max-[18rem]:min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#242423] px-3.5 @max-[18rem]:px-3 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white dark:focus-visible:ring-offset-zinc-900"
             >
               {paying ? (
                 <motion.span

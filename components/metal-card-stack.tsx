@@ -365,10 +365,10 @@ function Front({ card, width }: { card: MetalCard; width: number }) {
                 "inset 0 0 0 1px rgba(90,60,10,0.35), 0 1px 1px rgba(0,0,0,0.25)",
             }}
           >
-            <span className="absolute inset-x-0 top-1/3 h-px bg-black/25" />
-            <span className="absolute inset-x-0 top-2/3 h-px bg-black/25" />
-            <span className="absolute inset-y-0 left-1/2 w-px bg-black/25" />
-            <span className="absolute inset-[30%] rounded-[3px] border border-black/25" />
+            <span className="absolute inset-x-0 top-1/3 h-px bg-black/25 dark:bg-white/33" />
+            <span className="absolute inset-x-0 top-2/3 h-px bg-black/25 dark:bg-white/33" />
+            <span className="absolute inset-y-0 left-1/2 w-px bg-black/25 dark:bg-white/33" />
+            <span className="absolute inset-[30%] rounded-[3px] border border-black/25 dark:border-white/33" />
           </div>
           {/* The hologram: a silver patch whose rainbow shifts with the tilt. */}
           <div
@@ -465,7 +465,7 @@ function Back({ card, width }: { card: MetalCard; width: number }) {
                 "repeating-linear-gradient(-8deg, #ffffff 0px, #ffffff 3px, #dfe7f3 3px, #dfe7f3 4px)",
             }}
           />
-          <span className="grid h-8 w-12 place-items-center rounded-sm bg-white font-mono text-sm italic text-zinc-900">
+          <span className="grid h-8 w-12 place-items-center rounded-sm bg-white font-mono text-sm italic text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
             {card.cvv ?? "123"}
           </span>
         </div>

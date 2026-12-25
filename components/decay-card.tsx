@@ -412,7 +412,7 @@ export const DecayCard = React.forwardRef<HTMLDivElement, DecayCardProps>(
             initial={still ? false : hide}
             animate={show}
             transition={{ duration: 0.5, ease: GLIDE, delay: 0.1 }}
-            className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-md"
+            className="pointer-events-none absolute left-4 top-4 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur-md dark:bg-zinc-900/15"
           >
             {tag}
           </motion.span>

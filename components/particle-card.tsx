@@ -51,11 +51,11 @@ export interface ParticleCardProps {
   svg?: string;
   /** How cells are drawn: all three looks morphing (`"mixed"`), or one look only. Default `"mixed"`. */
   look?: ParticleLook;
-  /** Card color. Default white. */
+  /** Card color. Default white, or zinc-900 in dark mode. */
   background?: string;
-  /** Particle color. Only the artwork uses it. Default ink. */
+  /** Particle color. Only the artwork uses it. Default ink, or near white in dark mode. */
   color?: string;
-  /** Title, line and button color. Default ink. */
+  /** Title, line and button color. Default ink, or near white in dark mode. */
   textColor?: string;
   /** Grid cell size, px. Smaller is finer. Default `6`. */
   cell?: number;
@@ -162,9 +162,10 @@ export const ParticleCard = React.forwardRef<HTMLDivElement, ParticleCardProps>(
     {
       svg,
       look = "mixed",
-      background = "#ffffff",
-      color = "#242423",
-      textColor = "#242423",
+      // Left unset, the colours come from CSS variables that follow dark mode (see the root's class).
+      background = "var(--pc-bg)",
+      color,
+      textColor = "var(--pc-ink)",
       cell = 6,
       spin = 1,
       force = 0.75,
@@ -409,7 +410,8 @@ export const ParticleCard = React.forwardRef<HTMLDivElement, ParticleCardProps>(
       const dpr = c.width / W;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = set.color;
+      // Without a particle colour, the canvas takes the card's ink as the page resolves it.
+      ctx.fillStyle = set.color ?? getComputedStyle(c).color;
       ctx.font = `500 ${Math.round((cs * 1.15) / 2) * 2}px "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -527,7 +529,7 @@ export const ParticleCard = React.forwardRef<HTMLDivElement, ParticleCardProps>(
       <div
         ref={ref}
         className={cn(
-          "relative w-[380px] max-w-full overflow-hidden rounded-3xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative w-[380px] max-w-full overflow-hidden rounded-3xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--pc-bg:#ffffff] [--pc-ink:#242423] dark:[--pc-bg:#18181b] dark:[--pc-ink:#f4f4f5]",
           className,
         )}
         style={{ background, color: textColor }}

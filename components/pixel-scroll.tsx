@@ -57,9 +57,9 @@ export type PixelEasing =
 export interface PixelScrollProps {
   /** `"colors"` flips color A to color B; `"layers"` flips image A to image B. Default `"colors"`. */
   mode?: "colors" | "layers";
-  /** Start color (colors mode). Default the light card gray. */
+  /** Start color (colors mode). Default the light card gray, or a dark gray in dark mode. */
   from?: string;
-  /** End color (colors mode). Default ink. */
+  /** End color (colors mode). Default ink, or a light gray in dark mode. */
   to?: string;
   /** Start image (layers mode). */
   layerA?: string;
@@ -134,8 +134,9 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
   function PixelScroll(
     {
       mode = "colors",
-      from = "#f5f5f5",
-      to = "#242423",
+      // Left unset, the two colours come from variables on the stage that follow dark mode.
+      from,
+      to,
       layerA,
       layerB,
       pixelSize = 16,
@@ -237,7 +238,9 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
         const c = canvas.current;
         if (!c || !size.w || !grid.cols) return;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        if (c.width !== Math.round(size.w * dpr)) {
+        // Height too: a stage that only gets shorter (a card's caption opening) would otherwise
+        // keep its old buffer, and the strip below the new height would never be redrawn.
+        if (c.width !== Math.round(size.w * dpr) || c.height !== Math.round(size.h * dpr)) {
           c.width = Math.round(size.w * dpr);
           c.height = Math.round(size.h * dpr);
         }
@@ -257,11 +260,14 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
         const p = t * (1 + band * 2) - band;
         const { step, cols, rows, th, pick } = grid;
 
+        const look = getComputedStyle(stage.current ?? c);
+        const colorA = from ?? (look.getPropertyValue("--ps-from").trim() || "#f5f5f5");
+        const colorB = to ?? (look.getPropertyValue("--ps-to").trim() || "#242423");
         const fillA = () => {
           if (mode === "layers" && imgA)
             ctx.drawImage(imgA, ...cover(imgA, W, H));
           else {
-            ctx.fillStyle = from;
+            ctx.fillStyle = colorA;
             ctx.fillRect(0, 0, W, H);
           }
         };
@@ -269,7 +275,7 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
           if (mode === "layers" && imgB)
             ctx.drawImage(imgB, ...cover(imgB, W, H));
           else {
-            ctx.fillStyle = to;
+            ctx.fillStyle = colorB;
             ctx.fillRect(0, 0, W, H);
           }
         };
@@ -338,6 +344,18 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
 
     useMotionValueEvent(scrollYProgress, "change", draw);
     React.useEffect(() => draw(scrollYProgress.get()), [draw, scrollYProgress]);
+    // A theme change redraws at once, so the default colours switch with it.
+    React.useEffect(() => {
+      const redraw = () => draw(scrollYProgress.get());
+      const themes = new MutationObserver(redraw);
+      themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+      const device = window.matchMedia("(prefers-color-scheme: dark)");
+      device.addEventListener("change", redraw);
+      return () => {
+        themes.disconnect();
+        device.removeEventListener("change", redraw);
+      };
+    }, [draw, scrollYProgress]);
 
     const inContainer = !!container;
     return (
@@ -354,7 +372,7 @@ export const PixelScroll = React.forwardRef<HTMLDivElement, PixelScrollProps>(
       >
         <div
           ref={stage}
-          className="sticky top-0 w-full overflow-hidden"
+          className="sticky top-0 w-full overflow-hidden [--ps-from:#f5f5f5] [--ps-to:#242423] dark:[--ps-from:#27272a] dark:[--ps-to:#e4e4e7]"
           style={{ height: inContainer ? `${100 / length}%` : "100vh" }}
           {...(label ? { role: "img", "aria-label": label } : {})}
         >

@@ -298,7 +298,8 @@ function Odometer({
       cells.push(<span key={`g${k}`}>{group}</span>);
   }
   return (
-    <span aria-label={label} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{label}</span>
       {/* An invisible digit gives the row a text baseline, so it lines up with words beside it. */}
       <span aria-hidden className="invisible w-0">
         0

@@ -592,7 +592,7 @@ export const AmountSlider = React.forwardRef<HTMLDivElement, AmountSliderProps>(
               style={{ left }}
             >
               <motion.span
-                className="flex size-full items-center justify-center gap-[3px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.3)] ring-1 ring-black/5 dark:bg-zinc-100"
+                className="flex size-full items-center justify-center gap-[3px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.12),0_6px_16px_-6px_rgba(0,0,0,0.3)] ring-1 ring-black/5 dark:bg-white dark:ring-black/40"
                 style={{ scaleX, originX }}
                 animate={{ scale: grab && !still ? 1.12 : 1 }}
                 transition={{ type: "spring", stiffness: 420, damping: 24 }}
@@ -600,7 +600,7 @@ export const AmountSlider = React.forwardRef<HTMLDivElement, AmountSliderProps>(
                 {[0, 1, 2].map((k) => (
                   <motion.span
                     key={k}
-                    className="h-3 w-px rounded-full bg-[#242423]/40"
+                    className="h-3 w-px rounded-full bg-[#242423]/40 dark:bg-zinc-900/45"
                     animate={{ x: grab && !still ? (k - 1) * 2 : 0 }}
                     transition={{ type: "spring", stiffness: 420, damping: 24 }}
                   />
@@ -631,7 +631,7 @@ export const AmountSlider = React.forwardRef<HTMLDivElement, AmountSliderProps>(
           type="button"
           onClick={() => onSubmit?.(value)}
           whileTap={still ? undefined : { scale: 0.97 }}
-          className="group/cta mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#242423] text-base font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-[#242423]"
+          className="group/cta mt-6 flex h-12 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-[#242423] text-base font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-zinc-700 dark:text-white"
         >
           {cta}
           <span className="relative size-4 overflow-hidden">

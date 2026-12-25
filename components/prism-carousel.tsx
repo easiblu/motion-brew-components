@@ -323,7 +323,7 @@ function Card({
       onClick={onPick}
       // Only a flipping card turns; otherwise this layer has no transform at all.
       style={flip ? { rotateY: spin, scale, transformPerspective: 760, transformOrigin: "50% 50%" } : undefined}
-      className="relative size-full cursor-pointer overflow-hidden rounded-[18px] bg-white text-left text-[#242423] outline-none shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-20px_rgba(0,0,0,0.28)]"
+      className="relative size-full cursor-pointer overflow-hidden rounded-[18px] bg-white text-left text-[#242423] outline-none shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_40px_-20px_rgba(0,0,0,0.28)] dark:bg-zinc-900 dark:text-zinc-100"
     >
       {card.image ? (
         <>
@@ -340,13 +340,13 @@ function Card({
           />
           <motion.div
             style={{ opacity: face }}
-            className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-white/70 px-3 py-2 shadow-[0_4px_16px_-8px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-md"
+            className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-white/70 px-3 py-2 shadow-[0_4px_16px_-8px_rgba(0,0,0,0.3)] ring-1 ring-white/60 backdrop-blur-md dark:bg-zinc-900/70 dark:ring-white/[0.08]"
           >
             <p className="truncate text-sm font-semibold tracking-tight">
               {card.label}
             </p>
             {card.caption && (
-              <p className="truncate text-xs text-zinc-600">{card.caption}</p>
+              <p className="truncate text-xs text-zinc-600 dark:text-zinc-400">{card.caption}</p>
             )}
           </motion.div>
         </>
@@ -383,7 +383,7 @@ function Card({
               <span className="text-sm font-semibold tracking-tight">
                 {card.label}
               </span>
-              <span className="rounded-full bg-white/80 px-2 py-0.5 text-xs font-medium text-zinc-500 ring-1 ring-[#242423]/[0.06]">
+              <span className="rounded-full bg-white/80 px-2 py-0.5 text-xs font-medium text-zinc-500 ring-1 ring-[#242423]/[0.06] dark:bg-zinc-900/80 dark:text-zinc-400 dark:ring-white/[0.08]">
                 Weekly
               </span>
             </div>
@@ -395,7 +395,7 @@ function Card({
                 )}
               </span>
             </div>
-            <p className="text-center text-xs leading-4 text-zinc-500">
+            <p className="text-center text-xs leading-4 text-zinc-500 dark:text-zinc-400">
               {card.caption}
             </p>
           </motion.div>
@@ -406,7 +406,7 @@ function Card({
       <motion.span
         aria-hidden
         style={{ opacity: back }}
-        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] bg-white"
+        className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] bg-white dark:bg-zinc-900"
       >
         <span className="absolute inset-0 block -scale-x-100">
           {card.image ? (
@@ -417,12 +417,12 @@ function Card({
                 draggable={false}
                 className="absolute inset-0 size-full object-cover"
               />
-              <span className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-white/60 backdrop-blur-md">
+              <span className="absolute inset-x-2.5 bottom-2.5 rounded-xl bg-white/70 px-3 py-2 ring-1 ring-white/60 backdrop-blur-md dark:bg-zinc-900/70 dark:ring-white/[0.08]">
                 <span className="block truncate text-sm font-semibold tracking-tight">
                   {card.label}
                 </span>
                 {card.caption && (
-                  <span className="block truncate text-xs text-zinc-600">
+                  <span className="block truncate text-xs text-zinc-600 dark:text-zinc-400">
                     {card.caption}
                   </span>
                 )}
@@ -789,7 +789,7 @@ export const PrismCarousel = React.forwardRef<
       />
 
       {/* Dots, on a small glass pill. */}
-      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/50 px-2.5 py-2 ring-1 ring-white/70 backdrop-blur-md">
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-white/50 px-2.5 py-2 ring-1 ring-white/70 backdrop-blur-md dark:bg-zinc-900/50 dark:ring-white/[0.08]">
         {cards.map((c, i) => (
           <button
             key={c.label + i}
@@ -800,7 +800,7 @@ export const PrismCarousel = React.forwardRef<
             className="relative grid h-2 cursor-pointer place-items-center outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
           >
             <motion.span
-              className="block h-1.5 rounded-full bg-[#242423]"
+              className="block h-1.5 rounded-full bg-[#242423] dark:bg-zinc-100"
               animate={{
                 width: i === index ? 18 : 6,
                 opacity: i === index ? 0.9 : 0.25,

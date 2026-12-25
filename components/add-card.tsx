@@ -727,8 +727,8 @@ function PaymentCard({
         <div className="relative flex items-start justify-between">
           {/* Chip */}
           <span className="relative block h-6 w-8 overflow-hidden rounded-[6px] bg-gradient-to-br from-[#e8d29a] to-[#b8964f]">
-            <span className="absolute inset-x-0 top-1/2 h-px bg-black/20" />
-            <span className="absolute inset-y-0 left-1/2 w-px bg-black/20" />
+            <span className="absolute inset-x-0 top-1/2 h-px bg-black/20 dark:bg-white/26" />
+            <span className="absolute inset-y-0 left-1/2 w-px bg-black/20 dark:bg-white/26" />
           </span>
           <AnimatePresence mode="popLayout" initial={false}>
             {phase === "done" ? (
@@ -957,10 +957,11 @@ export const AddCard = React.forwardRef<HTMLDivElement, AddCardProps>(
             onClick={add}
             aria-disabled={phase !== "idle"}
             whileTap={phase === "idle" && !still ? { scale: 0.98 } : undefined}
-            animate={{ backgroundColor: done ? SUCCESS : "#242423" }}
-            transition={{ duration: still ? 0 : 0.3, ease: GLIDE }}
             className={cn(
-              "group mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+              "group mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium text-white outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+              // Ink until it is done, then the success green; a raised grey in dark mode.
+              done ? "bg-[#269a5a]" : "bg-[#242423] dark:bg-zinc-700",
+              still && "transition-none",
               phase === "idle" ? "cursor-pointer" : "cursor-default",
             )}
           >

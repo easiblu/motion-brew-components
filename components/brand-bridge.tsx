@@ -267,7 +267,7 @@ const rgba = (hex: string, a: number) => {
 function BridgeMark() {
   return (
     <svg viewBox="0 0 40 40" className="size-8" aria-hidden>
-      <rect x="6" y="6" width="18" height="18" rx="6" fill={INK} />
+      <rect x="6" y="6" width="18" height="18" rx="6" fill={INK} className="dark:fill-white" />
       <rect
         x="16"
         y="16"
@@ -277,6 +277,7 @@ function BridgeMark() {
         fill="none"
         stroke={INK}
         strokeWidth="3"
+        className="dark:stroke-white"
       />
     </svg>
   );
@@ -459,10 +460,16 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
       const draw = () => {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
+        // In dark mode every particle and spark is white, like the wires and logos.
+        const dark = getComputedStyle(el).getPropertyValue("--bb-dark").trim() === "1";
         for (const p of field.current) {
           const fade =
             p.life !== undefined ? Math.max(0, 1 - p.life / (p.max ?? 1)) : 1;
-          ctx.fillStyle = p.color ? rgba(p.color, p.a * fade) : rgba(INK, p.a);
+          ctx.fillStyle = dark
+            ? rgba("#ffffff", p.color ? p.a * fade : p.a)
+            : p.color
+              ? rgba(p.color, p.a * fade)
+              : rgba(INK, p.a);
           ctx.beginPath();
           ctx.arc(
             p.x,
@@ -682,7 +689,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
       <div
         ref={root}
         className={cn(
-          "relative mx-auto w-[480px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
+          "relative mx-auto w-[480px] max-w-full overflow-hidden rounded-[32px] bg-white text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--bb-dark:0] dark:bg-zinc-900 dark:text-zinc-100 dark:[--bb-dark:1]",
           className,
         )}
       >
@@ -757,9 +764,10 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                           key={k}
                           offset={(k / Math.max(1, cs.length)) * 0.8}
                           stopColor={c}
+                          className="dark:[stop-color:#ffffff]"
                         />
                       ))}
-                      <stop offset="1" stopColor={INK} stopOpacity="0.5" />
+                      <stop offset="1" stopColor={INK} stopOpacity="0.5" className="dark:[stop-color:#ffffff]" />
                     </linearGradient>
                   );
                 })}
@@ -777,6 +785,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                       d={l.d}
                       fill="none"
                       stroke={INK}
+                      className="dark:stroke-white"
                       strokeWidth={1.25}
                       strokeDasharray="3 6"
                       strokeLinecap="round"
@@ -855,19 +864,19 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
               <span
                 ref={ring}
                 aria-hidden
-                className="absolute inset-0 rounded-[28px] opacity-0"
-                style={{ background: conic }}
+                className="absolute inset-0 rounded-[28px] bg-[image:var(--ring)] opacity-0 dark:bg-[image:conic-gradient(from_0deg,#ffffff,#71717a,#ffffff)]"
+                style={{ "--ring": conic } as React.CSSProperties}
               />
               <div className="relative size-full overflow-hidden rounded-[28px] p-[1.5px] shadow-[0_1px_2px_rgba(0,0,0,0.05),0_12px_28px_-16px_rgba(36,36,35,0.3)]">
                 <motion.span
                   aria-hidden
-                  className="absolute -inset-1/2"
-                  style={{ background: conic }}
+                  className="absolute -inset-1/2 bg-[image:var(--ring)] dark:bg-[image:conic-gradient(from_0deg,#ffffff,#71717a,#ffffff)]"
+                  style={{ "--ring": conic } as React.CSSProperties}
                   animate={still ? undefined : { rotate: 360 }}
                   transition={{ duration: 8, ease: "linear", repeat: Infinity }}
                 />
-                <div className="relative grid size-full place-items-center rounded-[26.5px] bg-white">
-                  <div className="grid size-[60px] place-items-center rounded-[18px] bg-[#242423]/[0.04]">
+                <div className="relative grid size-full place-items-center rounded-[26.5px] bg-white dark:bg-zinc-900">
+                  <div className="grid size-[60px] place-items-center rounded-[18px] bg-[#242423]/[0.04] dark:bg-white/[0.05]">
                     {hub ?? <BridgeMark />}
                   </div>
                 </div>
@@ -894,7 +903,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                   onPointerLeave={() => setHover((h) => (h === i ? null : h))}
                   onFocus={() => setHover(i)}
                   onBlur={() => setHover((h) => (h === i ? null : h))}
-                  className="group absolute grid cursor-pointer place-items-center rounded-[16px] bg-white outline-none ring-1 ring-black/5 focus-visible:ring-2 focus-visible:ring-[#242423]/40"
+                  className="group absolute grid cursor-pointer place-items-center rounded-[16px] bg-white outline-none ring-1 ring-black/5 focus-visible:ring-2 focus-visible:ring-[#242423]/40 dark:bg-zinc-900 dark:ring-white/7 dark:focus-visible:ring-white/52"
                   style={{
                     left: l.x - TILE / 2,
                     top: l.y - TILE / 2,
@@ -942,7 +951,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
                     }}
                     transition={{ duration: 0.35 }}
                   >
-                    <span className="grid transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6">
+                    <span className="grid transition-transform duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-110 group-hover:-rotate-6 dark:[&_path]:fill-white">
                       {b.logo}
                     </span>
                   </motion.span>
@@ -970,7 +979,7 @@ export const BrandBridge = React.forwardRef<HTMLDivElement, BrandBridgeProps>(
               shown ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined
             }
             transition={{ duration: 0.5, ease: GLIDE, delay: still ? 0 : 0.43 }}
-            className="mx-auto mt-2 max-w-[340px] text-pretty text-[14px] leading-relaxed text-zinc-600"
+            className="mx-auto mt-2 max-w-[340px] text-pretty text-[14px] leading-relaxed text-zinc-600 dark:text-zinc-400"
           >
             {description}
           </motion.p>

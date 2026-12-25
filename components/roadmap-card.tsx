@@ -659,7 +659,7 @@ export const RoadmapCard = React.forwardRef<HTMLDivElement, RoadmapCardProps>(
             aria-label={paused ? "Resume" : "Pause"}
             onClick={() => setPaused((x) => !x)}
             whileTap={still ? undefined : { scale: 0.94 }}
-            className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-2.5 text-xs font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.1] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-400"
+            className="inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full bg-[#242423]/[0.06] px-2.5 text-xs font-medium text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.1] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-400 dark:hover:bg-white/[0.13] dark:hover:text-zinc-100"
           >
             <motion.span
               className="size-1.5 rounded-full bg-[#269a5a]"
@@ -780,8 +780,8 @@ export const RoadmapCard = React.forwardRef<HTMLDivElement, RoadmapCardProps>(
                 className={cn(
                   "grid size-10 cursor-pointer place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-zinc-400",
                   l === "Next phase"
-                    ? "bg-[#242423] text-white hover:bg-[#242423]/90 dark:bg-zinc-100 dark:text-[#242423]"
-                    : "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1] dark:bg-white/[0.08] dark:text-zinc-100",
+                    ? "bg-[#242423] text-white hover:bg-[#242423]/90 dark:bg-zinc-700 dark:text-white dark:hover:bg-zinc-600"
+                    : "bg-[#242423]/[0.06] text-[#242423] hover:bg-[#242423]/[0.1] dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]",
                 )}
               >
                 <Icon className="size-4" />

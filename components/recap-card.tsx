@@ -1957,7 +1957,8 @@ export const RecapCard = React.forwardRef<HTMLDivElement, RecapCardProps>(
           )}
         </div>
 
-        <p aria-label={spoken} className="mt-3 text-base leading-[2] text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-base leading-[2] text-zinc-500 dark:text-zinc-400">
+          <span className="sr-only">{spoken}</span>
           <span aria-hidden>{sentence}</span>
         </p>
 

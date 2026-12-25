@@ -2866,7 +2866,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
         initial={still ? false : "hidden"}
         animate={inView || still ? "shown" : "hidden"}
         className={cn(
-          "relative isolate flex h-full min-h-[34rem] flex-col rounded-3xl bg-white py-3 text-[#242423]",
+          "relative isolate flex h-full min-h-[34rem] flex-col rounded-3xl bg-white py-3 text-[#242423] dark:bg-zinc-900 dark:text-zinc-100",
           className,
         )}
       >
@@ -2919,7 +2919,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
               }}
               whileTap={still ? undefined : { scale: 0.92 }}
               transition={FOLD(still)}
-              className="absolute left-3 top-0 grid size-10 cursor-pointer place-items-center rounded-xl text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25"
+              className="absolute left-3 top-0 grid size-10 cursor-pointer place-items-center rounded-xl text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25 dark:text-zinc-400 dark:hover:bg-white/[0.07] dark:hover:text-zinc-100 dark:focus-visible:ring-white/33"
             >
               <motion.span
                 className="absolute inset-0 grid place-items-center"
@@ -2979,14 +2979,14 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                     }}
                   >
                     <motion.p
-                      className="absolute bottom-2 left-3 whitespace-nowrap text-xs font-medium text-zinc-400"
+                      className="absolute bottom-2 left-3 whitespace-nowrap text-xs font-medium text-zinc-400 dark:text-zinc-500"
                       {...fade(order++)}
                     >
                       {section.label}
                     </motion.p>
                     <motion.span
                       aria-hidden
-                      className="absolute bottom-3.5 left-3 h-px w-4 rounded-full bg-[#242423]/15"
+                      className="absolute bottom-3.5 left-3 h-px w-4 rounded-full bg-[#242423]/15 dark:bg-white/20"
                       initial={false}
                       animate={{
                         opacity: collapsed ? 1 : 0,
@@ -3044,16 +3044,16 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                           } else toggleGroup(item.id);
                         }}
                         whileTap={still ? undefined : { scale: 0.97 }}
-                        className="relative flex h-10 w-full cursor-pointer items-center rounded-xl text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25"
+                        className="relative flex h-10 w-full cursor-pointer items-center rounded-xl text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25 dark:focus-visible:ring-white/33"
                       >
-                        {active && pill("active", "bg-[#242423]/[0.06]")}
+                        {active && pill("active", "bg-[#242423]/[0.06] dark:bg-white/[0.08]")}
                         {hover === item.id &&
                           !active &&
-                          pill("hover", "bg-[#242423]/[0.035]")}
+                          pill("hover", "bg-[#242423]/[0.035] dark:bg-white/[0.05]")}
                         <span
                           className={cn(
                             "relative grid size-10 shrink-0 place-items-center transition-colors duration-200",
-                            lit ? "text-[#242423]" : "text-zinc-500",
+                            lit ? "text-[#242423] dark:text-zinc-100" : "text-zinc-500 dark:text-zinc-400",
                           )}
                         >
                           <Icon
@@ -3063,7 +3063,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                           {item.badge ? (
                             <motion.span
                               aria-hidden
-                              className="absolute right-2 top-2 size-2 rounded-full bg-[#242423] ring-2 ring-white"
+                              className="absolute right-2 top-2 size-2 rounded-full bg-[#242423] ring-2 ring-white dark:bg-zinc-100 dark:ring-zinc-900"
                               initial={false}
                               animate={{
                                 scale: collapsed ? 1 : 0,
@@ -3093,7 +3093,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                             <span
                               className={cn(
                                 "min-w-0 flex-1 truncate transition-colors duration-200",
-                                lit ? "text-[#242423]" : "text-zinc-600",
+                                lit ? "text-[#242423] dark:text-zinc-100" : "text-zinc-600 dark:text-zinc-400",
                               )}
                             >
                               {item.label}
@@ -3105,7 +3105,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                             )}
                             {item.badge ? (
                               <motion.span
-                                className="grid h-5 min-w-5 place-items-center rounded-full bg-[#242423] px-1.5 text-xs font-medium tabular-nums text-white"
+                                className="grid h-5 min-w-5 place-items-center rounded-full bg-[#242423] px-1.5 text-xs font-medium tabular-nums text-white dark:bg-zinc-100 dark:text-zinc-900"
                                 animate={{
                                   scale:
                                     hover === item.id && !still
@@ -3119,7 +3119,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                             ) : null}
                             {kids.length > 0 && (
                               <motion.span
-                                className="grid size-5 place-items-center text-zinc-400"
+                                className="grid size-5 place-items-center text-zinc-400 dark:text-zinc-500"
                                 animate={{ rotate: groupOpen ? 0 : -90 }}
                                 transition={
                                   still
@@ -3153,7 +3153,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                             {/* The thread draws down from the parent's icon. */}
                             <motion.span
                               aria-hidden
-                              className="absolute bottom-3 left-[19.5px] top-0 w-px origin-top bg-[#242423]/10"
+                              className="absolute bottom-3 left-[19.5px] top-0 w-px origin-top bg-[#242423]/10 dark:bg-white/13"
                               initial={{ scaleY: 0 }}
                               animate={{ scaleY: 1 }}
                               transition={{
@@ -3182,18 +3182,18 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                                     onPointerEnter={() => setHover(key)}
                                     onFocus={() => setHover(key)}
                                     onClick={() => go(kid.id)}
-                                    className="relative flex h-9 w-full cursor-pointer items-center rounded-xl pl-10 pr-2 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25"
+                                    className="relative flex h-9 w-full cursor-pointer items-center rounded-xl pl-10 pr-2 text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/25 dark:focus-visible:ring-white/33"
                                   >
                                     {on &&
-                                      pill("active", "bg-[#242423]/[0.06]")}
+                                      pill("active", "bg-[#242423]/[0.06] dark:bg-white/[0.08]")}
                                     {hover === key &&
                                       !on &&
-                                      pill("hover", "bg-[#242423]/[0.035]")}
+                                      pill("hover", "bg-[#242423]/[0.035] dark:bg-white/[0.05]")}
                                     {on && (
                                       <motion.span
                                         layoutId={`${id}-tick`}
                                         aria-hidden
-                                        className="absolute left-[18.5px] top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-[#242423]"
+                                        className="absolute left-[18.5px] top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-[#242423] dark:bg-zinc-100"
                                         transition={
                                           still ? { duration: 0 } : PILL
                                         }
@@ -3203,14 +3203,14 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                                       className={cn(
                                         "relative min-w-0 flex-1 truncate transition-colors duration-200",
                                         on || hover === key
-                                          ? "text-[#242423]"
-                                          : "text-zinc-500",
+                                          ? "text-[#242423] dark:text-zinc-100"
+                                          : "text-zinc-500 dark:text-zinc-400",
                                       )}
                                     >
                                       {kid.label}
                                     </span>
                                     {kid.badge ? (
-                                      <span className="relative text-xs font-medium tabular-nums text-zinc-400">
+                                      <span className="relative text-xs font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
                                         {kid.badge}
                                       </span>
                                     ) : null}
@@ -3230,7 +3230,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
 
           {/* Account. */}
           <motion.div variants={ROW}>
-            <div aria-hidden className="mb-3 h-px bg-[#242423]/[0.07]" />
+            <div aria-hidden className="mb-3 h-px bg-[#242423]/[0.07] dark:bg-white/[0.09]" />
             <div className="flex h-10 items-center px-3">
               <span
                 className="relative grid size-10 shrink-0 place-items-center"
@@ -3247,11 +3247,11 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                     className="size-8 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06] text-xs font-semibold">
+                  <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06] text-xs font-semibold dark:bg-white/[0.08]">
                     {initialsOf(user.name)}
                   </span>
                 )}
-                <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-[#269a5a] ring-2 ring-white" />
+                <span className="absolute bottom-1 right-1 size-2.5 rounded-full bg-[#269a5a] ring-2 ring-white dark:ring-zinc-900" />
               </span>
               <div className="min-w-0 flex-1 overflow-hidden">
                 <motion.div
@@ -3264,7 +3264,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                       {user.name}
                     </span>
                     {user.email && (
-                      <span className="block truncate text-xs text-zinc-500">
+                      <span className="block truncate text-xs text-zinc-500 dark:text-zinc-400">
                         {user.email}
                       </span>
                     )}
@@ -3275,7 +3275,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
                     tabIndex={collapsed ? -1 : 0}
                     onClick={onSettings}
                     whileTap={still ? undefined : { scale: 0.9 }}
-                    className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/30"
+                    className="grid size-8 cursor-pointer place-items-center rounded-full text-zinc-500 outline-none transition-colors hover:bg-[#242423]/[0.06] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#242423]/30 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
                   >
                     <SettingsIcon className="size-[18px]" />
                   </motion.button>
@@ -3311,7 +3311,7 @@ export const SidebarNav = React.forwardRef<HTMLElement, SidebarNavProps>(
             >
               <div
                 role="tooltip"
-                className="flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-xl bg-[#242423] px-3 py-1.5 text-sm font-medium text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)]"
+                className="flex -translate-y-1/2 items-center gap-2 whitespace-nowrap rounded-xl bg-[#242423] px-3 py-1.5 text-sm font-medium text-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35)] dark:bg-zinc-100 dark:text-zinc-900"
               >
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span

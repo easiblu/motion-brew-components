@@ -7,7 +7,7 @@
 <h1 align="center">Motion Brew</h1>
 
 <p align="center">
-  Free animated React components for Tailwind CSS. 101 hand-tuned micro-interactions, each one file.
+  Free animated React components for Tailwind CSS. 103 hand-tuned micro-interactions, each one file.
 </p>
 
 <p align="center">
@@ -31,14 +31,23 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/motion-brew"><img src="https://img.shields.io/npm/v/motion-brew?color=242423&label=npm" alt="npm version" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-MIT-242423" alt="MIT licence" /></a>
-  <img src="https://img.shields.io/badge/components-101-242423" alt="101 components" />
+  <img src="https://img.shields.io/badge/components-103-242423" alt="103 components" />
+  <img src="https://img.shields.io/badge/light%20%26%20dark-ready-242423" alt="Light and dark mode" />
+</p>
+
+<p align="center">
+  <img src="https://motion-brew.com/readme/dark-mode.png" alt="The same Motion Brew components in light mode on the left and dark mode on the right" width="720" />
+</p>
+
+<p align="center">
+  Every component comes in light and dark and follows your app's dark mode on its own, through Tailwind's <code>dark:</code> variant.
 </p>
 
 ---
 
 # Motion Brew
 
-101 free animated React components for Tailwind CSS v4, built with Motion and GSAP. Each one is a single `.tsx` file you own and can change.
+103 free animated React components for Tailwind CSS v4, built with Motion and GSAP. Each one is a single `.tsx` file you own and can change.
 
 Play with every component live at **[motion-brew.com](https://motion-brew.com)**.
 
@@ -140,6 +149,7 @@ React 18 or 19 and Tailwind CSS v4. Some components also use GSAP or Three.js; t
 | --- | --- | --- |
 | [Account menu](https://motion-brew.com/components/account-menu) | A profile pill that morphs into a full account card. | Motion |
 | [Action menu](https://motion-brew.com/components/action-menu) | A dropdown of actions and links with a crafted feel. | Motion + GSAP |
+| [Assistant dock](https://motion-brew.com/components/assistant-dock) | A slim white dock that floats at the edge of an app: the assistant, a new chat, recent chats and your avatar wrapped in a ring that shows the credits left. | Motion |
 | [Blur accordion](https://motion-brew.com/components/blur-accordion) | An accordion whose panels open on a spring and smear with a vertical motion blur while they move. | Motion |
 | [Context menu](https://motion-brew.com/components/context-menu) | Wraps any content and opens a white menu at the pointer when it is right clicked, springing out of that corner while its rows rise in. | Motion |
 | [Liquid tabs](https://motion-brew.com/components/liquid-tabs) | Icon tabs over a white panel, where the chosen tab is a white bump that grows out of the panel's top edge, joined to it by soft inward curves so the tab and the panel read as one piece. | Motion |
@@ -217,6 +227,7 @@ React 18 or 19 and Tailwind CSS v4. Some components also use GSAP or Three.js; t
 | [Pixel scroll](https://motion-brew.com/components/pixel-scroll) | A scroll-driven pixel transition. | Motion |
 | [Prism flow](https://motion-brew.com/components/prism-flow) | A dark background crossed by a soft band of light that bends and drifts like a ribbon caught in slow air. | Motion |
 | [Spatial gallery](https://motion-brew.com/components/spatial-gallery) | A WebGL media tunnel that turns a list of images and videos into an endless space you travel through. | Motion + GSAP |
+| [Tide reveal](https://motion-brew.com/components/tide-reveal) | A section that floods with colour as you scroll through it. | Motion |
 
 ### Animated React toasts and banners
 

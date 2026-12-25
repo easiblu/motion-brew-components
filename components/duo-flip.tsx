@@ -668,7 +668,7 @@ export const DuoFlip = React.forwardRef<HTMLDivElement, DuoFlipProps>(
           style={{ marginTop: `calc(${(params.current.flare * 50) / aspect}% + 12px)` }}
         >
           <div className="flex min-w-0 items-baseline gap-2.5">
-            <span className="shrink-0 text-xs font-medium tabular-nums text-zinc-400">
+            <span className="shrink-0 text-xs font-medium tabular-nums text-zinc-400 dark:text-zinc-500">
               {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </span>
             <span className="relative min-w-0 overflow-hidden">
@@ -699,7 +699,7 @@ export const DuoFlip = React.forwardRef<HTMLDivElement, DuoFlipProps>(
                 whileHover={still ? undefined : { scale: 1.06 }}
                 whileTap={still ? undefined : { scale: 0.9 }}
                 transition={{ type: "spring", stiffness: 500, damping: 28 }}
-                className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#242423]/[0.06] text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-100"
+                className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#242423]/[0.06] text-[#242423] outline-none transition-colors hover:bg-[#242423]/[0.1] focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/[0.08] dark:text-zinc-100 dark:hover:bg-white/[0.13]"
               >
                 <Icon className="size-4" strokeWidth={2.25} />
               </motion.button>

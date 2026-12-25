@@ -967,7 +967,7 @@ export const SpatialGallery = React.forwardRef<
           );
       }}
       className={cn(
-        "relative isolate h-[560px] w-full touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+        "relative isolate h-[560px] w-full touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
         className,
       )}
     >
@@ -990,14 +990,14 @@ export const SpatialGallery = React.forwardRef<
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
                 transition={{ duration: 0.3, ease: GLIDE }}
-                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/85 px-4 text-[14px] font-medium text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-14px_rgba(0,0,0,0.3)] ring-1 ring-black/5 backdrop-blur-md"
+                className="inline-flex h-9 items-center gap-2 rounded-full bg-white/85 px-4 text-[14px] font-medium text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_10px_24px_-14px_rgba(0,0,0,0.3)] ring-1 ring-black/5 backdrop-blur-md dark:bg-zinc-900/85 dark:text-zinc-100 dark:ring-white/7"
               >
                 {item.type === "video" && (
                   <span className="size-1.5 animate-pulse rounded-full bg-[#d64545]" />
                 )}
                 {item.alt}
                 {item.href && (
-                  <span aria-hidden className="text-[#242423]/45">
+                  <span aria-hidden className="text-[#242423]/45 dark:text-zinc-100/45">
                     ↗
                   </span>
                 )}
@@ -1009,7 +1009,7 @@ export const SpatialGallery = React.forwardRef<
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
                 transition={{ duration: 0.3, ease: GLIDE }}
-                className="inline-flex h-9 items-center rounded-full bg-white/85 px-4 text-[14px] font-medium text-[#242423]/70 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 backdrop-blur-md"
+                className="inline-flex h-9 items-center rounded-full bg-white/85 px-4 text-[14px] font-medium text-[#242423]/70 shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/5 backdrop-blur-md dark:bg-zinc-900/85 dark:text-zinc-100/70 dark:ring-white/7"
               >
                 Scroll or drag to travel
               </motion.span>

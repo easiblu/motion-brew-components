@@ -445,7 +445,8 @@ function Odometer({
       cells.push(<span key={`g${k}`}>{group}</span>);
   }
   return (
-    <span aria-label={label} className="inline-flex leading-none tabular-nums">
+    <span className="inline-flex leading-none tabular-nums">
+      <span className="sr-only">{label}</span>
       {/* An invisible digit gives the row a text baseline, so it lines up with words beside it. */}
       <span aria-hidden className="invisible w-0">
         0
@@ -459,6 +460,31 @@ function Odometer({
 const R = 76; // ring radius in the 200 viewBox
 const SIZE = 200;
 
+/**
+ * Whether the page is in dark mode, read the way Tailwind decides it: the card carries
+ * `dark:[--dark:1]`, so whatever turns `dark:` on in a project (a class, a data attribute or
+ * the device setting) turns this on too. Re-read when the theme can change.
+ */
+function usePageDark(ref: React.RefObject<HTMLElement | null>) {
+  const [dark, setDark] = React.useState(false);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setDark(getComputedStyle(el).getPropertyValue("--dark").trim() === "1");
+    read();
+    const watch = new MutationObserver(read);
+    for (const node of [document.documentElement, document.body])
+      watch.observe(node, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
+    const device = window.matchMedia("(prefers-color-scheme: dark)");
+    device.addEventListener("change", read);
+    return () => {
+      watch.disconnect();
+      device.removeEventListener("change", read);
+    };
+  }, [ref]);
+  return dark;
+}
+
 export const UsageRing = React.forwardRef<HTMLDivElement, UsageRingProps>(
   function UsageRing(
     {
@@ -471,6 +497,7 @@ export const UsageRing = React.forwardRef<HTMLDivElement, UsageRingProps>(
     ref,
   ) {
     const root = React.useRef<HTMLDivElement>(null);
+    const dark = usePageDark(root);
     React.useImperativeHandle(ref, () => root.current!);
     const still = !!useReducedMotion();
     const inView = useInView(root, { once: true, amount: 0.4 });
@@ -531,7 +558,7 @@ export const UsageRing = React.forwardRef<HTMLDivElement, UsageRingProps>(
         animate={shown ? { opacity: 1, y: 0 } : undefined}
         transition={{ duration: 0.6, ease: GLIDE }}
         className={cn(
-          "w-[340px] max-w-full rounded-3xl bg-white p-6 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
+          "w-[340px] max-w-full rounded-3xl bg-white p-6 text-[#242423] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--dark:0] dark:bg-zinc-900 dark:text-zinc-100 dark:[--dark:1]",
           className,
         )}
       >
@@ -571,7 +598,9 @@ export const UsageRing = React.forwardRef<HTMLDivElement, UsageRingProps>(
                     d: arc,
                     stroke: on
                       ? wheel((i + 1) / segments, hues)
-                      : "rgba(36,36,35,0.08)",
+                      : dark
+                        ? "rgba(255,255,255,0.1)"
+                        : "rgba(36,36,35,0.08)",
                     strokeWidth: on ? STROKE : STROKE - 2,
                   }}
                   transition={{
@@ -603,7 +632,7 @@ export const UsageRing = React.forwardRef<HTMLDivElement, UsageRingProps>(
               }
             >
               <Odometer value={pct} label={`${Math.round(share * 100)}`} />
-              <span className="ml-0.5 text-xl text-zinc-400">%</span>
+              <span className="ml-0.5 text-xl text-zinc-400 dark:text-zinc-500">%</span>
             </p>
           </div>
         </div>

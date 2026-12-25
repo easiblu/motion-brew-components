@@ -185,7 +185,7 @@ BellIcon.displayName = "BellIcon";
 export type PixelShape = "square" | "circle" | "diamond";
 
 export interface PixelFeatureCardProps {
-  /** Pixel colour, also the accent on the default screen. Default `"#252528"`. */
+  /** Pixel colour, also the accent on the default screen. Default near-black, or light grey in dark mode. */
   color?: string;
   /** Grid cell in px; the largest dot fills most of a cell. Default `6`. */
   cellSize?: number;
@@ -268,7 +268,8 @@ function PixelField({
   ripples,
   reveal,
 }: {
-  color: string;
+  /** Unset, the canvas takes the card's ink (--pf-ink), which follows dark mode. */
+  color?: string;
   cell: number;
   shape: PixelShape;
   speed: number;
@@ -349,7 +350,7 @@ function PixelField({
 
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = color;
+      ctx.fillStyle = color ?? getComputedStyle(el).color;
       // The entrance: pixels spread out from the centre behind a bright edge.
       const start = reveal.current;
       const pr = still
@@ -488,10 +489,14 @@ function PixelField({
       time = 3;
       draw();
     } else raf = requestAnimationFrame(frame);
+    // A theme change redraws at once, even when the field is holding still.
+    const themes = new MutationObserver(() => draw());
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] });
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      themes.disconnect();
     };
   }, [
     color,
@@ -511,7 +516,7 @@ function PixelField({
     <canvas
       ref={canvas}
       aria-hidden
-      className="pointer-events-none absolute inset-0 size-full"
+      className="pointer-events-none absolute inset-0 size-full text-[var(--pf-ink)]"
     />
   );
 }
@@ -551,7 +556,7 @@ function AppScreen({
   ];
 
   return (
-    <div className="flex h-full flex-col px-4 pt-12 text-[#242423]">
+    <div className="flex h-full flex-col px-4 pt-12 text-[#242423] dark:text-zinc-100">
       <motion.div className="flex items-center justify-between" {...rise(0)}>
         <div className="flex items-center gap-2.5">
           <img
@@ -561,28 +566,28 @@ function AppScreen({
             className="size-8 rounded-full object-cover"
           />
           <div className="leading-tight">
-            <p className="text-xs text-zinc-500">Good morning</p>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">Good morning</p>
             <p className="text-sm font-semibold tracking-tight">Alex Morgan</p>
           </div>
         </div>
-        <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06]">
+        <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06] dark:bg-white/[0.08]">
           <BellIcon aria-hidden className="size-4" />
         </span>
       </motion.div>
 
       <motion.div
-        className="mt-4 rounded-2xl bg-[#242423]/[0.05] p-3.5"
+        className="mt-4 rounded-2xl bg-[#242423]/[0.05] p-3.5 dark:bg-white/[0.07]"
         {...rise(1)}
       >
         <div className="flex items-start justify-between">
-          <p className="text-xs text-zinc-500">Health score</p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">Health score</p>
           <span className="rounded-full bg-[#269a5a]/10 px-2 py-0.5 text-xs font-medium text-[#269a5a]">
             +4
           </span>
         </div>
         <p className="mt-1 text-[32px] font-medium leading-none tracking-tight">
           <motion.span className="tabular-nums">{text}</motion.span>
-          <span className="text-base text-zinc-400">/100</span>
+          <span className="text-base text-zinc-400 dark:text-zinc-500">/100</span>
         </p>
         <div className="mt-3 flex h-12 items-end gap-1.5">
           {bars.map((v, i) => (
@@ -592,7 +597,7 @@ function AppScreen({
               style={{
                 height: `${v * 100}%`,
                 backgroundColor:
-                  i === bars.length - 1 ? accent : "rgba(36,36,35,0.12)",
+                  i === bars.length - 1 ? accent : "color-mix(in srgb, var(--pf-ink) 14%, transparent)",
               }}
               initial={still ? false : { scaleY: 0 }}
               animate={shown ? { scaleY: 1 } : undefined}
@@ -611,12 +616,12 @@ function AppScreen({
         {rows.map((r, i) => (
           <motion.div
             key={r.label}
-            className="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.04]"
+            className="flex items-center gap-3 rounded-2xl bg-white p-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.04] dark:bg-zinc-900 dark:ring-white/[0.05]"
             initial={still ? false : { opacity: 0, x: 16 }}
             animate={shown ? { opacity: 1, x: 0 } : undefined}
             transition={{ duration: 0.5, delay: 0.8 + i * 0.08, ease: GLIDE }}
           >
-            <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06]">
+            <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.06] dark:bg-white/[0.08]">
               <r.icon aria-hidden className="size-4" />
             </span>
             <span className="flex-1 text-sm">{r.label}</span>
@@ -633,7 +638,7 @@ export const PixelFeatureCard = React.forwardRef<
   PixelFeatureCardProps
 >(function PixelFeatureCard(
   {
-    color = "#252528",
+    color,
     cellSize = 6,
     shape = "square",
     speed = 1,
@@ -699,7 +704,7 @@ export const PixelFeatureCard = React.forwardRef<
       onPointerLeave={onLeave}
       onPointerDown={onDown}
       className={cn(
-        "relative h-[440px] w-[560px] max-w-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900",
+        "relative h-[440px] w-[560px] max-w-full overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] [--pf-ink:#252528] dark:bg-zinc-900 dark:[--pf-ink:#d4d4d8]",
         className,
       )}
       style={{ perspective: 1200 }}
@@ -735,18 +740,18 @@ export const PixelFeatureCard = React.forwardRef<
         {/* Side buttons */}
         <span
           aria-hidden
-          className="absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-full bg-[#242423]"
+          className="absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-full bg-[#242423] dark:bg-[#2c2c30]"
         />
         <span
           aria-hidden
-          className="absolute -left-[3px] top-40 h-14 w-[3px] rounded-l-full bg-[#242423]"
+          className="absolute -left-[3px] top-40 h-14 w-[3px] rounded-l-full bg-[#242423] dark:bg-[#2c2c30]"
         />
         <span
           aria-hidden
-          className="absolute -right-[3px] top-36 h-20 w-[3px] rounded-r-full bg-[#242423]"
+          className="absolute -right-[3px] top-36 h-20 w-[3px] rounded-r-full bg-[#242423] dark:bg-[#2c2c30]"
         />
-        <div className="relative size-full rounded-[46px] bg-[#242423] p-[9px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]">
-          <div className="relative size-full overflow-hidden rounded-[38px] bg-white">
+        <div className="relative size-full rounded-[46px] bg-[#242423] p-[9px] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)] dark:bg-[#2c2c30] dark:ring-1 dark:ring-white/10">
+          <div className="relative size-full overflow-hidden rounded-[38px] bg-white dark:bg-zinc-900">
             {/* Dynamic island */}
             <span
               aria-hidden
@@ -755,7 +760,7 @@ export const PixelFeatureCard = React.forwardRef<
               <span className="size-2.5 rounded-full bg-[#3a3a48] ring-2 ring-[#1b1b22]" />
             </span>
             {children ?? (
-              <AppScreen shown={shown} still={still} accent={color} />
+              <AppScreen shown={shown} still={still} accent={color ?? "var(--pf-ink)"} />
             )}
           </div>
         </div>

@@ -279,11 +279,11 @@ export const RangeChart = React.forwardRef<HTMLDivElement, RangeChartProps>(
           <span className="text-[48px] leading-none @max-[16rem]:text-[40px]">
             <Rolling value={showLo} still={still} />
           </span>
-          <span className="pb-1 text-xl font-medium text-zinc-400">to</span>
+          <span className="pb-1 text-xl font-medium text-zinc-400 dark:text-zinc-500">to</span>
           <span className="text-[48px] leading-none @max-[16rem]:text-[40px]">
             <Rolling value={showHi} still={still} />
           </span>
-          <span className="pb-1 text-xl font-medium text-zinc-400">{unit}</span>
+          <span className="pb-1 text-xl font-medium text-zinc-400 dark:text-zinc-500">{unit}</span>
         </p>
         <div className="relative mt-2 h-5 overflow-hidden text-sm text-zinc-500 dark:text-zinc-400">
           <AnimatePresence mode="popLayout" initial={false}>
@@ -396,7 +396,7 @@ export const RangeChart = React.forwardRef<HTMLDivElement, RangeChartProps>(
                               <>
                                 <motion.span
                                   key="top"
-                                  className="absolute left-1/2 top-1 size-1.5 -translate-x-1/2 rounded-full bg-white"
+                                  className="absolute left-1/2 top-1 size-1.5 -translate-x-1/2 rounded-full bg-white dark:bg-zinc-900"
                                   initial={{ scale: 0 }}
                                   animate={{ scale: 1 }}
                                   exit={{ scale: 0 }}
@@ -408,7 +408,7 @@ export const RangeChart = React.forwardRef<HTMLDivElement, RangeChartProps>(
                                 />
                                 <motion.span
                                   key="bottom"
-                                  className="absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-white"
+                                  className="absolute bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-white dark:bg-zinc-900"
                                   initial={{ scale: 0 }}
                                   animate={{ scale: 1 }}
                                   exit={{ scale: 0 }}
@@ -431,7 +431,7 @@ export const RangeChart = React.forwardRef<HTMLDivElement, RangeChartProps>(
                       "mt-2 h-4 text-xs leading-4 tabular-nums transition-colors",
                       on
                         ? "font-medium text-[#242423] dark:text-zinc-100"
-                        : "text-zinc-400",
+                        : "text-zinc-400 dark:text-zinc-500",
                     )}
                   >
                     {on && n > 7 ? d.date.getDate() : label(d.date, i)}
@@ -477,7 +477,7 @@ export const RangeChart = React.forwardRef<HTMLDivElement, RangeChartProps>(
               </p>
               <p className="mt-1 flex items-center text-base font-semibold">
                 <Rolling value={t.value} still={still} />
-                <span className="ml-1 text-xs font-normal text-zinc-400">
+                <span className="ml-1 text-xs font-normal text-zinc-400 dark:text-zinc-500">
                   {unit}
                 </span>
               </p>

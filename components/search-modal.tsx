@@ -1688,7 +1688,7 @@ function Marked({
 /** A small keycap. */
 function Key({ children }: { children: React.ReactNode }) {
   return (
-    <span className="grid h-6 min-w-6 place-items-center rounded-md bg-white px-1.5 text-[12px] font-medium text-[#242423]/60 shadow-[0_1px_2px_rgba(36,36,35,0.12)]">
+    <span className="grid h-6 min-w-6 place-items-center rounded-md bg-white px-1.5 text-[12px] font-medium text-[#242423]/60 shadow-[0_1px_2px_rgba(36,36,35,0.12)] dark:bg-zinc-900 dark:text-zinc-100/60">
       {children}
     </span>
   );
@@ -1948,10 +1948,10 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, transition: { duration: 0.1 } }}
             transition={{ duration: 0.25, ease: GLIDE }}
-            className="relative flex shrink-0 items-center gap-1 text-[12px] font-medium text-[#242423]/55"
+            className="relative flex shrink-0 items-center gap-1 text-[12px] font-medium text-[#242423]/55 dark:text-zinc-100/55"
           >
             Open
-            <span className="grid h-5 min-w-5 place-items-center rounded-[6px] bg-white px-1 text-[12px] shadow-[0_1px_2px_rgba(36,36,35,0.12)]">
+            <span className="grid h-5 min-w-5 place-items-center rounded-[6px] bg-white px-1 text-[12px] shadow-[0_1px_2px_rgba(36,36,35,0.12)] dark:bg-zinc-900">
               ↵
             </span>
           </motion.span>
@@ -1976,7 +1976,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
           e.stopPropagation();
         }}
         className={cn(
-          "relative w-[560px] max-w-full text-[#242423]",
+          "relative w-[560px] max-w-full text-[#242423] dark:text-zinc-100",
           !modal && className,
         )}
       >
@@ -1995,10 +1995,10 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                 }
               : undefined
           }
-          className="relative flex h-14 items-center gap-3 rounded-[22px] bg-white pl-4 pr-2.5"
+          className="relative flex h-14 items-center gap-3 rounded-[22px] bg-white pl-4 pr-2.5 dark:bg-zinc-900"
         >
           <SearchIcon
-            className="size-5 shrink-0 text-[#242423]/45"
+            className="size-5 shrink-0 text-[#242423]/45 dark:text-zinc-100/45"
             active={typing}
           />
           <div className="relative h-full min-w-0 flex-1">
@@ -2029,13 +2029,13 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
               onPointerDown={() => setExpanded(true)}
               onBlur={() => setFocused(false)}
               onKeyDown={onKeyDown}
-              className="h-full w-full bg-transparent text-[16px] outline-none placeholder:text-[#242423]/35"
+              className="h-full w-full bg-transparent text-[16px] outline-none placeholder:text-[#242423]/35 dark:placeholder:text-zinc-100/35"
             />
             {/* The rolling example, shown while the field is empty. */}
             {!query && example && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-nowrap text-[16px] text-[#242423]/35"
+                className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-nowrap text-[16px] text-[#242423]/35 dark:text-zinc-100/35"
               >
                 Search for&nbsp;
                 <span className="relative inline-grid overflow-hidden">
@@ -2054,14 +2054,14 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                           : { y: "-80%", opacity: 0, filter: "blur(3px)" }
                       }
                       transition={{ duration: 0.4, ease: GLIDE }}
-                      className="text-[#242423]/55"
+                      className="text-[#242423]/55 dark:text-zinc-100/55"
                     >
                       &ldquo;{example}&rdquo;
                     </motion.span>
                   </AnimatePresence>
                 </span>
                 {focused && (
-                  <span className="ml-2 rounded-md bg-[#242423]/[0.05] px-1.5 text-[12px] leading-5 text-[#242423]/45">
+                  <span className="ml-2 rounded-md bg-[#242423]/[0.05] px-1.5 text-[12px] leading-5 text-[#242423]/45 dark:bg-white/[0.07] dark:text-zinc-100/45">
                     Tab
                   </span>
                 )}
@@ -2091,7 +2091,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                 }
                 whileTap={still ? undefined : { scale: 0.88 }}
                 transition={POP}
-                className="group grid size-9 cursor-pointer place-items-center rounded-full text-[#242423]/55 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                className="group grid size-9 cursor-pointer place-items-center rounded-full text-[#242423]/55 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:text-zinc-100/55 dark:hover:bg-white/[0.07] dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
               >
                 <XIcon className="size-4" />
               </motion.button>
@@ -2137,7 +2137,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
               transition={{ type: "spring", stiffness: 380, damping: 32 }}
               style={{ transformOrigin: "50% 0%" }}
               className={cn(
-                "mt-2 overflow-hidden rounded-[24px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_44px_-18px_rgba(0,0,0,0.25)]",
+                "mt-2 overflow-hidden rounded-[24px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_18px_44px_-18px_rgba(0,0,0,0.25)] dark:bg-zinc-900",
                 modal ? "relative" : "absolute inset-x-0 top-full z-30",
               )}
             >
@@ -2146,7 +2146,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                 <div
                   role="tablist"
                   aria-label="Search in"
-                  className="flex gap-0.5 overflow-x-auto rounded-full bg-[#242423]/[0.04] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  className="flex gap-0.5 overflow-x-auto rounded-full bg-[#242423]/[0.04] p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:bg-white/[0.05]"
                 >
                   {scopes.map((s) => {
                     const on = s === scope;
@@ -2159,17 +2159,17 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => setScope(s)}
                         className={cn(
-                          "relative flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+                          "relative flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
                           on
-                            ? "font-medium text-[#242423]"
-                            : "text-[#242423]/50 hover:text-[#242423]/80",
+                            ? "font-medium text-[#242423] dark:text-zinc-100"
+                            : "text-[#242423]/50 hover:text-[#242423]/80 dark:text-zinc-100/50 dark:hover:text-zinc-100/80",
                         )}
                       >
                         {on && (
                           <motion.span
                             layoutId={`${uid}-scope`}
                             transition={still ? { duration: 0 } : POP}
-                            className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                            className="absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08)] dark:bg-zinc-900"
                           />
                         )}
                         <span className="relative">{s}</span>
@@ -2192,9 +2192,9 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                 "relative grid h-5 min-w-5 place-items-center rounded-full px-1 text-[12px]",
                                 counts[s]
                                   ? on
-                                    ? "bg-[#242423] text-white"
-                                    : "bg-[#242423]/[0.08] text-[#242423]/60"
-                                  : "bg-transparent text-[#242423]/30",
+                                    ? "bg-[#242423] text-white dark:bg-zinc-100 dark:text-zinc-900"
+                                    : "bg-[#242423]/[0.08] text-[#242423]/60 dark:bg-white/[0.10] dark:text-zinc-100/60"
+                                  : "bg-transparent text-[#242423]/30 dark:text-zinc-100/30",
                               )}
                             >
                               <Count value={counts[s] ?? 0} still={still} />
@@ -2228,7 +2228,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         {/* Jump back in: a grid of soft cards. */}
                         {recentItems.length > 0 && (
                           <>
-                            <p className="px-1 pb-2 pt-2 text-[12px] font-medium text-[#242423]/45">
+                            <p className="px-1 pb-2 pt-2 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45">
                               Jump back in
                             </p>
                             <div className="grid grid-cols-2 gap-2">
@@ -2252,7 +2252,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                       aria-hidden
                                       animate={{ opacity: on ? 1 : 0 }}
                                       transition={{ duration: 0.2 }}
-                                      className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05]"
+                                      className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05] dark:bg-white/[0.07]"
                                     />
                                     <div className="relative flex items-start justify-between gap-2">
                                       <motion.span
@@ -2261,7 +2261,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                           scale: on && !still ? 1.06 : 1,
                                         }}
                                         transition={POP}
-                                        className="grid size-8 place-items-center rounded-[10px] bg-white/80 text-[14px] font-semibold text-[#242423]/70"
+                                        className="grid size-8 place-items-center rounded-[10px] bg-white/80 text-[14px] font-semibold text-[#242423]/70 dark:bg-zinc-900/80 dark:text-zinc-100/70"
                                       >
                                         {item.title[0]!.toUpperCase()}
                                       </motion.span>
@@ -2269,7 +2269,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                         entry.key,
                                         <span
                                           key="group"
-                                          className="text-[12px] text-[#242423]/45"
+                                          className="text-[12px] text-[#242423]/45 dark:text-zinc-100/45"
                                         >
                                           {item.group}
                                         </span>,
@@ -2279,7 +2279,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                       {item.title}
                                     </p>
                                     {item.meta && (
-                                      <p className="relative text-[12px] text-[#242423]/55">
+                                      <p className="relative text-[12px] text-[#242423]/55 dark:text-zinc-100/55">
                                         {item.meta}
                                       </p>
                                     )}
@@ -2292,7 +2292,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         {/* Shortcuts: small pills, their keys slide out on hover. */}
                         {actions.length > 0 && (
                           <>
-                            <p className="px-1 pb-2 pt-4 text-[12px] font-medium text-[#242423]/45">
+                            <p className="px-1 pb-2 pt-4 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45">
                               Shortcuts
                             </p>
                             <div className="flex flex-wrap gap-1.5">
@@ -2312,12 +2312,12 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                     className={cn(
                                       "group relative flex h-9 cursor-pointer items-center gap-2 rounded-full pl-2.5 pr-3 text-[14px] transition-colors",
                                       on
-                                        ? "bg-[#242423]/[0.08]"
-                                        : "bg-[#242423]/[0.04]",
+                                        ? "bg-[#242423]/[0.08] dark:bg-white/[0.10]"
+                                        : "bg-[#242423]/[0.04] dark:bg-white/[0.05]",
                                     )}
                                   >
                                     <Icon
-                                      className="size-4 text-[#242423]/70"
+                                      className="size-4 text-[#242423]/70 dark:text-zinc-100/70"
                                       active={on}
                                     />
                                     {action.label}
@@ -2342,7 +2342,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                             duration: 0.25,
                                             ease: GLIDE,
                                           }}
-                                          className="overflow-hidden whitespace-nowrap text-[12px] text-[#242423]/45"
+                                          className="overflow-hidden whitespace-nowrap text-[12px] text-[#242423]/45 dark:text-zinc-100/45"
                                         >
                                           ⌘{action.key}
                                         </motion.span>
@@ -2361,7 +2361,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         exit={{ opacity: 0, transition: { duration: 0.12 } }}
                       >
                         {/* Top result: the best match, featured. */}
-                        <p className="px-1 pb-2 pt-2 text-[12px] font-medium text-[#242423]/45">
+                        <p className="px-1 pb-2 pt-2 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45">
                           Top result
                         </p>
                         {(() => {
@@ -2385,7 +2385,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                 aria-hidden
                                 animate={{ opacity: on ? 1 : 0 }}
                                 transition={{ duration: 0.2 }}
-                                className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05]"
+                                className="absolute inset-0 rounded-2xl bg-[#242423]/[0.05] dark:bg-white/[0.07]"
                               />
                               <motion.span
                                 animate={{
@@ -2393,7 +2393,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                   scale: on && !still ? 1.06 : 1,
                                 }}
                                 transition={POP}
-                                className="relative grid size-11 shrink-0 place-items-center rounded-[14px] bg-white/80 text-[16px] font-semibold text-[#242423]/70"
+                                className="relative grid size-11 shrink-0 place-items-center rounded-[14px] bg-white/80 text-[16px] font-semibold text-[#242423]/70 dark:bg-zinc-900/80 dark:text-zinc-100/70"
                               >
                                 {top.title[0]!.toUpperCase()}
                               </motion.span>
@@ -2405,7 +2405,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                     still={still}
                                   />
                                 </span>
-                                <span className="block truncate text-[12px] text-[#242423]/55">
+                                <span className="block truncate text-[12px] text-[#242423]/55 dark:text-zinc-100/55">
                                   {top.group}
                                   {top.meta ? `, ${top.meta}` : ""}
                                 </span>
@@ -2414,7 +2414,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                 entry.key,
                                 <span
                                   key="arrow"
-                                  className="relative grid size-8 place-items-center rounded-full bg-white/80 text-[#242423]/60"
+                                  className="relative grid size-8 place-items-center rounded-full bg-white/80 text-[#242423]/60 dark:bg-zinc-900/80 dark:text-zinc-100/60"
                                 >
                                   <ArrowRightIcon className="size-4" />
                                 </span>,
@@ -2425,7 +2425,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         {/* The rest: a quiet list, each tagged with its group. */}
                         {rest.length > 0 && (
                           <>
-                            <p className="px-1 pb-1 pt-4 text-[12px] font-medium text-[#242423]/45">
+                            <p className="px-1 pb-1 pt-4 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45">
                               More results
                             </p>
                             {rest.map((item, j) => {
@@ -2443,7 +2443,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                     <motion.span
                                       layoutId={`${uid}-row`}
                                       transition={still ? { duration: 0 } : POP}
-                                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04]"
+                                      className="absolute inset-0 rounded-xl bg-[#242423]/[0.04] dark:bg-white/[0.05]"
                                     />
                                   )}
                                   <span
@@ -2465,14 +2465,14 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                                     entry.key,
                                     <span
                                       key="tag"
-                                      className="relative flex shrink-0 items-center gap-2 text-[12px] text-[#242423]/45"
+                                      className="relative flex shrink-0 items-center gap-2 text-[12px] text-[#242423]/45 dark:text-zinc-100/45"
                                     >
                                       {item.meta && (
                                         <span className="tabular-nums">
                                           {item.meta}
                                         </span>
                                       )}
-                                      <span className="rounded-full bg-[#242423]/[0.05] px-2 py-0.5">
+                                      <span className="rounded-full bg-[#242423]/[0.05] px-2 py-0.5 dark:bg-white/[0.07]">
                                         {item.group}
                                       </span>
                                     </span>,
@@ -2496,19 +2496,19 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                         transition={{ duration: 0.35, ease: GLIDE }}
                         className="flex flex-col items-center px-6 pb-4 pt-8 text-center"
                       >
-                        <span className="grid size-11 place-items-center rounded-full bg-[#242423]/[0.05] text-[#242423]/60">
+                        <span className="grid size-11 place-items-center rounded-full bg-[#242423]/[0.05] text-[#242423]/60 dark:bg-white/[0.07] dark:text-zinc-100/60">
                           <SearchIcon className="size-5" active />
                         </span>
                         <p className="mt-3 text-[14px] font-medium">
                           Nothing for &ldquo;{query.trim()}&rdquo;
                           {scope !== "All" ? ` in ${scope}` : ""}
                         </p>
-                        <p className="mt-1 text-[12px] text-[#242423]/50">
+                        <p className="mt-1 text-[12px] text-[#242423]/50 dark:text-zinc-100/50">
                           {scope !== "All" && counts.All ? (
                             <button
                               type="button"
                               onClick={() => setScope("All")}
-                              className="cursor-pointer underline decoration-[#242423]/25 underline-offset-2 hover:text-[#242423]"
+                              className="cursor-pointer underline decoration-[#242423]/25 underline-offset-2 hover:text-[#242423] dark:hover:text-zinc-100"
                             >
                               Search everything instead ({counts.All})
                             </button>
@@ -2523,7 +2523,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
               </motion.div>
 
               {/* A slim line at the foot. */}
-              <div className="flex items-center justify-between border-t border-[#242423]/[0.06] px-5 py-2.5 text-[12px] text-[#242423]/45">
+              <div className="flex items-center justify-between border-t border-[#242423]/[0.06] px-5 py-2.5 text-[12px] text-[#242423]/45 dark:border-white/[0.08] dark:text-zinc-100/45">
                 <span>
                   {q ? (
                     <>
@@ -2531,7 +2531,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                       <Count
                         value={results.length}
                         still={still}
-                        className="font-medium text-[#242423]/70"
+                        className="font-medium text-[#242423]/70 dark:text-zinc-100/70"
                       />
                       {found.length > results.length
                         ? ` of ${found.length}`
@@ -2565,7 +2565,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "group flex h-11 w-72 max-w-full cursor-pointer items-center gap-2.5 rounded-full bg-white pl-4 pr-2 text-[14px] text-[#242423]/45 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+            "group flex h-11 w-72 max-w-full cursor-pointer items-center gap-2.5 rounded-full bg-white pl-4 pr-2 text-[14px] text-[#242423]/45 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:bg-zinc-900 dark:text-zinc-100/45 dark:focus-visible:ring-white/39",
             className,
           )}
         >
@@ -2590,7 +2590,7 @@ export const SearchModal = React.forwardRef<HTMLDivElement, SearchModalProps>(
                   <div
                     aria-hidden
                     onClick={() => setOpen(false)}
-                    className="absolute inset-0 bg-[#242423]/20 backdrop-blur-sm"
+                    className="absolute inset-0 bg-[#242423]/20 backdrop-blur-sm dark:bg-white/26"
                   />
                   <motion.div
                     role="dialog"

@@ -183,7 +183,7 @@ function Row({ item, open, onToggle, blur, stiffness, still, uid, headerRef }: R
               "relative grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300",
               open
                 ? "bg-[#242423] text-white dark:bg-white dark:text-zinc-900"
-                : "bg-[#242423]/6 text-zinc-700 group-hover:bg-[#242423]/11 dark:bg-white/10 dark:text-zinc-200",
+                : "bg-[#242423]/6 text-zinc-700 group-hover:bg-[#242423]/11 dark:bg-white/10 dark:text-zinc-200 dark:group-hover:bg-white/14",
             )}
           >
             <span className="absolute h-[1.75px] w-3 rounded-full bg-current" />

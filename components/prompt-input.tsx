@@ -1573,7 +1573,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
                         className="flex h-9 items-center gap-2 rounded-xl bg-zinc-100 pl-2.5 pr-1.5 text-sm dark:bg-white/8"
                       >
                         <FileTextIcon
-                          className="size-4 text-zinc-500"
+                          className="size-4 text-zinc-500 dark:text-zinc-400"
                           strokeWidth={2}
                           aria-hidden
                         />
@@ -1584,7 +1584,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
                           onClick={() =>
                             setFiles((all) => all.filter((x) => x !== f))
                           }
-                          className="grid size-6 cursor-pointer place-items-center rounded-full text-zinc-500 outline-none transition-colors hover:bg-zinc-200 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/10"
+                          className="grid size-6 cursor-pointer place-items-center rounded-full text-zinc-500 outline-none transition-colors hover:bg-zinc-200 hover:text-zinc-900 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:hover:bg-white/10 dark:text-zinc-400 dark:hover:text-zinc-100"
                         >
                           <XIcon className="size-3.5" strokeWidth={2.25} />
                         </button>
@@ -1680,7 +1680,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
               onClick={attach}
               className={cn(
                 tool,
-                "group w-9 justify-center text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/8",
+                "group w-9 justify-center text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-100",
               )}
             >
               <AttachFileIcon
@@ -1723,7 +1723,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
                   className="grid"
                 >
                   <ChevronDownIcon
-                    className="size-4 text-zinc-500"
+                    className="size-4 text-zinc-500 dark:text-zinc-400"
                     strokeWidth={2.25}
                   />
                 </motion.span>
@@ -1812,7 +1812,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
                 "w-9 justify-center @[28rem]:w-auto @[28rem]:px-3",
                 web
                   ? "bg-[#242423] text-white dark:bg-white dark:text-zinc-900"
-                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/8",
+                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-100",
               )}
             >
               <EarthIcon className="size-4" strokeWidth={2} />
@@ -1832,7 +1832,7 @@ export const PromptInput = React.forwardRef<HTMLDivElement, PromptInputProps>(
                   "w-9 justify-center",
                   listening
                     ? "bg-zinc-100 text-zinc-900 dark:bg-white/10 dark:text-white"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-white/8",
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-white/8 dark:hover:text-zinc-100",
                 )}
               >
                 <AnimatePresence mode="popLayout" initial={false}>

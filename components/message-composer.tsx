@@ -2796,7 +2796,7 @@ const STYLES = [
     id: "small",
     tag: "h6",
     label: "Small",
-    preview: "text-[14px] text-[#242423]/60",
+    preview: "text-[14px] text-[#242423]/60 dark:text-zinc-100/60",
   },
 ] as const;
 type StyleId = (typeof STYLES)[number]["id"];
@@ -2855,7 +2855,7 @@ const SAMPLE_CLIP =
   "https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=240&h=240&fit=crop&q=80";
 
 const CHIP =
-  "mx-px inline-block cursor-default rounded-md bg-[#242423]/[0.07] px-1 font-medium text-[#242423] transition-colors duration-200 hover:bg-[#242423]/[0.12]";
+  "mx-px inline-block cursor-default rounded-md bg-[#242423]/[0.07] px-1 font-medium text-[#242423] transition-colors duration-200 hover:bg-[#242423]/[0.12] dark:bg-white/[0.09] dark:text-zinc-100 dark:hover:bg-white/[0.16]";
 
 const initials = (name: string) =>
   name
@@ -3194,7 +3194,7 @@ function Pour({
             }
       }
       className={cn(
-        "absolute z-30 rounded-[18px] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_44px_-14px_rgba(0,0,0,0.3)] ring-1 ring-black/5",
+        "absolute z-30 rounded-[18px] bg-white p-1.5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_18px_44px_-14px_rgba(0,0,0,0.3)] ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/7",
         className,
       )}
     >
@@ -3232,7 +3232,7 @@ function Row({
         delay: still ? 0 : 0.05 + i * 0.035,
       }}
       className={cn(
-        "group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-[#242423] outline-none disabled:cursor-default disabled:opacity-40",
+        "group relative flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-[#242423] outline-none disabled:cursor-default disabled:opacity-40 dark:text-zinc-100",
         className,
       )}
     >
@@ -3305,7 +3305,7 @@ const zoneText = () =>
 type SendView = "main" | "schedule" | "pick";
 
 const roundIcon =
-  "grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-[#242423]/60 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent";
+  "grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-[#242423]/60 outline-none transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:text-zinc-100/60 dark:hover:bg-white/[0.07] dark:hover:text-zinc-100 dark:focus-visible:ring-white/39";
 
 /**
  * The send menu: send now, schedule and send quietly. Schedule slides over to
@@ -3483,20 +3483,20 @@ function SendMenu({
                       {hover === o.id && (
                         <Glide id={`${uid}-send-glide`} still={still} />
                       )}
-                      <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#242423]/[0.05] text-[#242423]/80">
+                      <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[#242423]/[0.05] text-[#242423]/80 dark:bg-white/[0.07] dark:text-zinc-100/80">
                         {o.icon}
                       </span>
                       <span className="relative min-w-0 flex-1">
                         <span className="block text-[14px] font-medium leading-5">
                           {o.label}
                         </span>
-                        <span className="block truncate text-[12px] leading-4 text-[#242423]/50">
+                        <span className="block truncate text-[12px] leading-4 text-[#242423]/50 dark:text-zinc-100/50">
                           {o.hint}
                         </span>
                       </span>
                       {o.id === "schedule" && (
                         <ChevronRightIcon
-                          className="relative size-4 text-[#242423]/40"
+                          className="relative size-4 text-[#242423]/40 dark:text-zinc-100/40"
                           strokeWidth={2.25}
                         />
                       )}
@@ -3529,11 +3529,11 @@ function SendMenu({
                           <span className="relative text-[14px] font-medium">
                             {q.label}
                           </span>
-                          <span className="relative flex items-center gap-2 text-[12px] text-[#242423]/50">
+                          <span className="relative flex items-center gap-2 text-[12px] text-[#242423]/50 dark:text-zinc-100/50">
                             {whenText(q.when, now)}
                             {on && (
                               <CheckIcon
-                                className="size-4 text-[#242423]"
+                                className="size-4 text-[#242423] dark:text-zinc-100"
                                 strokeWidth={2.5}
                                 active
                               />
@@ -3544,7 +3544,7 @@ function SendMenu({
                     })}
                     <div
                       aria-hidden
-                      className="mx-3 my-1 h-px bg-[#242423]/[0.07]"
+                      className="mx-3 my-1 h-px bg-[#242423]/[0.07] dark:bg-white/[0.09]"
                     />
                     <Row
                       i={times.length}
@@ -3559,19 +3559,19 @@ function SendMenu({
                         <Glide id={`${uid}-send-glide`} still={still} />
                       )}
                       <CalendarDaysIcon
-                        className="relative size-4 text-[#242423]/70"
+                        className="relative size-4 text-[#242423]/70 dark:text-zinc-100/70"
                         strokeWidth={2}
                       />
                       <span className="relative flex-1 text-[14px] font-medium">
                         Pick a date and time
                       </span>
                       <ChevronRightIcon
-                        className="relative size-4 text-[#242423]/40"
+                        className="relative size-4 text-[#242423]/40 dark:text-zinc-100/40"
                         strokeWidth={2.25}
                       />
                     </Row>
                   </div>
-                  <p className="px-3 pb-1 pt-2 text-[12px] text-[#242423]/45">
+                  <p className="px-3 pb-1 pt-2 text-[12px] text-[#242423]/45 dark:text-zinc-100/45">
                     Times are in your time zone{zone ? ` (${zone})` : ""}
                   </p>
                 </div>
@@ -3648,7 +3648,7 @@ function SendMenu({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-7 px-1 text-center text-[12px] font-medium leading-6 text-[#242423]/40">
+                  <div className="grid grid-cols-7 px-1 text-center text-[12px] font-medium leading-6 text-[#242423]/40 dark:text-zinc-100/40">
                     {WEEK.map((w, i) => (
                       <span key={i} aria-hidden>
                         {w}
@@ -3674,17 +3674,17 @@ function SendMenu({
                           disabled={d < today}
                           onClick={() => setDay(d)}
                           className={cn(
-                            "relative mx-auto grid size-9 cursor-pointer place-items-center rounded-full text-[14px] tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:text-[#242423]/25",
+                            "relative mx-auto grid size-9 cursor-pointer place-items-center rounded-full text-[14px] tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:text-[#242423]/25 dark:focus-visible:ring-white/39 dark:disabled:text-zinc-100/25",
                             d.getTime() === day.getTime()
                               ? "text-white"
-                              : "hover:bg-[#242423]/[0.05]",
+                              : "hover:bg-[#242423]/[0.05] dark:hover:bg-white/[0.07]",
                           )}
                         >
                           {d.getTime() === day.getTime() && (
                             <motion.span
                               layoutId={`${uid}-day`}
                               transition={still ? { duration: 0 } : POP}
-                              className="absolute inset-0 rounded-full bg-[#242423]"
+                              className="absolute inset-0 rounded-full bg-[#242423] dark:bg-zinc-100"
                             />
                           )}
                           <span className="relative">{d.getDate()}</span>
@@ -3694,8 +3694,8 @@ function SendMenu({
                               className={cn(
                                 "absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full",
                                 d.getTime() === day.getTime()
-                                  ? "bg-white"
-                                  : "bg-[#242423]/50",
+                                  ? "bg-white dark:bg-zinc-900"
+                                  : "bg-[#242423]/50 dark:bg-white/65",
                               )}
                             />
                           )}
@@ -3708,7 +3708,7 @@ function SendMenu({
 
                   <div
                     aria-hidden
-                    className="mx-2 my-2 h-px bg-[#242423]/[0.07]"
+                    className="mx-2 my-2 h-px bg-[#242423]/[0.07] dark:bg-white/[0.09]"
                   />
                   <div
                     role="radiogroup"
@@ -3726,17 +3726,17 @@ function SendMenu({
                           disabled={slotGone(h)}
                           onClick={() => setHour(h)}
                           className={cn(
-                            "relative h-8 cursor-pointer rounded-full text-[12px] font-medium tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:text-[#242423]/25",
+                            "relative h-8 cursor-pointer rounded-full text-[12px] font-medium tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default disabled:text-[#242423]/25 dark:focus-visible:ring-white/39 dark:disabled:text-zinc-100/25",
                             on
                               ? "text-white"
-                              : "bg-[#242423]/[0.04] hover:bg-[#242423]/[0.08]",
+                              : "bg-[#242423]/[0.04] hover:bg-[#242423]/[0.08] dark:bg-white/[0.05] dark:hover:bg-white/[0.10]",
                           )}
                         >
                           {on && (
                             <motion.span
                               layoutId={`${uid}-hour`}
                               transition={still ? { duration: 0 } : POP}
-                              className="absolute inset-0 rounded-full bg-[#242423]"
+                              className="absolute inset-0 rounded-full bg-[#242423] dark:bg-zinc-100"
                             />
                           )}
                           <span className="relative">{hourText(h)}</span>
@@ -3745,7 +3745,7 @@ function SendMenu({
                     })}
                   </div>
 
-                  <p className="px-2 pb-2 pt-3 text-[12px] text-[#242423]/50">
+                  <p className="px-2 pb-2 pt-3 text-[12px] text-[#242423]/50 dark:text-zinc-100/50">
                     Sends {whenText(chosen, now)}
                     {zone ? ` ${zone}` : ""}
                   </p>
@@ -3755,7 +3755,7 @@ function SendMenu({
                     onClick={() => onSchedule(chosen)}
                     whileTap={still ? undefined : { scale: 0.97 }}
                     transition={POP}
-                    className="group flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-[14px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40"
+                    className="group flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#242423] text-[14px] font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 focus-visible:ring-offset-2 disabled:cursor-default disabled:opacity-40 dark:bg-zinc-700 dark:text-white dark:focus-visible:ring-white/39"
                   >
                     <ClockIcon className="size-4" strokeWidth={2.25} />
                     Set time
@@ -3776,7 +3776,7 @@ function Glide({ id, still }: { id: string; still: boolean }) {
     <motion.span
       layoutId={id}
       transition={still ? { duration: 0 } : POP}
-      className="absolute inset-0 rounded-xl bg-[#242423]/[0.05]"
+      className="absolute inset-0 rounded-xl bg-[#242423]/[0.05] dark:bg-white/[0.07]"
     />
   );
 }
@@ -3828,12 +3828,12 @@ const Tool = React.forwardRef<
       transition={POP}
       {...rest}
       className={cn(
-        "group relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default",
+        "group relative grid size-8 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 disabled:cursor-default dark:focus-visible:ring-white/39",
         danger
           ? "text-[#d64545] disabled:text-[#d64545]/35"
           : on
-            ? "text-[#242423]"
-            : "text-[#242423]/55 hover:text-[#242423] disabled:text-[#242423]/25",
+            ? "text-[#242423] dark:text-zinc-100"
+            : "text-[#242423]/55 hover:text-[#242423] disabled:text-[#242423]/25 dark:text-zinc-100/55 dark:hover:text-zinc-100 dark:disabled:text-zinc-100/25",
         className,
       )}
     >
@@ -3841,7 +3841,7 @@ const Tool = React.forwardRef<
         aria-hidden
         className={cn(
           "absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-disabled:opacity-0",
-          danger ? "bg-[#d64545]/[0.09]" : "bg-[#242423]/[0.05]",
+          danger ? "bg-[#d64545]/[0.09]" : "bg-[#242423]/[0.05] dark:bg-white/[0.07]",
         )}
       />
       <AnimatePresence initial={false}>
@@ -3852,7 +3852,7 @@ const Tool = React.forwardRef<
             animate={{ opacity: 1, scale: 1 }}
             exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
             transition={POP}
-            className="absolute inset-0 rounded-[inherit] bg-[#242423]/[0.09]"
+            className="absolute inset-0 rounded-[inherit] bg-[#242423]/[0.09] dark:bg-white/[0.12]"
           />
         )}
       </AnimatePresence>
@@ -3913,7 +3913,7 @@ function Thumb({
     >
       <div
         className={cn(
-          "relative size-full overflow-hidden rounded-2xl bg-[#242423]/[0.05]",
+          "relative size-full overflow-hidden rounded-2xl bg-[#242423]/[0.05] dark:bg-white/[0.07]",
           item.failed && "ring-[1.5px] ring-[#d64545]",
         )}
       >
@@ -3925,7 +3925,7 @@ function Thumb({
             className="size-full object-cover transition-transform duration-500 group-hover/thumb:scale-[1.06]"
           />
         ) : item.kind === "voice" ? (
-          <div className="flex size-full flex-col items-center justify-center gap-1.5 text-[#242423]">
+          <div className="flex size-full flex-col items-center justify-center gap-1.5 text-[#242423] dark:text-zinc-100">
             <span aria-hidden className="flex h-4 items-center gap-[2px]">
               {[6, 12, 8, 14, 7, 10].map((h, i) => (
                 <span
@@ -3940,7 +3940,7 @@ function Thumb({
             </span>
           </div>
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-1 text-[#242423]/70">
+          <div className="flex size-full flex-col items-center justify-center gap-1 text-[#242423]/70 dark:text-zinc-100/70">
             <FileTextIcon className="size-5" strokeWidth={1.75} aria-hidden />
             <span className="text-[12px] font-semibold tracking-wide">
               {ext}
@@ -3949,14 +3949,14 @@ function Thumb({
         )}
         {item.kind === "video" && settled && (
           <>
-            <span className="absolute left-1/2 top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#242423] shadow-sm">
+            <span className="absolute left-1/2 top-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#242423] shadow-sm dark:bg-zinc-900/90 dark:text-zinc-100">
               <Play
                 className="size-3 translate-x-px fill-current"
                 aria-hidden
               />
             </span>
             {item.duration && (
-              <span className="absolute bottom-1 left-1 rounded-md bg-black/45 px-1 text-[12px] font-medium leading-4 tabular-nums text-white">
+              <span className="absolute bottom-1 left-1 rounded-md bg-black/45 px-1 text-[12px] font-medium leading-4 tabular-nums text-white dark:bg-white/59">
                 {item.duration}
               </span>
             )}
@@ -3972,7 +3972,7 @@ function Thumb({
               exit={{ opacity: 0, transition: { duration: 0.35 } }}
               className={cn(
                 "absolute inset-0 grid place-items-center backdrop-blur-[2px] transition-colors duration-300",
-                item.failed ? "bg-[#d64545]/45" : "bg-[#242423]/40",
+                item.failed ? "bg-[#d64545]/45" : "bg-[#242423]/40 dark:bg-white/52",
               )}
             >
               <AnimatePresence mode="popLayout" initial={false}>
@@ -3988,7 +3988,7 @@ function Thumb({
                     whileHover={still ? undefined : { rotate: -40 }}
                     whileTap={still ? undefined : { scale: 0.9 }}
                     transition={POP}
-                    className="grid size-7 cursor-pointer place-items-center rounded-full bg-white text-[#d64545] outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                    className="grid size-7 cursor-pointer place-items-center rounded-full bg-white text-[#d64545] outline-none focus-visible:ring-2 focus-visible:ring-white/70 dark:bg-zinc-900"
                   >
                     <RotateCcw className="size-4" strokeWidth={2.5} />
                   </motion.button>
@@ -3998,7 +3998,7 @@ function Thumb({
                     initial={still ? { opacity: 0 } : { scale: 0, rotate: -30 }}
                     animate={{ scale: 1, rotate: 0, opacity: 1 }}
                     transition={POP}
-                    className="grid size-7 place-items-center rounded-full bg-white text-[#269a5a]"
+                    className="grid size-7 place-items-center rounded-full bg-white text-[#269a5a] dark:bg-zinc-900"
                   >
                     <CheckIcon className="size-4" strokeWidth={2.75} active />
                   </motion.span>
@@ -4043,7 +4043,7 @@ function Thumb({
         type="button"
         aria-label={`Remove ${item.name}`}
         onClick={onRemove}
-        className="absolute -right-1.5 -top-1.5 grid size-5 scale-75 cursor-pointer place-items-center rounded-full bg-[#242423] text-white opacity-0 shadow-[0_0_0_2px_white] outline-none transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 focus-visible:scale-100 focus-visible:opacity-100 group-hover/thumb:scale-100 group-hover/thumb:opacity-100"
+        className="absolute -right-1.5 -top-1.5 grid size-5 scale-75 cursor-pointer place-items-center rounded-full bg-[#242423] text-white opacity-0 shadow-[0_0_0_2px_white] outline-none transition-[opacity,transform] duration-200 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:scale-110 focus-visible:scale-100 focus-visible:opacity-100 group-hover/thumb:scale-100 group-hover/thumb:opacity-100 dark:bg-zinc-100 dark:text-zinc-900"
       >
         <XIcon className="size-3" strokeWidth={2.75} />
       </button>
@@ -4690,7 +4690,7 @@ export const MessageComposer = React.forwardRef<
           : null;
 
   const divider = (
-    <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-[#242423]/10" />
+    <span aria-hidden className="mx-1 h-5 w-px shrink-0 bg-[#242423]/10 dark:bg-white/13" />
   );
 
   return (
@@ -4707,7 +4707,7 @@ export const MessageComposer = React.forwardRef<
       initial={still ? false : { opacity: 0, y: 18, filter: "blur(8px)" }}
       animate={appear ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
       transition={{ duration: 0.6, ease: GLIDE }}
-      className={cn("@container relative w-[600px] max-w-full text-[#242423]", className)}
+      className={cn("@container relative w-[600px] max-w-full text-[#242423] dark:text-zinc-100", className)}
     >
       {/* A fieldset, so locking the composer disables every control in it at once. */}
       <motion.fieldset
@@ -4719,7 +4719,7 @@ export const MessageComposer = React.forwardRef<
         }}
         transition={{ duration: 0.25 }}
         className={cn(
-          "relative m-0 min-w-0 rounded-[28px] border-0 bg-white p-2.5 @max-[30rem]:p-2",
+          "relative m-0 min-w-0 rounded-[28px] border-0 bg-white p-2.5 @max-[30rem]:p-2 dark:bg-zinc-900",
           // Locked: everything but the notice fades back.
           // The ! wins over the entrance animation's inline opacity.
           locked && "[&>*:not([data-notice])]:opacity-45!",
@@ -4745,7 +4745,7 @@ export const MessageComposer = React.forwardRef<
                 role="toolbar"
                 aria-label="Formatting"
                 {...enter(0.08)}
-                className="mb-1 flex items-center gap-0.5 rounded-[18px] bg-[#f1f1ef] p-1"
+                className="mb-1 flex items-center gap-0.5 rounded-[18px] bg-[#f1f1ef] p-1 dark:bg-white/[0.06]"
               >
                 {/* Text style */}
                 <div className="relative" data-pop={`${id}-style`}>
@@ -4758,10 +4758,10 @@ export const MessageComposer = React.forwardRef<
                     whileTap={still ? undefined : { scale: 0.95 }}
                     transition={POP}
                     className={cn(
-                      "flex h-8 w-[112px] cursor-pointer items-center justify-between gap-2 rounded-full pl-3.5 pr-2.5 text-[14px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+                      "flex h-8 w-[112px] cursor-pointer items-center justify-between gap-2 rounded-full pl-3.5 pr-2.5 text-[14px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
                       styleMenu
-                        ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
-                        : "hover:bg-white/70",
+                        ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-900"
+                        : "hover:bg-white/70 dark:hover:bg-zinc-900/70",
                     )}
                   >
                     <span className="relative inline-grid overflow-hidden">
@@ -4791,7 +4791,7 @@ export const MessageComposer = React.forwardRef<
                       className="grid"
                     >
                       <ChevronDownIcon
-                        className="size-4 text-[#242423]/50"
+                        className="size-4 text-[#242423]/50 dark:text-zinc-100/50"
                         strokeWidth={2.25}
                       />
                     </motion.span>
@@ -5079,10 +5079,10 @@ export const MessageComposer = React.forwardRef<
                     "min-h-6 break-words text-[16px] leading-6 outline-none",
                     "[&_h2]:text-[24px] [&_h2]:font-semibold [&_h2]:leading-8 [&_h2]:tracking-tight",
                     "[&_h3]:text-[18px] [&_h3]:font-semibold [&_h3]:leading-7",
-                    "[&_h6]:text-[14px] [&_h6]:font-normal [&_h6]:leading-6 [&_h6]:text-[#242423]/60",
+                    "[&_h6]:text-[14px] [&_h6]:font-normal [&_h6]:leading-6 [&_h6]:text-[#242423]/60 dark:[&_h6]:text-zinc-100/60",
                     "[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:pl-0.5",
-                    "[&_blockquote]:my-1 [&_blockquote]:border-l-2 [&_blockquote]:border-[#242423]/20 [&_blockquote]:pl-3 [&_blockquote]:text-[#242423]/70",
-                    "[&_pre]:my-1 [&_pre]:whitespace-pre-wrap [&_pre]:rounded-xl [&_pre]:bg-[#242423]/[0.05] [&_pre]:px-3 [&_pre]:py-2 [&_pre]:font-mono [&_pre]:text-[14px]",
+                    "[&_blockquote]:my-1 [&_blockquote]:border-l-2 [&_blockquote]:border-[#242423]/20 [&_blockquote]:pl-3 [&_blockquote]:text-[#242423]/70 dark:[&_blockquote]:border-white/26 dark:[&_blockquote]:text-zinc-100/70",
+                    "[&_pre]:my-1 [&_pre]:whitespace-pre-wrap [&_pre]:rounded-xl [&_pre]:bg-[#242423]/[0.05] [&_pre]:px-3 [&_pre]:py-2 [&_pre]:font-mono [&_pre]:text-[14px] dark:[&_pre]:bg-white/[0.07]",
                   )}
                 />
               </motion.div>
@@ -5095,7 +5095,7 @@ export const MessageComposer = React.forwardRef<
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, transition: { duration: 0.1 } }}
                   transition={{ duration: 0.3, ease: GLIDE }}
-                  className="pointer-events-none absolute inset-x-0 top-1.5 truncate text-[16px] leading-6 text-[#242423]/40"
+                  className="pointer-events-none absolute inset-x-0 top-1.5 truncate text-[16px] leading-6 text-[#242423]/40 dark:text-zinc-100/40"
                 >
                   {placeholder}
                 </motion.span>
@@ -5112,7 +5112,7 @@ export const MessageComposer = React.forwardRef<
                   className="pointer-events-none absolute inset-0 overflow-hidden"
                 >
                   <motion.span
-                    className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/90 to-transparent"
+                    className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/90 to-transparent dark:via-zinc-900/90"
                     initial={{ x: "-100%" }}
                     animate={{ x: "250%" }}
                     transition={{
@@ -5147,7 +5147,7 @@ export const MessageComposer = React.forwardRef<
                   aria-label="Emoji"
                   className="right-0 top-full mt-2 w-[248px] p-2"
                 >
-                  <p className="px-1.5 pb-1.5 pt-0.5 text-[12px] font-medium text-[#242423]/45">
+                  <p className="px-1.5 pb-1.5 pt-0.5 text-[12px] font-medium text-[#242423]/45 dark:text-zinc-100/45">
                     Quick reactions
                   </p>
                   <div className="grid grid-cols-6 gap-1">
@@ -5167,7 +5167,7 @@ export const MessageComposer = React.forwardRef<
                             ? 0
                             : 0.04 + (i % 6) * 0.02 + Math.floor(i / 6) * 0.04,
                         }}
-                        className="group/emoji grid aspect-square w-full cursor-pointer place-items-center rounded-full outline-none transition-colors duration-200 hover:bg-[#242423]/[0.05] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                        className="group/emoji grid aspect-square w-full cursor-pointer place-items-center rounded-full outline-none transition-colors duration-200 hover:bg-[#242423]/[0.05] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/39"
                       >
                         <span
                           className={cn(
@@ -5243,7 +5243,7 @@ export const MessageComposer = React.forwardRef<
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={POP}
                   style={{ transformOrigin: "0% 50%" }}
-                  className="inline-flex h-8 max-w-full items-center rounded-full bg-[#242423]/[0.05] text-[14px]"
+                  className="inline-flex h-8 max-w-full items-center rounded-full bg-[#242423]/[0.05] text-[14px] dark:bg-white/[0.07]"
                 >
                   <button
                     type="button"
@@ -5253,13 +5253,13 @@ export const MessageComposer = React.forwardRef<
                       setSendView("schedule");
                       setSendMenu(true);
                     }}
-                    className="group flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-full pl-2.5 pr-2 outline-none transition-colors hover:bg-[#242423]/[0.05] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                    className="group flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-full pl-2.5 pr-2 outline-none transition-colors hover:bg-[#242423]/[0.05] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:hover:bg-white/[0.07] dark:focus-visible:ring-white/39"
                   >
                     <ClockIcon
-                      className="size-4 text-[#242423]/70"
+                      className="size-4 text-[#242423]/70 dark:text-zinc-100/70"
                       strokeWidth={2.25}
                     />
-                    <span className="text-[#242423]/55">Sends</span>
+                    <span className="text-[#242423]/55 dark:text-zinc-100/55">Sends</span>
                     <span className="relative inline-grid overflow-hidden font-medium">
                       <AnimatePresence mode="popLayout" initial={false}>
                         <motion.span
@@ -5287,7 +5287,7 @@ export const MessageComposer = React.forwardRef<
                     type="button"
                     aria-label="Cancel schedule"
                     onClick={() => setSendAt(null)}
-                    className="mr-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-[#242423]/55 outline-none transition-colors hover:bg-[#242423]/[0.08] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30"
+                    className="mr-0.5 grid size-7 shrink-0 cursor-pointer place-items-center rounded-full text-[#242423]/55 outline-none transition-colors hover:bg-[#242423]/[0.08] hover:text-[#242423] focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:text-zinc-100/55 dark:hover:bg-white/[0.10] dark:hover:text-zinc-100 dark:focus-visible:ring-white/39"
                   >
                     <XIcon className="size-3.5" strokeWidth={2.5} />
                   </button>
@@ -5334,7 +5334,7 @@ export const MessageComposer = React.forwardRef<
                       notice.tone === "warn" &&
                         "bg-[#f5a524]/[0.14] text-[#8a5300]",
                       notice.tone === "muted" &&
-                        "bg-[#242423]/[0.05] text-[#242423]/70",
+                        "bg-[#242423]/[0.05] text-[#242423]/70 dark:bg-white/[0.07] dark:text-zinc-100/70",
                     )}
                   >
                     <notice.icon className="size-4 shrink-0" strokeWidth={2.25} />
@@ -5345,7 +5345,7 @@ export const MessageComposer = React.forwardRef<
                           type="button"
                           onClick={() => void send(failure!)}
                           whileTap={still ? undefined : { scale: 0.94 }}
-                          className="group/retry inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 text-[14px] font-medium text-[#b42828] shadow-[0_1px_2px_rgba(0,0,0,0.06)] outline-none focus-visible:ring-2 focus-visible:ring-[#d64545]/40"
+                          className="group/retry inline-flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 text-[14px] font-medium text-[#b42828] shadow-[0_1px_2px_rgba(0,0,0,0.06)] outline-none focus-visible:ring-2 focus-visible:ring-[#d64545]/40 dark:bg-zinc-900"
                         >
                           <RotateCcw
                             className="size-3.5 transition-transform duration-300 group-hover/retry:-rotate-90"
@@ -5409,10 +5409,10 @@ export const MessageComposer = React.forwardRef<
             transition={still ? { duration: 0 } : POP}
             style={{ borderRadius: 999 }}
             className={cn(
-              "group relative flex h-8 shrink-0 cursor-pointer items-center justify-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30",
+              "group relative flex h-8 shrink-0 cursor-pointer items-center justify-center overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-[#242423]/30 dark:focus-visible:ring-white/39",
               isRecording
                 ? "gap-2 bg-[#d64545]/[0.08] pl-2.5 pr-2 text-[#d64545]"
-                : "w-8 text-[#242423]/55 transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423]",
+                : "w-8 text-[#242423]/55 transition-colors hover:bg-[#242423]/[0.05] hover:text-[#242423] dark:text-zinc-100/55 dark:hover:bg-white/[0.07] dark:hover:text-zinc-100",
             )}
           >
             <AnimatePresence mode="popLayout" initial={false}>
@@ -5517,7 +5517,7 @@ export const MessageComposer = React.forwardRef<
             <span
               className={cn(
                 "ml-auto mr-2.5 text-[12px] tabular-nums transition-colors",
-                over ? "font-medium text-[#d64545]" : "text-[#242423]/45",
+                over ? "font-medium text-[#d64545]" : "text-[#242423]/45 dark:text-zinc-100/45",
               )}
             >
               {length}/{maxLength}
@@ -5655,7 +5655,7 @@ export const MessageComposer = React.forwardRef<
                 aria-hidden
                 className={cn(
                   "h-4 w-px",
-                  ready || sending ? "bg-white/20" : "bg-[#242423]/10",
+                  ready || sending ? "bg-white/20 dark:bg-zinc-900/20" : "bg-[#242423]/10 dark:bg-white/13",
                 )}
               />
               <motion.button
@@ -5672,8 +5672,8 @@ export const MessageComposer = React.forwardRef<
                 className={cn(
                   "grid h-9 w-9 place-items-center @max-[30rem]:w-8 pr-0.5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/40",
                   ready || sending
-                    ? "cursor-pointer hover:bg-white/10"
-                    : "cursor-pointer hover:bg-[#242423]/[0.06]",
+                    ? "cursor-pointer hover:bg-white/10 dark:hover:bg-zinc-900/10"
+                    : "cursor-pointer hover:bg-[#242423]/[0.06] dark:hover:bg-white/[0.08]",
                 )}
               >
                 <motion.span
@@ -5734,7 +5734,7 @@ export const MessageComposer = React.forwardRef<
               }
               transition={{ duration: 0.25, ease: GLIDE }}
               style={{ transformOrigin: "50% 100%" }}
-              className="flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white py-1.5 pl-1.5 pr-4 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5"
+              className="flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white py-1.5 pl-1.5 pr-4 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_12px_28px_-10px_rgba(0,0,0,0.25)] ring-1 ring-black/5 dark:bg-zinc-900 dark:ring-white/7"
             >
               {peek.person.avatar ? (
                 <img
@@ -5743,7 +5743,7 @@ export const MessageComposer = React.forwardRef<
                   className="size-8 rounded-full object-cover"
                 />
               ) : (
-                <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.07] text-[12px] font-semibold">
+                <span className="grid size-8 place-items-center rounded-full bg-[#242423]/[0.07] text-[12px] font-semibold dark:bg-white/[0.09]">
                   {initials(peek.person.name)}
                 </span>
               )}
@@ -5752,7 +5752,7 @@ export const MessageComposer = React.forwardRef<
                   {peek.person.name}
                 </span>
                 {peek.person.title && (
-                  <span className="block text-[12px] leading-4 text-[#242423]/50">
+                  <span className="block text-[12px] leading-4 text-[#242423]/50 dark:text-zinc-100/50">
                     {peek.person.title}
                   </span>
                 )}
@@ -5798,7 +5798,7 @@ export const MessageComposer = React.forwardRef<
                     className="relative size-7 rounded-full object-cover"
                   />
                 ) : (
-                  <span className="relative grid size-7 place-items-center rounded-full bg-[#242423]/[0.07] text-[12px] font-semibold">
+                  <span className="relative grid size-7 place-items-center rounded-full bg-[#242423]/[0.07] text-[12px] font-semibold dark:bg-white/[0.09]">
                     {initials(p.name)}
                   </span>
                 )}
@@ -5807,7 +5807,7 @@ export const MessageComposer = React.forwardRef<
                     {p.name}
                   </span>
                   {p.title && (
-                    <span className="block truncate text-[12px] leading-4 text-[#242423]/50">
+                    <span className="block truncate text-[12px] leading-4 text-[#242423]/50 dark:text-zinc-100/50">
                       {p.title}
                     </span>
                   )}
