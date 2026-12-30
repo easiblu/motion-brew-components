@@ -30,12 +30,12 @@ function cn(...inputs: ClassValue[]): string {
  * active tab like a rubber band. The leading edge darts ahead; the trailing edge
  * holds back, then follows on a looser spring, so the pill stretches long and
  * thins, then settles with just a hint of give. A horizontal motion blur, scaled by its speed, smears it
- * mid-travel and clears at rest. The rounded ends never distort: the pill is two
- * caps and a flat middle that scales. Arrow keys, Home and End move between
+ * mid-travel and clears at rest. The rounded ends never distort: the pill is one
+ * shape clipped between its two edges, so there are no seams. Arrow keys, Home and End move between
  * tabs. Reduced motion jumps the pill with no stretch or blur.
  *
- * Engine: motion/react (two spring-driven edge motion values, transform-only
- * pill parts, useVelocity feeding an SVG horizontal blur).
+ * Engine: motion/react (two spring-driven edge motion values clipping one pill
+ * shape, useVelocity feeding an SVG horizontal blur).
  */
 
 export interface PillTab {
@@ -104,9 +104,12 @@ export const PillTabs = React.forwardRef<HTMLDivElement, PillTabsProps>(function
   // The pill is drawn between these two edges, in px from the track's left.
   const left = useMotionValue(0);
   const right = useMotionValue(0);
-  const capX = useTransform(right, (r) => r - height);
-  const midX = useTransform(left, (l) => l + height / 2);
-  const midScale = useTransform([left, right], ([l, r]) => Math.max(0, (r as number) - (l as number) - height));
+  // One shape clipped between the edges with round ends. Separate caps and a scaled middle left
+  // hairline seams where they met at fractional pixels.
+  const clip = useTransform(
+    [left, right],
+    ([l, r]) => `inset(0 calc(100% - ${r as number}px) 0 ${l as number}px round ${height / 2}px)`,
+  );
 
   // Rubber thins as it stretches: squash the pill's height by how far it outgrows both end sizes.
   const thin = useTransform([left, right], ([l, r]) => {
@@ -209,7 +212,7 @@ export const PillTabs = React.forwardRef<HTMLDivElement, PillTabsProps>(function
         </filter>
       </svg>
 
-      {/* The pill: two round caps and a flat middle, so stretching never squashes the ends; it thins as it stretches. */}
+      {/* The pill: one shape clipped between its edges, so stretching never squashes the ends; it thins as it stretches. */}
       <motion.span
         aria-hidden
         className="pointer-events-none absolute inset-y-1.5 left-0 w-full"
@@ -219,16 +222,8 @@ export const PillTabs = React.forwardRef<HTMLDivElement, PillTabsProps>(function
         }}
       >
         <motion.span
-          className="absolute left-0 top-0 rounded-full bg-white dark:bg-zinc-700"
-          style={{ x: left, width: height, height }}
-        />
-        <motion.span
-          className="absolute left-0 top-0 w-px origin-left bg-white dark:bg-zinc-700"
-          style={{ x: midX, scaleX: midScale, height }}
-        />
-        <motion.span
-          className="absolute left-0 top-0 rounded-full bg-white dark:bg-zinc-700"
-          style={{ x: capX, width: height, height }}
+          className="absolute inset-x-0 top-0 bg-white dark:bg-zinc-700"
+          style={{ clipPath: clip, height }}
         />
       </motion.span>
 
